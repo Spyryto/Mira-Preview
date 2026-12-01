@@ -1,0 +1,26 @@
+{
+  "adapters.js": {
+    "bytes": 2291,
+    "gzip": 825
+  },
+  "structure.css": {
+    "bytes": 1696,
+    "gzip": 539
+  },
+  "comparison.js": {
+    "bytes": 2737,
+    "gzip": 1172
+  },
+  "ui-host.js": {
+    "bytes": 30737,
+    "gzip": 8137
+  },
+  "app-program.js": {
+    "bytes": 4445,
+    "gzip": 946
+  },
+  "widget-program.js": {
+    "bytes": 9662,
+    "gzip": 1674
+  }
+}
