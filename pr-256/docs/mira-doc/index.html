@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="it">
-<head><script src="../../preview-context.js?v=1ee834e42173e83d56cf4a775f63e0af39a22af6"></script>
+<head><script src="../../preview-context.js?v=9e703978f79602ffa5120f6625138e10ab9e75c6"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mira Doc · Sistema documentale a componenti</title>
@@ -48,6 +48,7 @@
 .doc-specimen .mira-semantic-selector-host{color:var(--amber);font-weight:650}
 .doc-specimen .mira-semantic-binding-parameter{color:var(--blue)}
 .doc-specimen .mira-semantic-binding-local{color:var(--green)}
+.doc-specimen .mira-semantic-binding-global{color:var(--blue);font-weight:550}
 .doc-specimen .mira-semantic-operator,.doc-specimen .mira-semantic-placeholder{color:var(--blue)}
 </style>
 </head>
@@ -146,7 +147,7 @@ checkpoint lab: initial =
     update: (checkpoint update: _, event: _),
     view: (checkpoint view: _),
     fallback: (checkpoint summary: initial);</code></pre>
-<details id="semantic-source"><summary>Sorgente reale · token semantici del compilatore</summary><p>Colori lessicali e primo livello di risoluzione dei selettori (nativi, dichiarati, host). Il nome canonico è disponibile nell'attributo title del token. Tutte le parole e i due punti delle etichette effettivamente riconosciute dal resolver sono annotati, anche nelle chiamate annidate e nelle forme abbreviate. Parametri e valori locali condividono un'identità basata sulla posizione della dichiarazione, anche nelle closure. Per i parametri delle funzioni dichiarate è annotata inizialmente la prima parola della dichiarazione; i riferimenti multi-parola sono completi. Nomi globali, dichiarazioni di selettori e tipi inferiti restano da annotare. Il codice resta selezionabile senza JavaScript.</p><pre><code id="checkpoint-source"><span class="mira-semantic-comment"># Real Mira view; no browser-specific calculation or state.</span>
+<details id="semantic-source"><summary>Sorgente reale · token semantici del compilatore</summary><p>Colori lessicali e primo livello di risoluzione dei selettori (nativi, dichiarati, host). Il nome canonico è disponibile nell'attributo title del token. Tutte le parole e i due punti delle etichette effettivamente riconosciute dal resolver sono annotati, anche nelle chiamate annidate e nelle forme abbreviate. Parametri e valori locali condividono un'identità basata sulla posizione della dichiarazione, anche nelle closure. Le dichiarazioni e i riferimenti multi-parola di parametri e valori ordinari sono completi. I riferimenti globali risolti usano il nome canonico della dichiarazione, anche attraverso alias di moduli. Le identità sono locali al report e alla revisione del sorgente; costruttori sintetici, importazioni come dichiarazioni, riferimenti host, dichiarazioni di selettori e tipi inferiti restano da annotare. Il codice resta selezionabile senza JavaScript.</p><pre><code id="checkpoint-source"><span class="mira-semantic-comment"># Real Mira view; no browser-specific calculation or state.</span>
 import <span class="mira-semantic-string">&quot;lib/gui.mira&quot;</span><span class="mira-semantic-punctuation">;</span>
 import <span class="mira-semantic-string">&quot;lib/doc.mira&quot;</span><span class="mira-semantic-punctuation">;</span>
 
@@ -169,7 +170,7 @@ checkpoint view<span class="mira-semantic-punctuation">:</span> <span class="mir
     <span class="mira-semantic-punctuation">]</span>
   <span class="mira-semantic-punctuation">]</span><span class="mira-semantic-punctuation">;</span>
 
-result <span class="mira-semantic-punctuation">(</span>View <span class="mira-semantic-punctuation">(</span>No State<span class="mira-semantic-punctuation">)</span><span class="mira-semantic-punctuation">)</span> <span class="mira-semantic-operator">=</span> <span class="mira-semantic-selector-declared" title="state:view:">state</span><span class="mira-semantic-selector-declared" title="state:view:">:</span> <span class="mira-semantic-string">&quot;100&quot;</span><span class="mira-semantic-punctuation">,</span> <span class="mira-semantic-selector-declared" title="state:view:">view</span><span class="mira-semantic-selector-declared" title="state:view:">:</span> <span class="mira-semantic-punctuation">(</span><span class="mira-semantic-selector-declared" title="checkpoint view:">checkpoint</span> <span class="mira-semantic-selector-declared" title="checkpoint view:">view</span><span class="mira-semantic-selector-declared" title="checkpoint view:">:</span> <span class="mira-semantic-placeholder">_</span><span class="mira-semantic-punctuation">)</span><span class="mira-semantic-punctuation">;</span>
+<span class="mira-semantic-binding-global" title="result">result</span> <span class="mira-semantic-punctuation">(</span>View <span class="mira-semantic-punctuation">(</span>No State<span class="mira-semantic-punctuation">)</span><span class="mira-semantic-punctuation">)</span> <span class="mira-semantic-operator">=</span> <span class="mira-semantic-selector-declared" title="state:view:">state</span><span class="mira-semantic-selector-declared" title="state:view:">:</span> <span class="mira-semantic-string">&quot;100&quot;</span><span class="mira-semantic-punctuation">,</span> <span class="mira-semantic-selector-declared" title="state:view:">view</span><span class="mira-semantic-selector-declared" title="state:view:">:</span> <span class="mira-semantic-punctuation">(</span><span class="mira-semantic-selector-declared" title="checkpoint view:">checkpoint</span> <span class="mira-semantic-selector-declared" title="checkpoint view:">view</span><span class="mira-semantic-selector-declared" title="checkpoint view:">:</span> <span class="mira-semantic-placeholder">_</span><span class="mira-semantic-punctuation">)</span><span class="mira-semantic-punctuation">;</span>
 </code></pre><p><a href="checkpoint-tokens.json">Report semantico JSON</a> · <a href="checkpoint.mira">Sorgente originale</a></p></details>
 <p>Il laboratorio usa <a href="checkpoint.mira">il sorgente Mira effettivo</a> e i compositi di <a href="doc.mira">lib/doc.mira</a>, compilati durante la build. Il renderer GUI e il materiale Atelier sono quelli esistenti. Il piccolo adapter JS monta soltanto la view: non contiene calcoli, stato o widget duplicati. Un componente dinamico espone modello iniziale serializzabile, transizione, view e fallback statico. Montaggio e smontaggio appartengono all'host esistente; nessun accesso implicito a rete, storage o compilatore. Un laboratorio che esegue sorgenti utente usa un worker/iframe isolato e limiti espliciti, non il thread del documento.</p>
 </section>

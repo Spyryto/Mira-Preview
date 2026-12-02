@@ -1030,7 +1030,7 @@ class mira_Compiler {
 					let anchor = definition.parameterOrigins[i];
 					let binding = { name : definition.parameters[i], kind : "parameter", anchor : anchor};
 					bindingScope.h[binding.name] = binding;
-					origins.recordBinding(binding,[anchor],true);
+					origins.recordBinding(binding,i < definition.parameterTokens.length ? definition.parameterTokens[i] : [anchor],true);
 				}
 			}
 			definition.body = new mira_syntax_ExpressionParser(definition.bodyTokens,scopes_h[key],locals,false,null,origins,localTypes,key == "" ? aliases : moduleAliases.h[key],bindingScope).parse();
@@ -5625,6 +5625,8 @@ class mira_syntax_Definition {
 		this.hasPublicSignature = false;
 		this.isExported = false;
 		this.modulePath = null;
+		this.parameterTokens = [];
+		this.nameTokens = [];
 		this.name = name;
 		this.labels = labels;
 		this.parameters = parameters;
@@ -5643,6 +5645,8 @@ class mira_syntax_Definition {
 		}
 		let d = new mira_syntax_Definition(this.isFunction() ? this.name : mira_resolve_ModuleIdentity.qualify(this.modulePath,this.name),labels,this.parameters,this.bodyTokens,this.origin,this.isStatement,this.parameterOrigins);
 		d.modulePath = this.modulePath;
+		d.nameTokens = this.nameTokens;
+		d.parameterTokens = this.parameterTokens;
 		d.isExported = this.isExported;
 		d.hasPublicSignature = this.hasPublicSignature;
 		d.isAbstractContract = this.isAbstractContract;
@@ -6071,6 +6075,7 @@ class mira_syntax_DefinitionParser {
 			}
 			let value = mira_syntax_DefinitionParser.annotatedName(header,names,aliases);
 			let d = new mira_syntax_Definition(value.name,[],[],body,tokens[0]);
+			d.nameTokens = header.slice(0,value.name.split(" ").length);
 			d.resultAnnotation = value.type;
 			d.resultAnnotationOrigin = value.typeOrigin;
 			return d;
@@ -6078,6 +6083,7 @@ class mira_syntax_DefinitionParser {
 		let labels = [];
 		let parameters = [];
 		let parameterOrigins = [];
+		let parameterTokens = [];
 		let annotations = [];
 		let _g2 = 0;
 		while(_g2 < parts.length) {
@@ -6091,9 +6097,11 @@ class mira_syntax_DefinitionParser {
 			let parameter = mira_syntax_DefinitionParser.annotatedName(part.slice(colon + 1),names,aliases);
 			parameters.push(parameter.name);
 			parameterOrigins.push(part[colon + 1]);
+			parameterTokens.push(part.slice(colon + 1,colon + 1 + parameter.name.split(" ").length));
 			annotations.push(parameter.type);
 		}
 		let d = new mira_syntax_Definition("",labels,parameters,body,tokens[0],false,parameterOrigins);
+		d.parameterTokens = parameterTokens;
 		if(typeParameters.length > 0) {
 			if(resultType == null || Lambda.exists(annotations,function(a) {
 				return a == null;
@@ -6228,12 +6236,18 @@ class mira_syntax_ExpressionOrigins {
 		this.bindingTypes = new haxe_ds_ObjectMap();
 		this.selectorLabels = new haxe_ds_ObjectMap();
 		this.anchors = new haxe_ds_ObjectMap();
+		this.globalReferences = [];
 		this.bindingOccurrences = [];
 		this.trackBindings = trackBindings;
 	}
 	recordBinding(binding,tokens,declaration) {
 		if(this.trackBindings && tokens.length > 0) {
 			this.bindingOccurrences.push({ binding : binding, tokens : tokens, declaration : declaration});
+		}
+	}
+	recordGlobal(name,tokens) {
+		if(this.trackBindings && tokens.length > 0) {
+			this.globalReferences.push({ name : name, tokens : tokens});
 		}
 	}
 	remember(expr,token) {
@@ -6654,10 +6668,14 @@ class mira_syntax_ExpressionParser {
 					return this.origins.rememberRange(expr,token,this.tokens[first],this.tokens[this.position - 1]);
 				}
 			}
-			if(this.localNames.indexOf(name) >= 0) {
+			let local = this.localNames.indexOf(name) >= 0;
+			let resolved = local ? name : this.symbols.resolvedName(name);
+			if(local) {
 				this.recordReference(name,first);
+			} else if(this.origins != null && this.origins.trackBindings) {
+				this.origins.recordGlobal(resolved,this.tokens.slice(first,this.position));
 			}
-			let expr = mira_syntax_Expr.Name(this.localNames.indexOf(name) >= 0 ? name : this.symbols.resolvedName(name));
+			let expr = mira_syntax_Expr.Name(resolved);
 			if(this.origins == null) {
 				return expr;
 			} else {
@@ -8290,18 +8308,40 @@ class mira_syntax_SemanticTokens {
 		try {
 			let origins = new mira_syntax_ExpressionOrigins(true);
 			let program = mira_Compiler.parse(source,host,readModule,null,origins,new mira_types_TypeVisibility(),providers,true,true);
+			let globals_h = Object.create(null);
 			let _g = 0;
-			let _g1 = origins.bindingOccurrences;
-			while(_g < _g1.length) {
-				let occurrence = _g1[_g];
+			while(_g < program.length) {
+				let definition = program[_g];
 				++_g;
+				if(definition.isStatement || definition.isFunction() || definition.nameTokens.length == 0) {
+					continue;
+				}
+				let binding = { name : definition.name, kind : "global", anchor : definition.nameTokens[0]};
+				globals_h[definition.name] = binding;
+				origins.recordBinding(binding,definition.nameTokens,true);
+			}
+			let _g1 = 0;
+			let _g2 = origins.globalReferences;
+			while(_g1 < _g2.length) {
+				let reference = _g2[_g1];
+				++_g1;
+				let binding = globals_h[reference.name];
+				if(binding != null) {
+					origins.recordBinding(binding,reference.tokens,false);
+				}
+			}
+			let _g3 = 0;
+			let _g4 = origins.bindingOccurrences;
+			while(_g3 < _g4.length) {
+				let occurrence = _g4[_g3];
+				++_g3;
 				let binding = occurrence.binding;
 				let declaration = { file : binding.anchor.file, line : binding.anchor.line, column : binding.anchor.column, endLine : binding.anchor.endLine, endColumn : binding.anchor.endColumn};
-				let _g2 = 0;
-				let _g3 = occurrence.tokens;
-				while(_g2 < _g3.length) {
-					let token = _g3[_g2];
-					++_g2;
+				let _g = 0;
+				let _g1 = occurrence.tokens;
+				while(_g < _g1.length) {
+					let token = _g1[_g];
+					++_g;
 					if(token.file != null) {
 						continue;
 					}
@@ -8318,10 +8358,10 @@ class mira_syntax_SemanticTokens {
 			}
 			let report = mira_syntax_UsageReport.build(program,origins,true);
 			let occurrences = report.occurrences;
-			let _g2 = 0;
-			while(_g2 < occurrences.length) {
-				let occurrence = occurrences[_g2];
-				++_g2;
+			let _g5 = 0;
+			while(_g5 < occurrences.length) {
+				let occurrence = occurrences[_g5];
+				++_g5;
 				if(occurrence.file != null) {
 					continue;
 				}

@@ -1321,11 +1321,21 @@
       "endColumn": 5
     },
     {
-      "kind": "word",
+      "kind": "binding-global",
       "line": 24,
       "column": 1,
       "endLine": 24,
-      "endColumn": 7
+      "endColumn": 7,
+      "symbol": "result",
+      "declaration": {
+        "file": null,
+        "line": 24,
+        "column": 1,
+        "endLine": 24,
+        "endColumn": 7
+      },
+      "usage": "declaration",
+      "bindingId": "[null,24,1]"
     },
     {
       "kind": "punctuation",
