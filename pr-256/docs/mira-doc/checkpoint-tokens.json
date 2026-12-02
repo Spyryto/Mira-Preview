@@ -757,25 +757,52 @@
       "endColumn": 23
     },
     {
-      "kind": "word",
+      "kind": "selector-declaration",
       "line": 5,
       "column": 1,
       "endLine": 5,
-      "endColumn": 11
+      "endColumn": 11,
+      "symbol": "checkpoint count:",
+      "declaration": {
+        "file": null,
+        "line": 5,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Number",
+      "typeRole": "declaration"
     },
     {
-      "kind": "word",
+      "kind": "selector-declaration",
       "line": 5,
       "column": 12,
       "endLine": 5,
-      "endColumn": 17
+      "endColumn": 17,
+      "symbol": "checkpoint count:",
+      "declaration": {
+        "file": null,
+        "line": 5,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Number",
+      "typeRole": "declaration"
     },
     {
-      "kind": "punctuation",
+      "kind": "selector-declaration",
       "line": 5,
       "column": 17,
       "endLine": 5,
-      "endColumn": 18
+      "endColumn": 18,
+      "symbol": "checkpoint count:",
+      "declaration": {
+        "file": null,
+        "line": 5,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Number",
+      "typeRole": "declaration"
     },
     {
       "kind": "binding-parameter",
@@ -1130,25 +1157,52 @@
       "endColumn": 56
     },
     {
-      "kind": "word",
+      "kind": "selector-declaration",
       "line": 10,
       "column": 1,
       "endLine": 10,
-      "endColumn": 11
+      "endColumn": 11,
+      "symbol": "checkpoint slots:",
+      "declaration": {
+        "file": null,
+        "line": 10,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Number",
+      "typeRole": "declaration"
     },
     {
-      "kind": "word",
+      "kind": "selector-declaration",
       "line": 10,
       "column": 12,
       "endLine": 10,
-      "endColumn": 17
+      "endColumn": 17,
+      "symbol": "checkpoint slots:",
+      "declaration": {
+        "file": null,
+        "line": 10,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Number",
+      "typeRole": "declaration"
     },
     {
-      "kind": "punctuation",
+      "kind": "selector-declaration",
       "line": 10,
       "column": 17,
       "endLine": 10,
-      "endColumn": 18
+      "endColumn": 18,
+      "symbol": "checkpoint slots:",
+      "declaration": {
+        "file": null,
+        "line": 10,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Number",
+      "typeRole": "declaration"
     },
     {
       "kind": "binding-parameter",
@@ -1362,25 +1416,52 @@
       "endColumn": 48
     },
     {
-      "kind": "word",
+      "kind": "selector-declaration",
       "line": 13,
       "column": 1,
       "endLine": 13,
-      "endColumn": 11
+      "endColumn": 11,
+      "symbol": "checkpoint view:",
+      "declaration": {
+        "file": null,
+        "line": 13,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> #GUI.View (Text)",
+      "typeRole": "declaration"
     },
     {
-      "kind": "word",
+      "kind": "selector-declaration",
       "line": 13,
       "column": 12,
       "endLine": 13,
-      "endColumn": 16
+      "endColumn": 16,
+      "symbol": "checkpoint view:",
+      "declaration": {
+        "file": null,
+        "line": 13,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> #GUI.View (Text)",
+      "typeRole": "declaration"
     },
     {
-      "kind": "punctuation",
+      "kind": "selector-declaration",
       "line": 13,
       "column": 16,
       "endLine": 13,
-      "endColumn": 17
+      "endColumn": 17,
+      "symbol": "checkpoint view:",
+      "declaration": {
+        "file": null,
+        "line": 13,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> #GUI.View (Text)",
+      "typeRole": "declaration"
     },
     {
       "kind": "binding-parameter",

@@ -5858,8 +5858,8 @@
       "signature": "public var body:Null<Expr>",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 28,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L28",
+      "line": 29,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L29",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5878,8 +5878,8 @@
       "signature": "public function canonical():Definition",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 52,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L52",
+      "line": 53,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L53",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5888,8 +5888,8 @@
       "signature": "public var guiPrimitive:Bool",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 22,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L22",
+      "line": 23,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L23",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5898,8 +5898,8 @@
       "signature": "public var hasPublicSignature:Bool",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 19,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L19",
+      "line": 20,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L20",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5908,8 +5908,8 @@
       "signature": "public var importedGlobals:Array<String>",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 23,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L23",
+      "line": 24,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L24",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5918,8 +5918,8 @@
       "signature": "public var isAbstractContract:Bool",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 20,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L20",
+      "line": 21,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L21",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5928,8 +5928,8 @@
       "signature": "public var isExported:Bool",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 18,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L18",
+      "line": 19,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L19",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5938,8 +5938,8 @@
       "signature": "public function isFunction():Bool",
       "description": "Distingue una funzione keyword da un valore ordinario.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 74,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L74",
+      "line": 76,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L76",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5948,8 +5948,8 @@
       "signature": "public final isStatement:Bool",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 16,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L16",
+      "line": 17,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L17",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5963,13 +5963,23 @@
       "parent": "mira.syntax.Definition"
     },
     {
+      "id": "mira.syntax.Definition.labelTokens",
+      "kind": "field",
+      "signature": "public var labelTokens:Array<Token>",
+      "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
+      "path": "src/mira/syntax/Definition.hx",
+      "line": 15,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L15",
+      "parent": "mira.syntax.Definition"
+    },
+    {
       "id": "mira.syntax.Definition.modulePath",
       "kind": "field",
       "signature": "public var modulePath:Null<String>",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 17,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L17",
+      "line": 18,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L18",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -5998,8 +6008,8 @@
       "signature": "public function new(name:String, labels:Array<String>, parameters:Array<String>, bodyTokens:Array<Token>, origin:Token, isStatement:Bool = false, ?parameterOrigins:Array<Token>)",
       "description": "Costruisce una definizione con header e token del corpo.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 33,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L33",
+      "line": 34,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L34",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -6018,8 +6028,8 @@
       "signature": "public var parameterAnnotations:Array<Null<Type>>",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 25,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L25",
+      "line": 26,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L26",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -6048,8 +6058,8 @@
       "signature": "public var parameterTokens:Array<Array<Token>>",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 15,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L15",
+      "line": 16,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L16",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -6058,8 +6068,8 @@
       "signature": "public var resultAnnotation:Null<Type>",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 26,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L26",
+      "line": 27,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L27",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -6068,8 +6078,8 @@
       "signature": "public var resultAnnotationOrigin:Null<Token>",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 27,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L27",
+      "line": 28,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L28",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -6078,8 +6088,8 @@
       "signature": "public var scalarValue:Null<Expr>",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 31,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L31",
+      "line": 32,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L32",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -6088,8 +6098,8 @@
       "signature": "public function selector():String",
       "description": "Restituisce la firma canonica con due punti, per esempio `add:and:`.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 78,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L78",
+      "line": 80,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L80",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -6098,8 +6108,8 @@
       "signature": "public var typeParameters:Array<String>",
       "description": "Definizione Mira, valore o funzione keyword, con testo del corpo e origine.",
       "path": "src/mira/syntax/Definition.hx",
-      "line": 24,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L24",
+      "line": 25,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx#L25",
       "parent": "mira.syntax.Definition"
     },
     {
@@ -6117,8 +6127,8 @@
       "signature": "public static function annotatedName(tokens:Array<Token>,?names:Map<String,Type>,?aliases:Map<String,AliasTemplate>):{name:String,type:Null<Type>,typeOrigin:Null<Token>} { final opening = topLevel(tokens,\"(\"); if (opening < 0) return {name:readWords(tokens),type:null,typeOrigin:null}; if (opening == 0) throw new MiraError(\"Expected name before type annotation\",tokens[0]); final name = readWords(tokens.slice(0,opening)); if (!tokens[tokens.length-1].isSymbol(\")\")) throw new MiraError(\"Expected closing ) after type annotation\",tokens[opening]); final origin = opening + 1 < tokens.length - 1 ? tokens[opening+1] : tokens[opening]; final type = new TypeParser(tokens.slice(opening+1,tokens.length-1),origin,names,true,null,aliases).parse(); return {name:name,type:type,typeOrigin:origin}; } public static function splitHeader(tokens:Array<Token>):Array<Array<Token>>",
       "description": "Analizza le dichiarazioni e i loro terminatori.",
       "path": "src/mira/syntax/DefinitionParser.hx",
-      "line": 345,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/DefinitionParser.hx#L345",
+      "line": 348,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/DefinitionParser.hx#L348",
       "parent": "mira.syntax.DefinitionParser"
     },
     {
@@ -6137,8 +6147,8 @@
       "signature": "public static function topLevel(tokens:Array<Token>,symbol:String):Int",
       "description": "Analizza le dichiarazioni e i loro terminatori.",
       "path": "src/mira/syntax/DefinitionParser.hx",
-      "line": 380,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/DefinitionParser.hx#L380",
+      "line": 383,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/DefinitionParser.hx#L383",
       "parent": "mira.syntax.DefinitionParser"
     },
     {

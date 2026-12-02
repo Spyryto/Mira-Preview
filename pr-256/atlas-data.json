@@ -414,7 +414,7 @@
       "path": "src/mira/syntax/Definition.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 82,
+      "lines": 84,
       "imports": [
         "mira.lex.Token",
         "mira.types.Type"
@@ -427,7 +427,7 @@
       "path": "src/mira/syntax/DefinitionParser.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 401,
+      "lines": 404,
       "imports": [
         "mira.MiraError",
         "mira.lex.Token",
@@ -536,7 +536,7 @@
       "path": "src/mira/syntax/SemanticTokens.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 142,
+      "lines": 157,
       "imports": [
         "mira.Compiler",
         "mira.HostEnvironment",

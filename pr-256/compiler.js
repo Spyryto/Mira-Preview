@@ -5626,6 +5626,7 @@ class mira_syntax_Definition {
 		this.isExported = false;
 		this.modulePath = null;
 		this.parameterTokens = [];
+		this.labelTokens = [];
 		this.nameTokens = [];
 		this.name = name;
 		this.labels = labels;
@@ -5646,6 +5647,7 @@ class mira_syntax_Definition {
 		let d = new mira_syntax_Definition(this.isFunction() ? this.name : mira_resolve_ModuleIdentity.qualify(this.modulePath,this.name),labels,this.parameters,this.bodyTokens,this.origin,this.isStatement,this.parameterOrigins);
 		d.modulePath = this.modulePath;
 		d.nameTokens = this.nameTokens;
+		d.labelTokens = this.labelTokens;
 		d.parameterTokens = this.parameterTokens;
 		d.isExported = this.isExported;
 		d.hasPublicSignature = this.hasPublicSignature;
@@ -6084,6 +6086,7 @@ class mira_syntax_DefinitionParser {
 		let parameters = [];
 		let parameterOrigins = [];
 		let parameterTokens = [];
+		let labelTokens = [];
 		let annotations = [];
 		let _g2 = 0;
 		while(_g2 < parts.length) {
@@ -6094,6 +6097,13 @@ class mira_syntax_DefinitionParser {
 				throw new mira_MiraError("Expected label: parameter",part[0]);
 			}
 			labels.push(mira_syntax_DefinitionParser.readWords(part.slice(0,colon)));
+			let _g = 0;
+			let _g1 = part.slice(0,colon + 1);
+			while(_g < _g1.length) {
+				let token = _g1[_g];
+				++_g;
+				labelTokens.push(token);
+			}
 			let parameter = mira_syntax_DefinitionParser.annotatedName(part.slice(colon + 1),names,aliases);
 			parameters.push(parameter.name);
 			parameterOrigins.push(part[colon + 1]);
@@ -6102,6 +6112,7 @@ class mira_syntax_DefinitionParser {
 		}
 		let d = new mira_syntax_Definition("",labels,parameters,body,tokens[0],false,parameterOrigins);
 		d.parameterTokens = parameterTokens;
+		d.labelTokens = labelTokens;
 		if(typeParameters.length > 0) {
 			if(resultType == null || Lambda.exists(annotations,function(a) {
 				return a == null;
@@ -8360,12 +8371,39 @@ class mira_syntax_SemanticTokens {
 					anchor.bindingId = JSON.stringify([binding.anchor.file,binding.anchor.line,binding.anchor.column]);
 				}
 			}
+			let _g5 = 0;
+			while(_g5 < program.length) {
+				let definition = program[_g5];
+				++_g5;
+				if(!definition.isFunction() || definition.labelTokens.length == 0) {
+					continue;
+				}
+				let first = definition.labelTokens[0];
+				let declaration = { file : first.file, line : first.line, column : first.column};
+				let _g = 0;
+				let _g1 = definition.labelTokens;
+				while(_g < _g1.length) {
+					let token = _g1[_g];
+					++_g;
+					if(token.file != null) {
+						continue;
+					}
+					let anchor = anchors_h[token.line + ":" + token.column];
+					if(anchor == null || anchor.endLine != token.endLine || anchor.endColumn != token.endColumn || anchor.kind != "word" && anchor.kind != "punctuation") {
+						continue;
+					}
+					anchor.kind = "selector-declaration";
+					anchor.symbol = definition.selector();
+					anchor.declaration = declaration;
+					anchor.usage = "declaration";
+				}
+			}
 			let report = mira_syntax_UsageReport.build(program,origins,true);
 			let occurrences = report.occurrences;
-			let _g5 = 0;
-			while(_g5 < occurrences.length) {
-				let occurrence = occurrences[_g5];
-				++_g5;
+			let _g6 = 0;
+			while(_g6 < occurrences.length) {
+				let occurrence = occurrences[_g6];
+				++_g6;
 				if(occurrence.file != null) {
 					continue;
 				}
@@ -8407,7 +8445,7 @@ class mira_syntax_SemanticTokens {
 				while(_g1 < ranges.length) {
 					let range = ranges[_g1];
 					++_g1;
-					if(range.kind == "binding-global" && range.usage == "declaration" && Object.prototype.hasOwnProperty.call(byName_h,range.symbol)) {
+					if((range.kind == "binding-global" || range.kind == "selector-declaration") && range.usage == "declaration" && Object.prototype.hasOwnProperty.call(byName_h,range.symbol)) {
 						range.inferredType = byName_h[range.symbol];
 						range.typeRole = "declaration";
 					}
