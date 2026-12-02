@@ -67,7 +67,7 @@
       "path": "src/mira/Compiler.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 170,
+      "lines": 181,
       "imports": [
         "mira.emit.JsEmitter",
         "mira.emit.PhpEmitter",
@@ -452,7 +452,7 @@
       "path": "src/mira/syntax/ExpressionOrigins.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 60,
+      "lines": 74,
       "imports": [
         "mira.lex.Token",
         "mira.types.Type"
@@ -465,13 +465,14 @@
       "path": "src/mira/syntax/ExpressionParser.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 776,
+      "lines": 802,
       "imports": [
         "mira.MiraError",
         "mira.lex.Token",
         "mira.resolve.Mangle",
         "mira.resolve.SelectorResolver",
         "mira.resolve.Symbols",
+        "mira.syntax.ExpressionOrigins",
         "mira.types.Type"
       ],
       "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionParser.hx"
@@ -535,7 +536,7 @@
       "path": "src/mira/syntax/SemanticTokens.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 70,
+      "lines": 87,
       "imports": [
         "mira.Compiler",
         "mira.HostEnvironment",
@@ -1306,6 +1307,10 @@
     {
       "from": "mira.syntax.ExpressionParser",
       "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.syntax.ExpressionParser",
+      "to": "mira.syntax.ExpressionOrigins"
     },
     {
       "from": "mira.syntax.ExpressionParser",

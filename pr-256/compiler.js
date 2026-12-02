@@ -1017,7 +1017,23 @@ class mira_Compiler {
 			let key = definition.modulePath == null ? "" : definition.modulePath;
 			let locals = definition.isFunction() ? definition.parameters : [];
 			let localTypes = key == "" ? types : moduleTypes.h[key];
-			definition.body = new mira_syntax_ExpressionParser(definition.bodyTokens,scopes_h[key],locals,false,null,origins,localTypes,key == "" ? aliases : moduleAliases.h[key]).parse();
+			let bindingScope = null;
+			if(origins != null && origins.trackBindings) {
+				bindingScope = new haxe_ds_StringMap();
+				let _g = 0;
+				let _g1 = definition.parameters.length;
+				while(_g < _g1) {
+					let i = _g++;
+					if(i >= definition.parameterOrigins.length) {
+						continue;
+					}
+					let anchor = definition.parameterOrigins[i];
+					let binding = { name : definition.parameters[i], kind : "parameter", anchor : anchor};
+					bindingScope.h[binding.name] = binding;
+					origins.recordBinding(binding,[anchor],true);
+				}
+			}
+			definition.body = new mira_syntax_ExpressionParser(definition.bodyTokens,scopes_h[key],locals,false,null,origins,localTypes,key == "" ? aliases : moduleAliases.h[key],bindingScope).parse();
 		}
 		let _g2 = [];
 		let _g3 = 0;
@@ -6205,10 +6221,20 @@ var mira_syntax_Expr = $hxEnums["mira.syntax.Expr"] = { __ename__:true,__constru
 };
 mira_syntax_Expr.__constructs__ = [mira_syntax_Expr.Name,mira_syntax_Expr.HostRef,mira_syntax_Expr.Numeric,mira_syntax_Expr.Text,mira_syntax_Expr.BooleanLiteral,mira_syntax_Expr.FieldAccessor,mira_syntax_Expr.FieldGet,mira_syntax_Expr.OptionalFieldGet,mira_syntax_Expr.FieldSection,mira_syntax_Expr.Conditional,mira_syntax_Expr.Validate,mira_syntax_Expr.ValidateResult,mira_syntax_Expr.Variant,mira_syntax_Expr.Match,mira_syntax_Expr.Sequence,mira_syntax_Expr.Record,mira_syntax_Expr.Block,mira_syntax_Expr.Steps,mira_syntax_Expr.Local,mira_syntax_Expr.Binary,mira_syntax_Expr.OperatorSection,mira_syntax_Expr.Call,mira_syntax_Expr.HostCall,mira_syntax_Expr.Placeholder,mira_syntax_Expr.Section,mira_syntax_Expr.HostSection,mira_syntax_Expr.Apply];
 class mira_syntax_ExpressionOrigins {
-	constructor() {
+	constructor(trackBindings) {
+		if(trackBindings == null) {
+			trackBindings = false;
+		}
 		this.bindingTypes = new haxe_ds_ObjectMap();
 		this.selectorLabels = new haxe_ds_ObjectMap();
 		this.anchors = new haxe_ds_ObjectMap();
+		this.bindingOccurrences = [];
+		this.trackBindings = trackBindings;
+	}
+	recordBinding(binding,tokens,declaration) {
+		if(this.trackBindings && tokens.length > 0) {
+			this.bindingOccurrences.push({ binding : binding, tokens : tokens, declaration : declaration});
+		}
 	}
 	remember(expr,token) {
 		if(expr._hx_index != 23) {
@@ -6264,13 +6290,14 @@ Object.assign(mira_syntax_ExpressionOrigins.prototype, {
 	__class__: mira_syntax_ExpressionOrigins
 });
 class mira_syntax_ExpressionParser {
-	constructor(tokens,symbols,localNames,allowOperatorArgument,pendingLocals,origins,types,aliases) {
+	constructor(tokens,symbols,localNames,allowOperatorArgument,pendingLocals,origins,types,aliases,bindingScope) {
 		if(allowOperatorArgument == null) {
 			allowOperatorArgument = false;
 		}
 		this.operatorDepth = 0;
 		this.position = 0;
 		this.origins = origins;
+		this.bindingScope = bindingScope;
 		this.aliases = aliases;
 		this.types = types == null ? new haxe_ds_StringMap() : types;
 		this.tokens = tokens.slice();
@@ -6294,6 +6321,15 @@ class mira_syntax_ExpressionParser {
 			return expr;
 		} else {
 			return this.origins.rememberRange(expr,token,this.tokens[first],this.tokens[this.position - 1]);
+		}
+	}
+	recordReference(name,first) {
+		if(this.bindingScope == null || this.origins == null) {
+			return;
+		}
+		let binding = this.bindingScope.h[name];
+		if(binding != null) {
+			this.origins.recordBinding(binding,this.tokens.slice(first,this.position),false);
 		}
 	}
 	parse() {
@@ -6567,6 +6603,7 @@ class mira_syntax_ExpressionParser {
 		if(token.value == "_") {
 			if(this.localNames.indexOf("_") >= 0) {
 				this.consume();
+				this.recordReference("_",first);
 				let expr = mira_syntax_Expr.Name("_");
 				if(this.origins == null) {
 					return expr;
@@ -6594,7 +6631,7 @@ class mira_syntax_ExpressionParser {
 					args.push(mira_syntax_Expr.Placeholder);
 					++holes;
 				} else {
-					args.push(new mira_syntax_ExpressionParser(argumentTokens,this.symbols,this.localNames,true,this.pendingLocals,this.origins,this.types,this.aliases).parse());
+					args.push(new mira_syntax_ExpressionParser(argumentTokens,this.symbols,this.localNames,true,this.pendingLocals,this.origins,this.types,this.aliases,this.bindingScope).parse());
 				}
 			}
 			let selector = this.symbols.resolvedSelector(matched.selector);
@@ -6616,6 +6653,9 @@ class mira_syntax_ExpressionParser {
 				} else {
 					return this.origins.rememberRange(expr,token,this.tokens[first],this.tokens[this.position - 1]);
 				}
+			}
+			if(this.localNames.indexOf(name) >= 0) {
+				this.recordReference(name,first);
 			}
 			let expr = mira_syntax_Expr.Name(this.localNames.indexOf(name) >= 0 ? name : this.symbols.resolvedName(name));
 			if(this.origins == null) {
@@ -6665,7 +6705,7 @@ class mira_syntax_ExpressionParser {
 		if(start == this.position) {
 			throw new mira_MiraError("Expected then expression",this.current());
 		}
-		let whenTrue = new mira_syntax_ExpressionParser(this.tokens.slice(start,this.position),this.symbols,this.localNames,this.allowOperatorArgument,this.pendingLocals,this.origins,this.types,this.aliases).parse();
+		let whenTrue = new mira_syntax_ExpressionParser(this.tokens.slice(start,this.position),this.symbols,this.localNames,this.allowOperatorArgument,this.pendingLocals,this.origins,this.types,this.aliases,this.bindingScope).parse();
 		this.optionalSymbol(",");
 		this.requireWord("else");
 		this.optionalSymbol(":");
@@ -6702,7 +6742,7 @@ class mira_syntax_ExpressionParser {
 		return -1;
 	}
 	matchExpression(opening) {
-		let input = new mira_syntax_ExpressionParser(this.tokens.slice(this.position + 2,opening),this.symbols,this.localNames.slice(),false,this.pendingLocals.slice(),this.origins,this.types,this.aliases).parse();
+		let input = new mira_syntax_ExpressionParser(this.tokens.slice(this.position + 2,opening),this.symbols,this.localNames.slice(),false,this.pendingLocals.slice(),this.origins,this.types,this.aliases,this.bindingScope).parse();
 		this.position = opening + 1;
 		let tags = [];
 		let handlers = [];
@@ -6904,6 +6944,10 @@ class mira_syntax_ExpressionParser {
 	}
 	block() {
 		this.consume();
+		let outerScope = this.bindingScope;
+		if(this.bindingScope != null) {
+			this.bindingScope = haxe_ds_StringMap.createCopy(this.bindingScope.h);
+		}
 		let parameters = [];
 		let annotations = [];
 		let emitted = [];
@@ -6915,6 +6959,7 @@ class mira_syntax_ExpressionParser {
 					throw new mira_MiraError("Expected block parameter",parameterToken);
 				}
 				let binding = mira_syntax_DefinitionParser.annotatedName(this.tokens.slice(this.position,end),this.types,this.aliases);
+				let first = this.position;
 				this.position = end;
 				let parameter = binding.name;
 				annotations.push(binding.type);
@@ -6933,6 +6978,11 @@ class mira_syntax_ExpressionParser {
 					if(outer != parameter && mira_resolve_Mangle.name(outer) == symbol) {
 						throw new mira_MiraError("Generated-name collision for block parameter " + parameter + " with visible name " + outer,parameterToken);
 					}
+				}
+				if(this.bindingScope != null && this.origins != null) {
+					let identity = { name : parameter, kind : "parameter", anchor : parameterToken};
+					this.bindingScope.h[parameter] = identity;
+					this.origins.recordBinding(identity,this.tokens.slice(first,first + parameter.split(" ").length),true);
 				}
 				parameters.push(parameter);
 				emitted.push(symbol);
@@ -6967,6 +7017,7 @@ class mira_syntax_ExpressionParser {
 			if(nameEnd >= 0) {
 				let nameToken = this.current();
 				let binding = mira_syntax_DefinitionParser.annotatedName(this.tokens.slice(this.position,nameEnd),this.types,this.aliases);
+				let first = this.position;
 				this.position = nameEnd;
 				let name = binding.name;
 				let symbol = mira_resolve_Mangle.name(name);
@@ -6999,6 +7050,11 @@ class mira_syntax_ExpressionParser {
 				expressions.push(local);
 				taken.push(symbol);
 				this.localNames.unshift(name);
+				if(this.bindingScope != null && this.origins != null) {
+					let identity = { name : name, kind : "local", anchor : nameToken};
+					this.bindingScope.h[name] = identity;
+					this.origins.recordBinding(identity,this.tokens.slice(first,first + name.split(" ").length),true);
+				}
 				bindings.push(name);
 				if(this.current().isSymbol("}")) {
 					throw new mira_MiraError("A block must end with a value expression",this.current());
@@ -7039,6 +7095,7 @@ class mira_syntax_ExpressionParser {
 			++_g4;
 			this.pendingLocals.pop();
 		}
+		this.bindingScope = outerScope;
 		this.requireSymbol("}");
 		let body = expressions.length == 1 ? expressions[0] : mira_syntax_Expr.Steps(expressions);
 		let block = mira_syntax_Expr.Block(parameters,body);
@@ -8231,14 +8288,40 @@ class mira_syntax_SemanticTokens {
 		let resolution = "resolved-selectors";
 		let diagnostic = null;
 		try {
-			let origins = new mira_syntax_ExpressionOrigins();
+			let origins = new mira_syntax_ExpressionOrigins(true);
 			let program = mira_Compiler.parse(source,host,readModule,null,origins,new mira_types_TypeVisibility(),providers,true,true);
+			let _g = 0;
+			let _g1 = origins.bindingOccurrences;
+			while(_g < _g1.length) {
+				let occurrence = _g1[_g];
+				++_g;
+				let binding = occurrence.binding;
+				let declaration = { file : binding.anchor.file, line : binding.anchor.line, column : binding.anchor.column, endLine : binding.anchor.endLine, endColumn : binding.anchor.endColumn};
+				let _g2 = 0;
+				let _g3 = occurrence.tokens;
+				while(_g2 < _g3.length) {
+					let token = _g3[_g2];
+					++_g2;
+					if(token.file != null) {
+						continue;
+					}
+					let anchor = anchors_h[token.line + ":" + token.column];
+					if(anchor == null || anchor.endLine != token.endLine || anchor.endColumn != token.endColumn || anchor.kind != "word" && anchor.kind != "placeholder") {
+						continue;
+					}
+					anchor.kind = "binding-" + binding.kind;
+					anchor.symbol = binding.name;
+					anchor.declaration = declaration;
+					anchor.usage = occurrence.declaration ? "declaration" : "reference";
+					anchor.bindingId = JSON.stringify([binding.anchor.file,binding.anchor.line,binding.anchor.column]);
+				}
+			}
 			let report = mira_syntax_UsageReport.build(program,origins,true);
 			let occurrences = report.occurrences;
-			let _g = 0;
-			while(_g < occurrences.length) {
-				let occurrence = occurrences[_g];
-				++_g;
+			let _g2 = 0;
+			while(_g2 < occurrences.length) {
+				let occurrence = occurrences[_g2];
+				++_g2;
 				if(occurrence.file != null) {
 					continue;
 				}
@@ -8247,10 +8330,10 @@ class mira_syntax_SemanticTokens {
 				}
 				let labels = occurrence.labels;
 				let spans = labels.length == 0 ? [occurrence] : labels;
-				let _g1 = 0;
-				while(_g1 < spans.length) {
-					let span = spans[_g1];
-					++_g1;
+				let _g = 0;
+				while(_g < spans.length) {
+					let span = spans[_g];
+					++_g;
 					if(span.file != null) {
 						continue;
 					}

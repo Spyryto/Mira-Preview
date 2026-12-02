@@ -4562,8 +4562,8 @@
       "signature": "public static function check(source:String, ?host:HostEnvironment, ?readModule:String->Null<String>, ?entry:String, ?providers:mira.resolve.ProviderBindings):Array<Dynamic>",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 107,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L107",
+      "line": 118,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L118",
       "parent": "mira.Compiler"
     },
     {
@@ -4572,8 +4572,8 @@
       "signature": "public static function inspectTokens(source:String):String",
       "description": "Restituisce una stringa JSON con token, testi e coordinate sorgente.",
       "path": "src/mira/Compiler.hx",
-      "line": 156,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L156",
+      "line": 167,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L167",
       "parent": "mira.Compiler"
     },
     {
@@ -4582,8 +4582,8 @@
       "signature": "public static function interfaces(source:String,?host:HostEnvironment,?readModule:String->Null<String>,?entry:String,?providers:mira.resolve.ProviderBindings):Dynamic",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 121,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L121",
+      "line": 132,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L132",
       "parent": "mira.Compiler"
     },
     {
@@ -4602,8 +4602,8 @@
       "signature": "public static function scopeAt(source:String,line:Int,column:Int,?host:HostEnvironment,?readModule:String->Null<String>):Dynamic",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 114,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L114",
+      "line": 125,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L125",
       "parent": "mira.Compiler"
     },
     {
@@ -4612,8 +4612,8 @@
       "signature": "public static function specialize(source:String,name:String,args:Array<mira.types.Type>,?host:HostEnvironment, ?readModule:String->Null<String>,?entry:String):Dynamic",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 142,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L142",
+      "line": 153,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L153",
       "parent": "mira.Compiler"
     },
     {
@@ -4622,8 +4622,8 @@
       "signature": "public static function transpile(source:String, target:Target, ?host:HostEnvironment, ?locations:Array<GeneratedLocation>, ?readModule:String->Null<String>, ?entry:String):String",
       "description": "Converte il sorgente Mira nel target tipizzato `JavaScript` o `Php`.",
       "path": "src/mira/Compiler.hx",
-      "line": 67,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L67",
+      "line": 78,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L78",
       "parent": "mira.Compiler"
     },
     {
@@ -4632,8 +4632,8 @@
       "signature": "public static function transpileChecked(source:String,target:Target,?host:HostEnvironment, ?locations:Array<GeneratedLocation>,?readModule:String->Null<String>,?entry:String, ?treeShake:Bool = false, ?optimization:Dynamic, ?providers:mira.resolve.ProviderBindings, ?profile:mira.CompileProfile):String",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 81,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L81",
+      "line": 92,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L92",
       "parent": "mira.Compiler"
     },
     {
@@ -4642,8 +4642,8 @@
       "signature": "public static function usages(source:String,?host:HostEnvironment,?readModule:String->Null<String>,?entry:String,?providers:mira.resolve.ProviderBindings):Dynamic",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 151,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L151",
+      "line": 162,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L162",
       "parent": "mira.Compiler"
     },
     {
@@ -6426,8 +6426,8 @@
       "signature": "class ExpressionOrigins",
       "description": "Tipo dichiarato nel compilatore Haxe.",
       "path": "src/mira/syntax/ExpressionOrigins.hx",
-      "line": 8,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L8"
+      "line": 13,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L13"
     },
     {
       "id": "mira.syntax.ExpressionOrigins.annotations",
@@ -6435,8 +6435,18 @@
       "signature": "public function annotations(expr:Expr):Null<Array<Null<Type>>> return bindingTypes.get(expr); public function inherit(rewritten:Expr, original:Expr):Expr",
       "description": "Membro pubblico di mira.syntax.ExpressionOrigins.",
       "path": "src/mira/syntax/ExpressionOrigins.hx",
-      "line": 51,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L51",
+      "line": 65,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L65",
+      "parent": "mira.syntax.ExpressionOrigins"
+    },
+    {
+      "id": "mira.syntax.ExpressionOrigins.bindingOccurrences",
+      "kind": "field",
+      "signature": "public final bindingOccurrences:Array<{binding:LexicalBinding,tokens:Array<Token>,declaration:Bool}>",
+      "description": "Membro pubblico di mira.syntax.ExpressionOrigins.",
+      "path": "src/mira/syntax/ExpressionOrigins.hx",
+      "line": 17,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L17",
       "parent": "mira.syntax.ExpressionOrigins"
     },
     {
@@ -6445,8 +6455,8 @@
       "signature": "public function get(expr:Expr):Null<Token> return anchors.get(expr); public function rememberSelector(expr:Expr, labels:Array<Token>):Expr",
       "description": "Membro pubblico di mira.syntax.ExpressionOrigins.",
       "path": "src/mira/syntax/ExpressionOrigins.hx",
-      "line": 37,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L37",
+      "line": 51,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L51",
       "parent": "mira.syntax.ExpressionOrigins"
     },
     {
@@ -6455,18 +6465,28 @@
       "signature": "public function labelsOf(expr:Expr):Null<Array<Token>> return selectorLabels.get(expr); public function annotate(expr:Expr, types:Array<Null<Type>>):Expr",
       "description": "Membro pubblico di mira.syntax.ExpressionOrigins.",
       "path": "src/mira/syntax/ExpressionOrigins.hx",
-      "line": 44,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L44",
+      "line": 58,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L58",
       "parent": "mira.syntax.ExpressionOrigins"
     },
     {
       "id": "mira.syntax.ExpressionOrigins.new",
       "kind": "constructor",
-      "signature": "public function new()",
+      "signature": "public function new(trackBindings:Bool = false)",
       "description": "Membro pubblico di mira.syntax.ExpressionOrigins.",
       "path": "src/mira/syntax/ExpressionOrigins.hx",
-      "line": 14,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L14",
+      "line": 22,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L22",
+      "parent": "mira.syntax.ExpressionOrigins"
+    },
+    {
+      "id": "mira.syntax.ExpressionOrigins.recordBinding",
+      "kind": "method",
+      "signature": "public function recordBinding(binding:LexicalBinding,tokens:Array<Token>,declaration:Bool):Void",
+      "description": "Membro pubblico di mira.syntax.ExpressionOrigins.",
+      "path": "src/mira/syntax/ExpressionOrigins.hx",
+      "line": 26,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L26",
       "parent": "mira.syntax.ExpressionOrigins"
     },
     {
@@ -6475,8 +6495,8 @@
       "signature": "public function remember(expr:Expr, token:Token):Expr",
       "description": "Membro pubblico di mira.syntax.ExpressionOrigins.",
       "path": "src/mira/syntax/ExpressionOrigins.hx",
-      "line": 16,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L16",
+      "line": 30,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L30",
       "parent": "mira.syntax.ExpressionOrigins"
     },
     {
@@ -6485,8 +6505,18 @@
       "signature": "public function rememberRange(expr:Expr, anchor:Token, first:Token, last:Token):Expr",
       "description": "Membro pubblico di mira.syntax.ExpressionOrigins.",
       "path": "src/mira/syntax/ExpressionOrigins.hx",
-      "line": 26,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L26",
+      "line": 40,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L40",
+      "parent": "mira.syntax.ExpressionOrigins"
+    },
+    {
+      "id": "mira.syntax.ExpressionOrigins.trackBindings",
+      "kind": "field",
+      "signature": "public final trackBindings:Bool",
+      "description": "Membro pubblico di mira.syntax.ExpressionOrigins.",
+      "path": "src/mira/syntax/ExpressionOrigins.hx",
+      "line": 16,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx#L16",
       "parent": "mira.syntax.ExpressionOrigins"
     },
     {
@@ -6495,17 +6525,17 @@
       "signature": "class ExpressionParser",
       "description": "Analizza espressioni e risolve selettori tramite Symbols.",
       "path": "src/mira/syntax/ExpressionParser.hx",
-      "line": 9,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionParser.hx#L9"
+      "line": 10,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionParser.hx#L10"
     },
     {
       "id": "mira.syntax.ExpressionParser.new",
       "kind": "constructor",
-      "signature": "public function new(tokens:Array<Token>, symbols:Symbols, localNames:Array<String>, ?allowOperatorArgument:Bool = false, ?pendingLocals:Array<String>, ?origins:ExpressionOrigins, ?types:Map<String,Type>, ?aliases:Map<String,AliasTemplate>)",
+      "signature": "public function new(tokens:Array<Token>, symbols:Symbols, localNames:Array<String>, ?allowOperatorArgument:Bool = false, ?pendingLocals:Array<String>, ?origins:ExpressionOrigins, ?types:Map<String,Type>, ?aliases:Map<String,AliasTemplate>, ?bindingScope:Map<String,LexicalBinding>)",
       "description": "Crea il parser per i token di un'espressione e uno scope di parametri.",
       "path": "src/mira/syntax/ExpressionParser.hx",
-      "line": 26,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionParser.hx#L26",
+      "line": 28,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionParser.hx#L28",
       "parent": "mira.syntax.ExpressionParser"
     },
     {
@@ -6514,8 +6544,8 @@
       "signature": "public function parse():Expr",
       "description": "Restituisce l'espressione canonica dopo aver consumato tutti i token.",
       "path": "src/mira/syntax/ExpressionParser.hx",
-      "line": 49,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionParser.hx#L49",
+      "line": 58,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionParser.hx#L58",
       "parent": "mira.syntax.ExpressionParser"
     },
     {

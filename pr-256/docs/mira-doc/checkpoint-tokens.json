@@ -74,11 +74,21 @@
       "endColumn": 18
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 5,
       "column": 19,
       "endLine": 5,
-      "endColumn": 25
+      "endColumn": 25,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 5,
+        "column": 19,
+        "endLine": 5,
+        "endColumn": 25
+      },
+      "usage": "declaration",
+      "bindingId": "[null,5,19]"
     },
     {
       "kind": "punctuation",
@@ -137,11 +147,21 @@
       "endColumn": 7
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 6,
       "column": 7,
       "endLine": 6,
-      "endColumn": 13
+      "endColumn": 13,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 5,
+        "column": 19,
+        "endLine": 5,
+        "endColumn": 25
+      },
+      "usage": "reference",
+      "bindingId": "[null,5,19]"
     },
     {
       "kind": "operator",
@@ -207,11 +227,21 @@
       "endColumn": 13
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 7,
       "column": 13,
       "endLine": 7,
-      "endColumn": 19
+      "endColumn": 19,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 5,
+        "column": 19,
+        "endLine": 5,
+        "endColumn": 25
+      },
+      "usage": "reference",
+      "bindingId": "[null,5,19]"
     },
     {
       "kind": "operator",
@@ -277,11 +307,21 @@
       "endColumn": 15
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 8,
       "column": 15,
       "endLine": 8,
-      "endColumn": 21
+      "endColumn": 21,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 5,
+        "column": 19,
+        "endLine": 5,
+        "endColumn": 25
+      },
+      "usage": "reference",
+      "bindingId": "[null,5,19]"
     },
     {
       "kind": "operator",
@@ -375,11 +415,21 @@
       "endColumn": 18
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 10,
       "column": 19,
       "endLine": 10,
-      "endColumn": 25
+      "endColumn": 25,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 10,
+        "column": 19,
+        "endLine": 10,
+        "endColumn": 25
+      },
+      "usage": "declaration",
+      "bindingId": "[null,10,19]"
     },
     {
       "kind": "punctuation",
@@ -494,11 +544,21 @@
       "usage": "call"
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 11,
       "column": 31,
       "endLine": 11,
-      "endColumn": 37
+      "endColumn": 37,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 10,
+        "column": 19,
+        "endLine": 10,
+        "endColumn": 25
+      },
+      "usage": "reference",
+      "bindingId": "[null,10,19]"
     },
     {
       "kind": "punctuation",
@@ -571,11 +631,21 @@
       "endColumn": 17
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 13,
       "column": 18,
       "endLine": 13,
-      "endColumn": 24
+      "endColumn": 24,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 13,
+        "column": 18,
+        "endLine": 13,
+        "endColumn": 24
+      },
+      "usage": "declaration",
+      "bindingId": "[null,13,18]"
     },
     {
       "kind": "punctuation",
@@ -760,11 +830,21 @@
       "usage": "call"
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 15,
       "column": 32,
       "endLine": 15,
-      "endColumn": 38
+      "endColumn": 38,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 13,
+        "column": 18,
+        "endLine": 13,
+        "endColumn": 24
+      },
+      "usage": "reference",
+      "bindingId": "[null,13,18]"
     },
     {
       "kind": "punctuation",
@@ -907,11 +987,21 @@
       "endColumn": 16
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 16,
       "column": 16,
       "endLine": 16,
-      "endColumn": 19
+      "endColumn": 19,
+      "symbol": "old",
+      "declaration": {
+        "file": null,
+        "line": 16,
+        "column": 16,
+        "endLine": 16,
+        "endColumn": 19
+      },
+      "usage": "declaration",
+      "bindingId": "[null,16,16]"
     },
     {
       "kind": "punctuation",
@@ -921,11 +1011,21 @@
       "endColumn": 20
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 16,
       "column": 21,
       "endLine": 16,
-      "endColumn": 28
+      "endColumn": 28,
+      "symbol": "entered",
+      "declaration": {
+        "file": null,
+        "line": 16,
+        "column": 21,
+        "endLine": 16,
+        "endColumn": 28
+      },
+      "usage": "declaration",
+      "bindingId": "[null,16,21]"
     },
     {
       "kind": "operator",
@@ -935,11 +1035,21 @@
       "endColumn": 30
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 16,
       "column": 31,
       "endLine": 16,
-      "endColumn": 38
+      "endColumn": 38,
+      "symbol": "entered",
+      "declaration": {
+        "file": null,
+        "line": 16,
+        "column": 21,
+        "endLine": 16,
+        "endColumn": 28
+      },
+      "usage": "reference",
+      "bindingId": "[null,16,21]"
     },
     {
       "kind": "punctuation",
@@ -1124,11 +1234,21 @@
       "usage": "call"
     },
     {
-      "kind": "word",
+      "kind": "binding-parameter",
       "line": 19,
       "column": 32,
       "endLine": 19,
-      "endColumn": 38
+      "endColumn": 38,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 13,
+        "column": 18,
+        "endLine": 13,
+        "endColumn": 24
+      },
+      "usage": "reference",
+      "bindingId": "[null,13,18]"
     },
     {
       "kind": "punctuation",
