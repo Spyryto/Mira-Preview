@@ -336,7 +336,7 @@
       "path": "src/mira/resolve/SelectorResolver.hx",
       "group": "Resolver",
       "language": "Haxe",
-      "lines": 125,
+      "lines": 130,
       "imports": [
         "mira.MiraError",
         "mira.lex.Token",
@@ -452,7 +452,7 @@
       "path": "src/mira/syntax/ExpressionOrigins.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 50,
+      "lines": 60,
       "imports": [
         "mira.lex.Token",
         "mira.types.Type"
@@ -535,7 +535,7 @@
       "path": "src/mira/syntax/SemanticTokens.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 62,
+      "lines": 70,
       "imports": [
         "mira.Compiler",
         "mira.HostEnvironment",
@@ -568,7 +568,7 @@
       "path": "src/mira/syntax/UsageReport.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 70,
+      "lines": 78,
       "imports": [
         "mira.lex.Token",
         "mira.resolve.Symbols"

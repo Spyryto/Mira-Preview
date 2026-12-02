@@ -4137,10 +4137,11 @@ Object.assign(mira_resolve_ProviderBindings.prototype, {
 	__class__: mira_resolve_ProviderBindings
 });
 class mira_resolve_SelectorMatch {
-	constructor(selector,$arguments,end) {
+	constructor(selector,$arguments,end,labels) {
 		this.selector = selector;
 		this.arguments = $arguments;
 		this.end = end;
+		this.labels = labels;
 	}
 }
 mira_resolve_SelectorMatch.__name__ = true;
@@ -4183,6 +4184,7 @@ class mira_resolve_SelectorResolver {
 	matchDefinition(tokens,start,definition) {
 		let cursor = start;
 		let $arguments = [];
+		let labels = [];
 		let _g = 0;
 		let _g1 = definition.labels.length;
 		while(_g < _g1) {
@@ -4191,10 +4193,11 @@ class mira_resolve_SelectorResolver {
 			if(!mira_resolve_Symbols.matchesWords(tokens,cursor,label)) {
 				return null;
 			}
-			cursor += label.split(" ").length;
+			let labelEnd = cursor + label.split(" ").length;
+			while(cursor < labelEnd) labels.push(tokens[cursor++]);
 			let punctuated = cursor < tokens.length && tokens[cursor].isSymbol(":");
 			if(punctuated) {
-				++cursor;
+				labels.push(tokens[cursor++]);
 			}
 			if(cursor >= tokens.length) {
 				return null;
@@ -4251,7 +4254,7 @@ class mira_resolve_SelectorResolver {
 				++cursor;
 			}
 		}
-		return new mira_resolve_SelectorMatch(definition.selector(),$arguments,cursor);
+		return new mira_resolve_SelectorMatch(definition.selector(),$arguments,cursor,labels);
 	}
 }
 mira_resolve_SelectorResolver.__name__ = true;
@@ -6204,6 +6207,7 @@ mira_syntax_Expr.__constructs__ = [mira_syntax_Expr.Name,mira_syntax_Expr.HostRe
 class mira_syntax_ExpressionOrigins {
 	constructor() {
 		this.bindingTypes = new haxe_ds_ObjectMap();
+		this.selectorLabels = new haxe_ds_ObjectMap();
 		this.anchors = new haxe_ds_ObjectMap();
 	}
 	remember(expr,token) {
@@ -6224,6 +6228,13 @@ class mira_syntax_ExpressionOrigins {
 	get(expr) {
 		return this.anchors.h[expr.__id__];
 	}
+	rememberSelector(expr,labels) {
+		this.selectorLabels.set(expr,labels);
+		return expr;
+	}
+	labelsOf(expr) {
+		return this.selectorLabels.h[expr.__id__];
+	}
 	annotate(expr,types) {
 		if(Lambda.exists(types,function(t) {
 			return t != null;
@@ -6237,6 +6248,10 @@ class mira_syntax_ExpressionOrigins {
 	}
 	inherit(rewritten,original) {
 		let token = this.get(original);
+		let labels = this.labelsOf(original);
+		if(labels != null && rewritten != original) {
+			this.rememberSelector(rewritten,labels);
+		}
 		if(token == null) {
 			return rewritten;
 		} else {
@@ -6582,20 +6597,13 @@ class mira_syntax_ExpressionParser {
 					args.push(new mira_syntax_ExpressionParser(argumentTokens,this.symbols,this.localNames,true,this.pendingLocals,this.origins,this.types,this.aliases).parse());
 				}
 			}
-			if(this.symbols.isHostSelector(matched.selector)) {
-				let expr = holes == 0 ? mira_syntax_Expr.HostCall(matched.selector,args) : mira_syntax_Expr.HostSection(matched.selector,args);
-				if(this.origins == null) {
-					return expr;
-				} else {
-					return this.origins.rememberRange(expr,token,this.tokens[first],this.tokens[this.position - 1]);
-				}
-			}
 			let selector = this.symbols.resolvedSelector(matched.selector);
-			let expr = holes == 0 ? mira_syntax_Expr.Call(selector,args) : mira_syntax_Expr.Section(selector,args);
+			let expr = this.symbols.isHostSelector(matched.selector) ? holes == 0 ? mira_syntax_Expr.HostCall(matched.selector,args) : mira_syntax_Expr.HostSection(matched.selector,args) : holes == 0 ? mira_syntax_Expr.Call(selector,args) : mira_syntax_Expr.Section(selector,args);
+			let result = this.origins == null ? expr : this.origins.rememberRange(expr,token,this.tokens[first],this.tokens[this.position - 1]);
 			if(this.origins == null) {
-				return expr;
+				return result;
 			} else {
-				return this.origins.rememberRange(expr,token,this.tokens[first],this.tokens[this.position - 1]);
+				return this.origins.rememberSelector(result,matched.labels);
 			}
 		}
 		let name = this.symbols.resolveName(this.tokens,this.position,this.localNames);
@@ -8223,7 +8231,9 @@ class mira_syntax_SemanticTokens {
 		let resolution = "resolved-selectors";
 		let diagnostic = null;
 		try {
-			let report = mira_Compiler.usages(source,host,readModule,null,providers);
+			let origins = new mira_syntax_ExpressionOrigins();
+			let program = mira_Compiler.parse(source,host,readModule,null,origins,new mira_types_TypeVisibility(),providers,true,true);
+			let report = mira_syntax_UsageReport.build(program,origins,true);
 			let occurrences = report.occurrences;
 			let _g = 0;
 			while(_g < occurrences.length) {
@@ -8232,14 +8242,27 @@ class mira_syntax_SemanticTokens {
 				if(occurrence.file != null) {
 					continue;
 				}
-				let anchor = anchors_h[Std.string(occurrence.line) + ":" + Std.string(occurrence.column)];
-				if(anchor == null || anchor.endLine != occurrence.endLine || anchor.endColumn != occurrence.endColumn || anchor.kind != "word" || occurrence.category == "unclassified") {
+				if(occurrence.category == "unclassified") {
 					continue;
 				}
-				anchor.kind = "selector-" + Std.string(occurrence.category);
-				anchor.symbol = occurrence.symbol;
-				anchor.declaration = occurrence.declaration;
-				anchor.usage = occurrence.kind;
+				let labels = occurrence.labels;
+				let spans = labels.length == 0 ? [occurrence] : labels;
+				let _g1 = 0;
+				while(_g1 < spans.length) {
+					let span = spans[_g1];
+					++_g1;
+					if(span.file != null) {
+						continue;
+					}
+					let anchor = anchors_h[Std.string(span.line) + ":" + Std.string(span.column)];
+					if(anchor == null || anchor.endLine != span.endLine || anchor.endColumn != span.endColumn || anchor.kind != "word" && anchor.kind != "punctuation") {
+						continue;
+					}
+					anchor.kind = "selector-" + Std.string(occurrence.category);
+					anchor.symbol = occurrence.symbol;
+					anchor.declaration = occurrence.declaration;
+					anchor.usage = occurrence.kind;
+				}
 			}
 		} catch( _g ) {
 			let _g1 = haxe_Exception.caught(_g);
@@ -8765,7 +8788,10 @@ Object.assign(mira_syntax_TypeParser.prototype, {
 	__class__: mira_syntax_TypeParser
 });
 class mira_syntax_UsageReport {
-	static build(program,origins) {
+	static build(program,origins,includeLabels) {
+		if(includeLabels == null) {
+			includeLabels = false;
+		}
 		let targets_h = Object.create(null);
 		let _g = 0;
 		while(_g < program.length) {
@@ -8794,7 +8820,25 @@ class mira_syntax_UsageReport {
 					}
 					let target = host ? null : targets_h[selector];
 					let category = host ? "host" : target != null ? "declared" : mira_resolve_Symbols.nativeSelectors().indexOf(selector) >= 0 ? "native" : "unclassified";
-					rows.push({ symbol : selector, kind : kind, category : category, caller : caller, callerModule : d.modulePath, file : token.file, line : token.line, column : token.column, endLine : token.endLine, endColumn : token.endColumn, declaration : target == null ? null : mira_syntax_UsageReport.location(target.origin)});
+					let row = { symbol : selector, kind : kind, category : category, caller : caller, callerModule : d.modulePath, file : token.file, line : token.line, column : token.column, endLine : token.endLine, endColumn : token.endColumn, declaration : target == null ? null : mira_syntax_UsageReport.location(target.origin)};
+					if(includeLabels) {
+						let labels = origins.labelsOf(expr);
+						let reference;
+						if(labels == null) {
+							reference = [];
+						} else {
+							let _g = [];
+							let _g1 = 0;
+							while(_g1 < labels.length) {
+								let label = labels[_g1];
+								++_g1;
+								_g.push({ file : label.file, line : label.line, column : label.column, endLine : label.endLine, endColumn : label.endColumn});
+							}
+							reference = _g;
+						}
+						row.labels = reference;
+					}
+					rows.push(row);
 				};
 				switch(expr._hx_index) {
 				case 0:
