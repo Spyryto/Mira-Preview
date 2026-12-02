@@ -536,7 +536,7 @@
       "path": "src/mira/syntax/SemanticTokens.hx",
       "group": "Parser",
       "language": "Haxe",
-      "lines": 100,
+      "lines": 142,
       "imports": [
         "mira.Compiler",
         "mira.HostEnvironment",
@@ -782,7 +782,7 @@
       "path": "src/mira/types/TypeChecker.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 1585,
+      "lines": 1633,
       "imports": [
         "mira.HostEnvironment",
         "mira.MiraError",

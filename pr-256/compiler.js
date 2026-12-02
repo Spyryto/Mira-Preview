@@ -8305,9 +8305,13 @@ class mira_syntax_SemanticTokens {
 		}
 		let resolution = "resolved-selectors";
 		let diagnostic = null;
+		let typing = "unavailable";
+		let typeDiagnostic = null;
+		let types = null;
 		try {
 			let origins = new mira_syntax_ExpressionOrigins(true);
-			let program = mira_Compiler.parse(source,host,readModule,null,origins,new mira_types_TypeVisibility(),providers,true,true);
+			let visibility = new mira_types_TypeVisibility();
+			let program = mira_Compiler.parse(source,host,readModule,null,origins,visibility,providers,true,true);
 			let globals_h = Object.create(null);
 			let _g = 0;
 			while(_g < program.length) {
@@ -8387,6 +8391,73 @@ class mira_syntax_SemanticTokens {
 					anchor.usage = occurrence.kind;
 				}
 			}
+			try {
+				let checker = new mira_types_TypeChecker(origins,host == null ? mira_HostEnvironment.empty() : host,null,visibility);
+				types = checker.inspectSourceTypes(program);
+				typing = "checked";
+				let declarations = types.declarations;
+				let byName_h = Object.create(null);
+				let _g = 0;
+				while(_g < declarations.length) {
+					let d = declarations[_g];
+					++_g;
+					byName_h[d.name] = d.type;
+				}
+				let _g1 = 0;
+				while(_g1 < ranges.length) {
+					let range = ranges[_g1];
+					++_g1;
+					if(range.kind == "binding-global" && range.usage == "declaration" && Object.prototype.hasOwnProperty.call(byName_h,range.symbol)) {
+						range.inferredType = byName_h[range.symbol];
+						range.typeRole = "declaration";
+					}
+				}
+				let candidates_h = Object.create(null);
+				let ambiguous_h = Object.create(null);
+				let expressions = types.expressions;
+				let _g2 = 0;
+				while(_g2 < expressions.length) {
+					let item = expressions[_g2];
+					++_g2;
+					let key = Std.string(item.anchor.line) + ":" + Std.string(item.anchor.column);
+					let previous = candidates_h[key];
+					if(previous != null && (previous.type != item.type || previous.kind != item.kind)) {
+						ambiguous_h[key] = true;
+					} else {
+						candidates_h[key] = item;
+					}
+				}
+				let h = candidates_h;
+				let _g_h = h;
+				let _g_keys = Object.keys(h);
+				let _g_length = _g_keys.length;
+				let _g_current = 0;
+				while(_g_current < _g_length) {
+					let key = _g_keys[_g_current++];
+					let _g_key = key;
+					let _g_value = _g_h[key];
+					let key1 = _g_key;
+					let item = _g_value;
+					if(Object.prototype.hasOwnProperty.call(ambiguous_h,key1)) {
+						continue;
+					}
+					let range = anchors_h[key1];
+					if(range == null || range.endLine != item.anchor.endLine || range.endColumn != item.anchor.endColumn || range.kind == "comment" || range.usage == "declaration") {
+						continue;
+					}
+					range.inferredType = item.type;
+					range.typeRole = item.kind;
+				}
+			} catch( _g ) {
+				let _g1 = haxe_Exception.caught(_g);
+				if(((_g1) instanceof mira_MiraError)) {
+					let error = _g1;
+					typing = "error";
+					typeDiagnostic = error.diagnostic;
+				} else {
+					throw _g;
+				}
+			}
 		} catch( _g ) {
 			let _g1 = haxe_Exception.caught(_g);
 			if(((_g1) instanceof mira_MiraError)) {
@@ -8405,7 +8476,7 @@ class mira_syntax_SemanticTokens {
 				return order;
 			}
 		});
-		return { schemaVersion : 1, resolution : resolution, diagnostic : diagnostic, ranges : ranges};
+		return { schemaVersion : 1, resolution : resolution, diagnostic : diagnostic, typing : typing, typeDiagnostic : typeDiagnostic, types : types, ranges : ranges};
 	}
 }
 mira_syntax_SemanticTokens.__name__ = true;
@@ -11082,6 +11153,8 @@ mira_types_Type.__constructs__ = [mira_types_Type.NamedType,mira_types_Type.Opaq
 class mira_types_TypeChecker {
 	constructor(origins,host,guards,visibility,comparisons,scalarMatches,provenPresence) {
 		this.moduleOwner = null;
+		this.sourceTypes = [];
+		this.collectSourceTypes = false;
 		this.inspectedOwner = null;
 		this.inspectedScope = null;
 		this.scopeColumn = -1;
@@ -11227,6 +11300,51 @@ class mira_types_TypeChecker {
 			}
 		}
 		return result;
+	}
+	inspectSourceTypes(program) {
+		this.collectSourceTypes = true;
+		let declarations = this.check(program);
+		this.collectSourceTypes = false;
+		let expressions = [];
+		let _g = 0;
+		let _g1 = this.sourceTypes;
+		while(_g < _g1.length) {
+			let item = _g1[_g];
+			++_g;
+			let anchor = item.anchor;
+			let span = anchor.expression;
+			let type = this.visibility.view(item.type,item.owner,$bind(this,this.prune));
+			expressions.push({ kind : item.kind, type : this.show(type), line : span == null ? anchor.line : span.line, column : span == null ? anchor.column : span.column, endLine : span == null ? anchor.endLine : span.endLine, endColumn : span == null ? anchor.endColumn : span.endColumn, anchor : { line : anchor.line, column : anchor.column, endLine : anchor.endLine, endColumn : anchor.endColumn}});
+		}
+		expressions.sort(function(a,b) {
+			let order = Reflect.compare(a.line,b.line);
+			if(order == 0) {
+				order = Reflect.compare(a.column,b.column);
+			}
+			if(order == 0) {
+				order = Reflect.compare(a.endLine,b.endLine);
+			}
+			if(order == 0) {
+				order = Reflect.compare(a.endColumn,b.endColumn);
+			}
+			if(order == 0) {
+				order = Reflect.compare(a.kind,b.kind);
+			}
+			if(order == 0) {
+				order = Reflect.compare(a.type,b.type);
+			}
+			return order;
+		});
+		let _g2 = [];
+		let _g3 = 0;
+		while(_g3 < declarations.length) {
+			let d = declarations[_g3];
+			++_g3;
+			if(d.file == null && d.name != "<expression>") {
+				_g2.push({ name : d.name, type : d.type, line : d.line, column : d.column});
+			}
+		}
+		return { declarations : _g2, expressions : expressions};
 	}
 	scopeAt(program,line,column) {
 		this.scopeLine = line;
@@ -14455,6 +14573,71 @@ class mira_types_TypeChecker {
 			}
 		}
 		let type = this.inferNode(expr,scope);
+		if(this.collectSourceTypes && anchor != null && anchor.file == null) {
+			let kind;
+			switch(expr._hx_index) {
+			case 0:
+				let _g = expr.value;
+				kind = "reference";
+				break;
+			case 1:
+				let _g1 = expr.name;
+				kind = "reference";
+				break;
+			case 2:
+				let _g2 = expr.value;
+				kind = "literal";
+				break;
+			case 3:
+				let _g3 = expr.value;
+				kind = "literal";
+				break;
+			case 4:
+				let _g4 = expr.value;
+				kind = "literal";
+				break;
+			case 6:
+				let _g5 = expr.record;
+				let _g6 = expr.key;
+				kind = "field";
+				break;
+			case 7:
+				let _g7 = expr.record;
+				let _g8 = expr.key;
+				let _g9 = expr.option;
+				kind = "field";
+				break;
+			case 19:
+				let _g10 = expr.symbol;
+				let _g11 = expr.left;
+				let _g12 = expr.right;
+				kind = "binary-result";
+				break;
+			case 21:
+				let _g13 = expr.selector;
+				let _g14 = expr.$arguments;
+				kind = "call-result";
+				break;
+			case 22:
+				let _g15 = expr.selector;
+				let _g16 = expr.$arguments;
+				kind = "call-result";
+				break;
+			case 24:
+				let _g17 = expr.selector;
+				let _g18 = expr.$arguments;
+				kind = "section";
+				break;
+			case 25:
+				let _g19 = expr.selector;
+				let _g20 = expr.$arguments;
+				kind = "section";
+				break;
+			default:
+				kind = "expression";
+			}
+			this.sourceTypes.push({ anchor : anchor, type : type, owner : this.moduleOwner, kind : kind});
+		}
 		let texts;
 		switch(expr._hx_index) {
 		case 0:

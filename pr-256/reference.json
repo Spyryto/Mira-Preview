@@ -8026,8 +8026,18 @@
       "signature": "public function check(program:Array<Definition>):Array<Dynamic>",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 99,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L99",
+      "line": 104,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L104",
+      "parent": "mira.types.TypeChecker"
+    },
+    {
+      "id": "mira.types.TypeChecker.inspectSourceTypes",
+      "kind": "method",
+      "signature": "public function inspectSourceTypes(program:Array<Definition>):Dynamic",
+      "description": "Membro pubblico di mira.types.TypeChecker.",
+      "path": "src/mira/types/TypeChecker.hx",
+      "line": 137,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L137",
       "parent": "mira.types.TypeChecker"
     },
     {
@@ -8036,8 +8046,8 @@
       "signature": "public function new(origins:ExpressionOrigins,host:HostEnvironment,?guards:haxe.ds.ObjectMap<Dynamic,NumericGuard>,?visibility:TypeVisibility,?comparisons:haxe.ds.ObjectMap<Dynamic,ScalarComparison>,?scalarMatches:haxe.ds.ObjectMap<Dynamic,Array<NativeCase>>,?provenPresence:haxe.ds.ObjectMap<Dynamic,Bool>)",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 64,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L64",
+      "line": 69,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L69",
       "parent": "mira.types.TypeChecker"
     },
     {
@@ -8046,8 +8056,8 @@
       "signature": "public function publicSchema(type:Type):Dynamic return describe(visibility.view(type,null,prune)); // Preserve declared slot order, including unused or reordered parameters. public function publicAliasSchema(alias:mira.syntax.AliasTemplate):Dynamic",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 1447,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L1447",
+      "line": 1495,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L1495",
       "parent": "mira.types.TypeChecker"
     },
     {
@@ -8056,8 +8066,8 @@
       "signature": "public function scopeAt(program:Array<Definition>,line:Int,column:Int):Dynamic",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 132,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L132",
+      "line": 168,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L168",
       "parent": "mira.types.TypeChecker"
     },
     {
@@ -8066,8 +8076,8 @@
       "signature": "public function specialize(program:Array<Definition>,name:String,args:Array<Type>):Dynamic",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 148,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L148",
+      "line": 184,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L184",
       "parent": "mira.types.TypeChecker"
     },
     {
