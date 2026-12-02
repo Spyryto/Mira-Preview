@@ -4975,8 +4975,8 @@
       "signature": "class Lexer",
       "description": "Scanner carattere per carattere del sottoinsieme Mira 0.2.",
       "path": "src/mira/lex/Lexer.hx",
-      "line": 4,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/lex/Lexer.hx#L4"
+      "line": 5,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/lex/Lexer.hx#L5"
     },
     {
       "id": "mira.lex.Lexer.new",
@@ -4984,18 +4984,18 @@
       "signature": "public function new(source:String, ?file:String)",
       "description": "Crea uno scanner per la stringa sorgente fornita.",
       "path": "src/mira/lex/Lexer.hx",
-      "line": 13,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/lex/Lexer.hx#L13",
+      "line": 14,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/lex/Lexer.hx#L14",
       "parent": "mira.lex.Lexer"
     },
     {
       "id": "mira.lex.Lexer.tokenize",
       "kind": "method",
-      "signature": "public function tokenize():Array<Token>",
+      "signature": "public function tokenize(?comments:Array<SourceSpan>):Array<Token>",
       "description": "Restituisce i token e il token finale, conservando riga e colonna.",
       "path": "src/mira/lex/Lexer.hx",
-      "line": 18,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/lex/Lexer.hx#L18",
+      "line": 19,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/lex/Lexer.hx#L19",
       "parent": "mira.lex.Lexer"
     },
     {
@@ -5620,8 +5620,8 @@
       "signature": "public static function ast(source:String, ?hostJson:String, ?modulesJson:String):Dynamic",
       "description": "API browser: restituisce JSON con AST canonico del programma.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 164,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L164",
+      "line": 173,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L173",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5630,8 +5630,8 @@
       "signature": "public static function check(source:String, ?hostJson:String, ?modulesJson:String, ?bindingsJson:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 100,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L100",
+      "line": 101,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L101",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5640,8 +5640,8 @@
       "signature": "public static function compile(source:String, targetName:String, ?hostJson:String, ?withLocations:Bool = false, ?modulesJson:String, ?checked:Bool = false, ?treeShake:Bool = false, ?bindingsJson:String, ?withProfile:Bool = false):Dynamic",
       "description": "API browser: `{ok,output}` o `{ok:false,message}` per `js` e `php`.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 65,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L65",
+      "line": 66,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L66",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5650,8 +5650,8 @@
       "signature": "public static function constantData(source:String,name:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 126,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L126",
+      "line": 127,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L127",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5660,8 +5660,8 @@
       "signature": "public static function exploreModules(source:String,?hostJson:String,?modulesJson:String,?bindingsJson:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 216,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L216",
+      "line": 225,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L225",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5670,8 +5670,8 @@
       "signature": "public static function grammarEmit(source:String,name:String,target:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 142,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L142",
+      "line": 143,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L143",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5680,8 +5680,8 @@
       "signature": "public static function grammarSource():String return haxe.Resource.getString(\"lib/grammar.mira\"); public static function grammarAnalyze(source:String,name:String,input:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 130,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L130",
+      "line": 131,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L131",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5690,8 +5690,8 @@
       "signature": "public static function interfaces(source:String,?hostJson:String,?modulesJson:String,?bindingsJson:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 200,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L200",
+      "line": 209,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L209",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5710,8 +5710,18 @@
       "signature": "public static function scopeAt(source:String,line:Int,column:Int,?hostJson:String,?modulesJson:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 108,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L108",
+      "line": 109,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L109",
+      "parent": "mira.studio.Bridge"
+    },
+    {
+      "id": "mira.studio.Bridge.semanticTokens",
+      "kind": "method",
+      "signature": "public static function semanticTokens(source:String,?hostJson:String,?modulesJson:String,?bindingsJson:String):Dynamic",
+      "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
+      "path": "src/mira/studio/Bridge.hx",
+      "line": 157,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L157",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5720,8 +5730,8 @@
       "signature": "public static function specialize(source:String,name:String,argsJson:String,?hostJson:String,?modulesJson:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 115,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L115",
+      "line": 116,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L116",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5730,8 +5740,8 @@
       "signature": "public static function tokens(source:String):Dynamic",
       "description": "API browser: restituisce i token JSON e le posizioni.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 152,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L152",
+      "line": 153,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L153",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5740,8 +5750,8 @@
       "signature": "public static function trace(source:String, ?hostJson:String, ?modulesJson:String, ?bindingsJson:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 249,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L249",
+      "line": 258,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L258",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5750,8 +5760,8 @@
       "signature": "public static function typedStylesSource():Null<String> return haxe.Resource.getString(\"lib/gui-typed-styles.mira\"); public static function styleContractSource():Null<String>",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 146,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L146",
+      "line": 147,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L147",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5760,8 +5770,8 @@
       "signature": "public static function usages(source:String,?hostJson:String,?modulesJson:String,?bindingsJson:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 156,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L156",
+      "line": 165,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L165",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -5770,8 +5780,8 @@
       "signature": "public static function verifyContract(source:String,provider:String,contract:String,?hostJson:String,?modulesJson:String):Dynamic",
       "description": "Interfaccia JavaScript esposta dal compilatore Haxe nel browser.",
       "path": "src/mira/studio/Bridge.hx",
-      "line": 208,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L208",
+      "line": 217,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx#L217",
       "parent": "mira.studio.Bridge"
     },
     {
@@ -6733,6 +6743,25 @@
       "line": 12,
       "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/PublicSignature.hx#L12",
       "parent": "mira.syntax.PublicSignature"
+    },
+    {
+      "id": "mira.syntax.SemanticTokens",
+      "kind": "class",
+      "signature": "class SemanticTokens",
+      "description": "Tipo dichiarato nel compilatore Haxe.",
+      "path": "src/mira/syntax/SemanticTokens.hx",
+      "line": 11,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/SemanticTokens.hx#L11"
+    },
+    {
+      "id": "mira.syntax.SemanticTokens.inspect",
+      "kind": "method",
+      "signature": "public static function inspect(source:String, ?host:HostEnvironment, ?readModule:String->Null<String>, ?providers:ProviderBindings):Dynamic",
+      "description": "Membro pubblico di mira.syntax.SemanticTokens.",
+      "path": "src/mira/syntax/SemanticTokens.hx",
+      "line": 13,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/SemanticTokens.hx#L13",
+      "parent": "mira.syntax.SemanticTokens"
     },
     {
       "id": "mira.syntax.TypeParser",

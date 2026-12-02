@@ -3693,7 +3693,7 @@ class mira_lex_Lexer {
 		this.source = source;
 		this.file = file;
 	}
-	tokenize() {
+	tokenize(comments) {
 		let tokens = [];
 		while(this.offset < this.source.length) {
 			let character = this.current();
@@ -3702,7 +3702,12 @@ class mira_lex_Lexer {
 				continue;
 			}
 			if(character == "#") {
+				let startLine = this.line;
+				let startColumn = this.column;
 				while(this.offset < this.source.length && this.current() != "\n") this.advance();
+				if(comments != null) {
+					comments.push({ line : startLine, column : startColumn, endLine : this.line, endColumn : this.column});
+				}
 				continue;
 			}
 			let tokenLine = this.line;
@@ -4543,7 +4548,7 @@ Object.assign(mira_resolve_Symbols.prototype, {
 class mira_studio_Bridge {
 	static main() {
 		let global = globalThis;
-		global["MiraStudioCompiler"] = { compile : mira_studio_Bridge.compile, check : mira_studio_Bridge.check, scopeAt : mira_studio_Bridge.scopeAt, specialize : mira_studio_Bridge.specialize, tokens : mira_studio_Bridge.tokens, ast : mira_studio_Bridge.ast, usages : mira_studio_Bridge.usages, trace : mira_studio_Bridge.trace, exploreModules : mira_studio_Bridge.exploreModules, interfaces : mira_studio_Bridge.interfaces, verifyContract : mira_studio_Bridge.verifyContract, constantData : mira_studio_Bridge.constantData, styleContractSource : mira_studio_Bridge.styleContractSource, typedStylesSource : mira_studio_Bridge.typedStylesSource, grammarSource : mira_studio_Bridge.grammarSource, grammarAnalyze : mira_studio_Bridge.grammarAnalyze, grammarEmit : mira_studio_Bridge.grammarEmit, version : "0.108"};
+		global["MiraStudioCompiler"] = { compile : mira_studio_Bridge.compile, check : mira_studio_Bridge.check, scopeAt : mira_studio_Bridge.scopeAt, specialize : mira_studio_Bridge.specialize, tokens : mira_studio_Bridge.tokens, semanticTokens : mira_studio_Bridge.semanticTokens, ast : mira_studio_Bridge.ast, usages : mira_studio_Bridge.usages, trace : mira_studio_Bridge.trace, exploreModules : mira_studio_Bridge.exploreModules, interfaces : mira_studio_Bridge.interfaces, verifyContract : mira_studio_Bridge.verifyContract, constantData : mira_studio_Bridge.constantData, styleContractSource : mira_studio_Bridge.styleContractSource, typedStylesSource : mira_studio_Bridge.typedStylesSource, grammarSource : mira_studio_Bridge.grammarSource, grammarAnalyze : mira_studio_Bridge.grammarAnalyze, grammarEmit : mira_studio_Bridge.grammarEmit, version : "0.108"};
 	}
 	static resolver(modulesJson) {
 		let files_h = Object.create(null);
@@ -4714,6 +4719,13 @@ class mira_studio_Bridge {
 	static tokens(source) {
 		return mira_studio_Bridge.safely(function() {
 			return mira_Compiler.inspectTokens(source);
+		});
+	}
+	static semanticTokens(source,hostJson,modulesJson,bindingsJson) {
+		return mira_studio_Bridge.safely(function() {
+			let host = hostJson == null ? mira_HostEnvironment.empty() : mira_HostEnvironment.fromJson(hostJson);
+			let providers = bindingsJson == null ? null : mira_resolve_ProviderBindings.fromJson(bindingsJson);
+			return JSON.stringify(mira_syntax_SemanticTokens.inspect(source,host,mira_studio_Bridge.resolver(modulesJson),providers),null,"  ");
 		});
 	}
 	static usages(source,hostJson,modulesJson,bindingsJson) {
@@ -8167,6 +8179,90 @@ mira_syntax_PublicSignature.__name__ = true;
 Object.assign(mira_syntax_PublicSignature.prototype, {
 	__class__: mira_syntax_PublicSignature
 });
+class mira_syntax_SemanticTokens {
+	static inspect(source,host,readModule,providers) {
+		let comments = [];
+		let lexical = new mira_lex_Lexer(source).tokenize(comments);
+		let ranges = [];
+		let anchors_h = Object.create(null);
+		let _g = 0;
+		while(_g < lexical.length) {
+			let token = lexical[_g];
+			++_g;
+			let kind;
+			switch(token.kind._hx_index) {
+			case 0:
+				kind = token.value == "true" || token.value == "false" ? "boolean" : token.value == "_" ? "placeholder" : "word";
+				break;
+			case 1:
+				kind = "number";
+				break;
+			case 2:
+				kind = "string";
+				break;
+			case 3:
+				kind = "()[]{}:,;".indexOf(token.value) >= 0 ? "punctuation" : "operator";
+				break;
+			case 4:
+				kind = null;
+				break;
+			}
+			if(kind == null) {
+				continue;
+			}
+			let row = { kind : kind, line : token.line, column : token.column, endLine : token.endLine, endColumn : token.endColumn};
+			ranges.push(row);
+			anchors_h[token.line + ":" + token.column] = row;
+		}
+		let _g1 = 0;
+		while(_g1 < comments.length) {
+			let comment = comments[_g1];
+			++_g1;
+			ranges.push({ kind : "comment", line : comment.line, column : comment.column, endLine : comment.endLine, endColumn : comment.endColumn});
+		}
+		let resolution = "resolved-selectors";
+		let diagnostic = null;
+		try {
+			let report = mira_Compiler.usages(source,host,readModule,null,providers);
+			let occurrences = report.occurrences;
+			let _g = 0;
+			while(_g < occurrences.length) {
+				let occurrence = occurrences[_g];
+				++_g;
+				if(occurrence.file != null) {
+					continue;
+				}
+				let anchor = anchors_h[Std.string(occurrence.line) + ":" + Std.string(occurrence.column)];
+				if(anchor == null || anchor.endLine != occurrence.endLine || anchor.endColumn != occurrence.endColumn || anchor.kind != "word" || occurrence.category == "unclassified") {
+					continue;
+				}
+				anchor.kind = "selector-" + Std.string(occurrence.category);
+				anchor.symbol = occurrence.symbol;
+				anchor.declaration = occurrence.declaration;
+				anchor.usage = occurrence.kind;
+			}
+		} catch( _g ) {
+			let _g1 = haxe_Exception.caught(_g);
+			if(((_g1) instanceof mira_MiraError)) {
+				let error = _g1;
+				resolution = "lexical";
+				diagnostic = error.diagnostic;
+			} else {
+				throw _g;
+			}
+		}
+		ranges.sort(function(a,b) {
+			let order = Reflect.compare(a.line,b.line);
+			if(order == 0) {
+				return Reflect.compare(a.column,b.column);
+			} else {
+				return order;
+			}
+		});
+		return { schemaVersion : 1, resolution : resolution, diagnostic : diagnostic, ranges : ranges};
+	}
+}
+mira_syntax_SemanticTokens.__name__ = true;
 class mira_syntax_TypeParser {
 	constructor(tokens,fallback,names,allowProjection,grammarResolver,aliases) {
 		if(allowProjection == null) {

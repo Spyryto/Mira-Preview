@@ -251,7 +251,7 @@
       "path": "src/mira/lex/Lexer.hx",
       "group": "Lexer",
       "language": "Haxe",
-      "lines": 157,
+      "lines": 161,
       "imports": [
         "mira.MiraError",
         "mira.lex.Token"
@@ -365,7 +365,7 @@
       "path": "src/mira/studio/Bridge.hx",
       "group": "Studio",
       "language": "Haxe",
-      "lines": 432,
+      "lines": 441,
       "imports": [
         "mira.Compiler",
         "mira.HostEnvironment",
@@ -528,6 +528,23 @@
         "mira.types.Type"
       ],
       "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/PublicSignature.hx"
+    },
+    {
+      "id": "mira.syntax.SemanticTokens",
+      "title": "SemanticTokens.hx",
+      "path": "src/mira/syntax/SemanticTokens.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 62,
+      "imports": [
+        "mira.Compiler",
+        "mira.HostEnvironment",
+        "mira.MiraError",
+        "mira.lex.Lexer",
+        "mira.lex.Token",
+        "mira.resolve.ProviderBindings"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/SemanticTokens.hx"
     },
     {
       "id": "mira.syntax.TypeParser",
@@ -1329,6 +1346,30 @@
     {
       "from": "mira.syntax.PublicSignature",
       "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.Compiler"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.HostEnvironment"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.lex.Lexer"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.resolve.ProviderBindings"
     },
     {
       "from": "mira.syntax.TypeParser",
