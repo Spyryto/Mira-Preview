@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="it">
+<head><script src="./preview-context.js?v=b52a606870f41d6b66d28f60d1f1066926ff16eb"></script><script>if(location.pathname.endsWith("/")&&!location.hash){const target=new URL("./ide.html",location.href);target.search=location.search;location.replace(target.href);}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#536387">
+  <meta name="description" content="Mira Studio: sperimenta la sintassi discorsiva, traspila in JavaScript e PHP, esplora token e AST. Anche offline.">
+  <title>Mira Studio · Sintassi discorsiva</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./atelier-tokens.css">
+  <link rel="stylesheet" href="./studio-atelier.css">
+  <link rel="stylesheet" href="./mira-atelier.css"><link rel="stylesheet" href="./studio-ui-status.css">
+</head>
+<body class="workbench-atelier mira-atelier" data-ui-status="provisional">
+  <div class="app">
+    <header class="masthead">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">m<span>.</span></div>
+        <div class="brand-copy">
+          <div class="brand-name">Mira <span>Studio</span></div>
+          <p>Codice a colpo d'occhio.</p>
+        </div>
+      </div>
+      <a class="connection" href="./archive/">Archivio</a>
+      <span id="connection" class="connection" aria-label="Stato connessione">● Offline-ready</span>
+    </header>
+
+    <div class="intro">
+      <p class="eyebrow">IL LABORATORIO DI MIRA <span id="languageVersion">V …</span></p>
+      <h1>Mira Workbench</h1>
+      <p>Editor, compilazione ed esplorazione del linguaggio. <a href="./ide.html">Apri IDE</a> · <a href="./guide.html#/guide">Impara</a> · <a href="./docs/">Conoscenza</a> · <a href="./labs.html">Laboratori</a></p>
+    </div>
+
+    <main id="main">
+      <p class="ui-status-note">UI provvisoria · i controlli grigi sono ancora HTML/JS del Workbench, non componenti Mira formalizzati.</p>
+      <section class="workspace" id="workbench" aria-label="Mira Studio">
+        <div class="workspace-heading">
+          <div class="workspace-title">
+            <span class="workspace-dot" aria-hidden="true"></span>
+            <span>Workbench</span>
+          </div>
+          <div class="workspace-controls">
+            <span id="saveStatus" class="save-status">Salvataggio locale</span>
+            <button type="button" id="workbenchFullscreen" class="workbench-expand"
+              aria-label="Espandi il Workbench a schermo intero"
+              aria-pressed="false" title="Espandi il Workbench">⛶ Espandi</button>
+          </div>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Viste Studio">
+          <button type="button" class="tab active" id="tab-code" role="tab" data-view="code" aria-selected="true" aria-controls="view-code">01 <strong>Scrivi</strong></button>
+          <button type="button" class="tab" id="tab-output" role="tab" data-view="output" aria-selected="false" aria-controls="view-output">02 <strong>Output</strong></button>
+          <button type="button" class="tab" id="tab-structure" role="tab" data-view="structure" aria-selected="false" aria-controls="view-structure">03 <strong>Esplora</strong></button>
+          <button type="button" class="tab" id="tab-reference" role="tab" data-view="reference" aria-selected="false" aria-controls="view-reference">04 <strong>Guida</strong></button>
+          <button type="button" class="tab" id="tab-atlas" role="tab" data-view="atlas" aria-selected="false" aria-controls="view-atlas">05 <strong>Atlas</strong></button>
+          <button type="button" class="tab" id="tab-benchmark" role="tab" data-view="benchmark" aria-selected="false" aria-controls="view-benchmark">06 <strong>Bench</strong></button>
+        </nav>
+
+        <div class="panel" id="view-code" role="tabpanel" aria-labelledby="tab-code">
+          <div class="editor-toolbar"><a class="icon-button" href="./ide.html">IDE</a>
+            <label class="field-label" for="exampleSelect">Esempi</label>
+            <select id="exampleSelect" aria-label="Carica un esempio">
+              <option value="arithmetic">Somma discorsiva</option>
+            </select>
+            <button class="icon-button" id="openFile" type="button" title="Apri file Mira" aria-label="Apri file Mira">Apri</button>
+            <button class="icon-button" id="openIdeCopy" type="button">Apri copia nell’IDE</button>
+          </div>
+          <div class="editor-frame">
+            <div id="lineNumbers" class="line-numbers" aria-hidden="true">1</div>
+            <div class="source-layer">
+              <pre id="sourceHighlight" class="source-highlight" aria-hidden="true"></pre>
+              <textarea id="source" aria-label="Codice sorgente Mira" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" wrap="off"></textarea>
+            </div>
+          </div>
+          <div class="editor-footer">
+            <span id="position">Riga 1 · Col 1</span>
+            <span>*.mira</span>
+            <button class="text-button" id="saveSource" type="button">Salva file</button>
+          </div>
+        </div>
+
+        <div class="panel" id="view-output" role="tabpanel" aria-labelledby="tab-output" hidden>
+          <div class="output-toolbar">
+            <span id="outputTitle" class="field-label">JavaScript generato</span>
+            <div class="inline-buttons">
+              <button class="text-button" id="copyOutput" type="button">Copia</button>
+              <button class="text-button" id="saveOutput" type="button">Scarica</button>
+            </div>
+          </div>
+          <pre id="output" tabindex="0" class="code-output"><code>Premi «Compila» per vedere il codice generato.</code></pre>
+          <div class="run-result" aria-live="polite">
+            <div class="run-result-title"><span class="run-dot"></span> Esecuzione JavaScript</div>
+            <output id="runOutput">Non eseguito.</output>
+          </div>
+          <div id="uiPreviewPanel" class="ui-preview-panel" hidden>
+            <div class="ui-preview-heading">
+              <strong>Anteprima UI</strong>
+              <label for="previewRenderer">Renderer <select id="previewRenderer"><option value="auto">Automatico</option><option value="generic">Generico</option></select></label>
+            </div>
+            <div id="uiPreviewMount" class="ui-preview-mount" aria-label="Anteprima UI di Mira"></div>
+          </div>
+        </div>
+
+        <div class="panel" id="view-structure" role="tabpanel" aria-labelledby="tab-structure" hidden>
+          <div class="output-toolbar">
+            <label class="field-label" for="structureSelect">Analisi del compilatore</label>
+            <select id="structureSelect">
+              <option value="inspector">Inspector visuale · scritto in Mira</option>
+              <option value="ast">AST canonico (JSON)</option>
+              <option value="tokens">Token e posizioni</option>
+            </select>
+          </div>
+          <pre id="structure" tabindex="0" class="code-output"><code>Compila per esplorare la struttura.</code></pre>
+          <div id="astInspector" class="ast-inspector" hidden>
+            <p class="inspector-intro">L'albero arriva dal compilatore Haxe; le statistiche sono calcolate eseguendo <strong>codice Mira</strong> sullo stesso AST.</p>
+            <div id="inspectorStatus" class="inspector-status" role="status" aria-live="polite">Preparazione dell'inspector…</div>
+            <div id="inspectorStats" class="inspector-stats" aria-label="Statistiche calcolate in Mira"></div>
+            <h3>Rapporto per definizione · calcolato in Mira</h3>
+            <div id="inspectorDefinitions" class="inspector-definitions" aria-label="Riepilogo delle definizioni"></div>
+            <h3>Albero delle espressioni</h3>
+            <div id="inspectorTree" class="inspector-tree" aria-label="Albero AST esplorabile"></div>
+            <details class="inspector-code-area">
+              <summary>Il programma Mira che calcola le statistiche</summary>
+              <p>Modifica questa copia, poi premi «Ricalcola» per verificare come cambia il risultato. Il browser fornisce soltanto l'albero e le primitive <code>fold:with:from:</code> e <code>node:is:</code>.</p>
+              <textarea id="inspectorProgram" aria-label="Sorgente dell'inspector scritto in Mira" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" data-code-language="mira"></textarea>
+              <div class="inspector-actions">
+                <button type="button" id="inspectorReset">Ripristina</button>
+                <button type="button" id="inspectorRecalculate">Ricalcola con Mira</button>
+              </div>
+            </details>
+          </div>
+          <p class="structure-note">AST e token reali dal compilatore Haxe. Le statistiche dell'inspector non sono calcolate dall'interfaccia JavaScript.</p>
+        </div>
+
+        <div class="panel" id="view-reference" role="tabpanel" aria-labelledby="tab-reference" hidden>
+          <div id="reference" class="reference-area" aria-live="polite">
+            <p>Caricamento della documentazione…</p>
+          </div>
+        </div>
+
+        <div class="panel" id="view-atlas" role="tabpanel" aria-labelledby="tab-atlas" hidden>
+          <div id="atlas" class="atlas-area" aria-live="polite"><p>Caricamento di Mira Atlas…</p></div>
+        </div>
+
+        <div class="panel" id="view-benchmark" role="tabpanel" aria-labelledby="tab-benchmark" hidden>
+          <div id="benchmark" class="benchmark-area" aria-label="Benchmark di Mira" aria-live="off"></div>
+        </div>
+
+        <div class="action-bar">
+          <div class="target-picker" role="group" aria-label="Target di traspilazione">
+            <button type="button" class="target active" data-target="js" aria-pressed="true">JS</button>
+            <button type="button" class="target" data-target="php" aria-pressed="false">PHP</button>
+          </div>
+          <button type="button" class="button-compile" id="compile">Compila <span aria-hidden="true">↗</span></button>
+          <button type="button" class="button-run" id="run" title="Esegue il JavaScript generato in un Web Worker">▶ Esegui</button>
+          <label title="Verifica statica di view, componenti e binding prima di compilare"><input type="checkbox" id="checkedGui"> GUI checked</label>
+          <button type="button" class="button-ui" id="previewUI" title="Esegue la UI in un iframe isolato">Anteprima UI</button>
+        </div>
+
+        <div id="status" class="status ready" role="status" aria-live="polite">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span id="statusText">Pronto per compilare.</span>
+          <span id="statusDetail" class="status-detail"></span>
+        </div>
+      </section>
+
+      <section class="lab-directory" aria-labelledby="lab-directory-title">
+        <div class="directory-heading"><div><p class="eyebrow">ESPLORA</p><h2 id="lab-directory-title">Laboratori e progetti</h2></div><a href="./guide.html#/guide">Guida completa ↗</a></div>
+        <div class="lab-directory-grid">
+      <a class="lab-entry" href="./laboratory.html"><span><strong>Laboratory</strong><small>Esperimenti, grafici e scoperte di Mira</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./design-notes.html"><span><strong>Quaderno di progettazione</strong><small>Decisioni, motivazioni e proposte</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./host-module-lab.html"><span><strong>Host Module Lab</strong><small>Contratti, provider e librerie native</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./module-explorer.html"><span><strong>Module Explorer</strong><small>Grafo delle dipendenze e interfacce dei moduli</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./atelier-lab.html"><span><strong>Atelier UI Lab</strong><small>Widget HTML/CSS/JS · Inspector, CMS, controllo remoto e form</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./theme-lab.html"><span><strong>Theme Lab</strong><small>Palette, superfici e widget Mira</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./projection-lab.html"><span><strong>Projection Lab</strong><small>Editor strutturale · HTML, AST e azioni semantiche</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./grammar-lab.html"><span><strong>Grammar Lab</strong><small>Grammatiche componibili e automi deterministici</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./type-lab.html"><span><strong>Laboratorio tipi</strong><small>Inferenza statica e record strutturali</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./effects-demo.html"><span><strong>Laboratorio effetti</strong><small>Richieste asincrone e modello immutabile</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./lesson-import.html"><span><strong>Importa una lezione</strong><small>App checked · HTTP, JSON, Date e Storage</small></span><span aria-hidden="true">↗</span></a>
+      <a class="lab-entry" href="./persistent-ledger.html"><span><strong>Registro lezioni</strong><small>App pilota con salvataggio locale</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="guide" aria-label="Una guida rapida">
+        <div class="guide-heading">
+          <span>01 — IL CONCETTO</span>
+          <span class="guide-asterisk" aria-hidden="true">✳</span>
+        </div>
+        <h2>Il significato sta <em>nelle parole.</em></h2>
+        <p>Due scritture possono rappresentare lo stesso selettore. Mira riconosce le parole-chiave senza inventare interpretazioni ambigue.</p>
+        <div class="comparison">
+          <span>Esplicito</span>
+          <code data-code-language="mira">add: 2, and: 3</code>
+          <div class="comparison-arrow" aria-hidden="true">⇣</div>
+          <span>Discorsivo</span>
+          <code data-code-language="mira">add 2 and 3</code>
+        </div>
+        <p class="guide-foot">Consulta la guida per le funzionalità disponibili, la loro prima versione e gli esempi verificati.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Mira Studio <span aria-hidden="true">✳</span> un esperimento vivo</span>
+      <a href="https://github.com/Spyryto/Mira" target="_blank" rel="noopener noreferrer">Sorgente su GitHub</a>
+    </footer>
+  </div>
+
+  <div id="updateNotice" class="update-notice" role="status" hidden>
+    <span>Una nuova versione di Mira Studio è disponibile.</span>
+    <button id="updateNow" type="button">Aggiorna</button>
+  </div>
+  <input type="file" id="fileInput" accept=".mira,text/plain" hidden>
+
+  <script src="./compiler.js"></script>
+  <script type="module" src="./app.js"></script>
+<script type="module" src="./lab-highlight.js"></script></body>
+</html>
