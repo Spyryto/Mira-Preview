@@ -7,7 +7,7 @@
       "path": "scripts/build-studio.mjs",
       "group": "Tooling",
       "language": "JavaScript",
-      "lines": 340,
+      "lines": 365,
       "imports": [],
       "url": "https://github.com/Spyryto/Mira/blob/main/scripts/build-studio.mjs"
     },
@@ -882,7 +882,7 @@
       "path": "studio/reference-ui.js",
       "group": "Studio",
       "language": "JavaScript",
-      "lines": 444,
+      "lines": 449,
       "imports": [],
       "url": "https://github.com/Spyryto/Mira/blob/main/studio/reference-ui.js"
     },

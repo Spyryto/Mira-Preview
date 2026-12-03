@@ -97,19 +97,33 @@ function doc_summary(items) {
   return doc_panel(items);
 }
 
+const checkpointChoices = ["1", "10", "100", "10000"];
+function checkpoint_accepts(choice) {
+  return ((items, callback) => { if (!Array.isArray(items)) throw new Error("any:satisfies: expects a list"); if (typeof callback !== "function") throw new Error("Expected collection callback"); return items.some(item => { const keep = callback(item); if (typeof keep !== "boolean") throw new Error("Expected Boolean predicate"); return keep; }); })(checkpointChoices, ((item) => (item === choice)));
+}
+
 function checkpoint_count(choice) {
   return ((choice === "1") ? 1 : ((choice === "10") ? 10 : ((choice === "10000") ? 10000 : 100)));
 }
 
+function checkpoint_model_slots__elements(choice, elements) {
+  return ((elements * (checkpoint_count(choice) + 1)) / 2);
+}
+
 function checkpoint_slots(choice) {
-  return ((10000 * (checkpoint_count(choice) + 1)) / 2);
+  return checkpoint_model_slots__elements(choice, 10000);
 }
 
 function checkpoint_view(choice) {
-  return doc_panel([choose__value__options__update("Versioni", choice, ["1", "10", "100", "10000"], ((old, entered) => entered)), doc_summary([title("Slot logici conservati"), text(checkpoint_slots(choice)), text("Non sono byte di memoria.")])]);
+  return doc_panel([choose__value__options__update("Versioni", choice, checkpointChoices, ((old, entered) => entered)), doc_summary([title("Slot logici conservati"), text(checkpoint_slots(choice)), text("Non sono byte di memoria.")])]);
 }
 
-const result = state__view("100", ((__miraSection0) => checkpoint_view(__miraSection0)));
+function checkpoint_component(choice) {
+  return state__view(choice, ((__miraSection0) => checkpoint_view(__miraSection0)));
+}
+
+const result = ({"accepts": ((__miraSection0) => checkpoint_accepts(__miraSection0)), "create": ((__miraSection0) => checkpoint_component(__miraSection0))});
 
 return result;
 };
+globalThis.MiraDocPrograms = Object.freeze({"checkpoint":globalThis.MiraDocCheckpoint});
