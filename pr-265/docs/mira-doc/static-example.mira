@@ -1,0 +1,86 @@
+# Real static document, evaluated only during the trusted build.
+import "lib/doc-static.mira";
+
+# The documentation describes its own actual static model.
+Doc Capability := {component: Text, semantics: Text};
+
+capabilities ([Doc Capability]) = [
+  {component: "Section", semantics: "Gerarchia, ancore e indice"},
+  {component: "RichParagraph", semantics: "Enfasi, codice e riferimenti"},
+  {component: "TableBlock", semantics: "Tabella semantica da righe tipizzate"}
+];
+
+capability columns ([Doc Column (Doc Capability)]) = [
+  {heading: "Componente", cell: {r (Doc Capability) | r ~ component}},
+  {heading: "Responsabilità", cell: {r (Doc Capability) | r ~ semantics}}
+];
+
+# Theoretical counts, not measured bytes or timing. Same scenario as the lab.
+chart point: label (Text), versions: versions (Number) -> Doc Chart Point =
+  {label: label, value: (10000 * (versions + 1) / 2)};
+
+checkpoint chart (Doc Block) = ChartBlock: {
+  caption: "Slot logici conservati con 10000 elementi",
+  unit: "slot",
+  points: [
+    (chart point: "100 versioni", versions: 100),
+    (chart point: "10 versioni", versions: 10),
+    (chart point: "1 versione", versions: 1)
+  ],
+  note: "Conteggi teorici di slot logici, non byte di memoria né tempi misurati.",
+  source: "Formula del laboratorio checkpoint di Mira Doc: 10000 × (versioni + 1) / 2."
+};
+
+document ([Doc Block]) = [
+  Heading: "Un documento è un valore",
+  Paragraph: "Il modello tipizzato precede la presentazione: nessun HTML raw nei dati.",
+  Summary: [
+    {heading: "Composizione", body: "Blocchi ordinati, funzioni riutilizzabili.", note: "Normali tipi e funzioni Mira."},
+    {heading: "Compile time first", body: "HTML prodotto durante la build.", note: "Nessun runtime per il contenuto statico."},
+    {heading: "Portabilità", body: "Stesso renderer per JavaScript e PHP.", note: "Due primitive native per il testo."}
+  ],
+  RichParagraph: [
+    Plain: "Il modello distingue ",
+    Strong: [Plain: "struttura", Emphasis: [Plain: " e contenuto"]],
+    Plain: ". Anche ",
+    InlineCode: "Doc Inline",
+    Plain: " è un tipo Mira. ",
+    ExternalLink: {label: "Repository Mira", url: "https://github.com/Spyryto/Mira"},
+    Plain: ". Vedi anche ",
+    InternalLink: {label: "la struttura gerarchica", id: "structure"},
+    Plain: "."
+  ],
+  Code: "result = 2 < 3;",
+  Section: {
+    id: "structure",
+    heading: "Struttura gerarchica",
+    blocks: [
+      Paragraph: "Una sezione contiene altri blocchi, compresi gruppi e sezioni.",
+      (doc table: "Il modello statico di Mira Doc", rows: capabilities, columns: capability columns),
+      Group: [
+        Section: {
+          id: "composition",
+          heading: "Un componente riutilizzabile",
+          blocks: [
+            Paragraph: "Il gruppo non modifica il livello dei titoli.",
+            MetricBlock: {
+              label: "Runtime client dei blocchi statici",
+              value: "0", unit: "script richiesti",
+              note: "Proprietà del rendering HTML statico, non una misura dei tempi di esecuzione.",
+              source: "Build documentale e test con JavaScript disabilitato, PR #257 e #263."
+            },
+            ComparisonBlock: {
+              caption: "Applicare una funzione contenuta in un record",
+              before: {label: "Forma rifiutata dal parser", code: "row >> (column ~ cell)"},
+              after: {label: "Forma accettata", code: "project = column ~ cell;\nrow >> project"},
+              note: "Correzione reale della PR #263: binding locale, senza modifiche alla grammatica."
+            },
+            checkpoint chart
+          ]
+        }
+      ]
+    ]
+  }
+];
+
+result = render checked document: document;
