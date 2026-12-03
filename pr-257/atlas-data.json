@@ -782,7 +782,7 @@
       "path": "src/mira/types/TypeChecker.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 1633,
+      "lines": 1644,
       "imports": [
         "mira.HostEnvironment",
         "mira.MiraError",

@@ -14103,6 +14103,25 @@ class mira_types_TypeChecker {
 			this.fail("ScalarEq requires Number, Text or Boolean, got " + this.show(type));
 		}
 	}
+	comparableScalars(left,right) {
+		let _g = this.prune(left);
+		let _g1 = this.prune(right);
+		switch(_g._hx_index) {
+		case 9:
+			if(_g1._hx_index != 10) {
+				this.unify(left,right);
+			}
+			break;
+		case 10:
+			if(_g1._hx_index != 9) {
+				this.unify(left,right);
+			}
+			break;
+		default:
+			this.unify(left,right);
+		}
+		this.requireScalarEq(left);
+	}
 	binary(symbol,left,right) {
 		if(symbol == "AND" || symbol == "OR") {
 			this.accept(mira_types_Type.BooleanType,left);
@@ -14110,8 +14129,7 @@ class mira_types_TypeChecker {
 			return mira_types_Type.BooleanType;
 		}
 		if(symbol == "==" || symbol == "!=") {
-			this.unify(left,right);
-			this.requireScalarEq(left);
+			this.comparableScalars(left,right);
 			return mira_types_Type.BooleanType;
 		}
 		this.accept(mira_types_Type.NumberType,left);

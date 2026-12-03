@@ -8066,8 +8066,8 @@
       "signature": "public function publicSchema(type:Type):Dynamic return describe(visibility.view(type,null,prune)); // Preserve declared slot order, including unused or reordered parameters. public function publicAliasSchema(alias:mira.syntax.AliasTemplate):Dynamic",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 1495,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L1495",
+      "line": 1506,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L1506",
       "parent": "mira.types.TypeChecker"
     },
     {
