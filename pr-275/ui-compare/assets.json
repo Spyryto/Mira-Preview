@@ -1,0 +1,26 @@
+{
+  "pico": {
+    "version": "2.1.1",
+    "css": "vendor/pico/pico.classless.min.css",
+    "bytes": 71040,
+    "gzip": 10407
+  },
+  "beer": {
+    "version": "5.0.3",
+    "css": "vendor/beer/beer.min.css",
+    "bytes": 87944,
+    "gzip": 17140
+  },
+  "bulma": {
+    "version": "1.0.4",
+    "css": "vendor/bulma/bulma.min.css",
+    "bytes": 677931,
+    "gzip": 65996
+  },
+  "cozy": {
+    "version": "Mira native Cozy",
+    "css": "cozy.css",
+    "bytes": 9195,
+    "gzip": 2185
+  }
+}
