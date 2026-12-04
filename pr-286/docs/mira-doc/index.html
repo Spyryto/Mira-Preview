@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="it">
-<head><script src="../../preview-context.js?v=f8b42431e95e7851cd214b03ded485b0920be6d0"></script>
+<head><script src="../../preview-context.js?v=38658b6e2d909c3e0e67a8b5399d4eed4386acac"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mira Doc · Sistema documentale a componenti</title>
-<link rel="stylesheet" href="../../atelier-tokens.css?doc-build=0aa575180ec2">
-<link rel="stylesheet" href="../style.css?doc-build=0aa575180ec2">
-<link rel="stylesheet" href="../../mira-atelier.css?doc-build=0aa575180ec2">
+<link rel="stylesheet" href="../../atelier-tokens.css?doc-build=91a241292cab">
+<link rel="stylesheet" href="../style.css?doc-build=91a241292cab">
+<link rel="stylesheet" href="../../mira-atelier.css?doc-build=91a241292cab">
 <style>
 /* Specimen only; inherit the central docs palette, type and print rules. */
 .doc-specimen { --doc-gap: 1rem; }
@@ -70,7 +70,7 @@
 .doc-specimen #checkpoint-types th,.doc-specimen #checkpoint-types td{overflow-wrap:anywhere;vertical-align:top}
 .doc-specimen .mira-semantic-operator,.doc-specimen .mira-semantic-placeholder{color:var(--blue)}
 </style>
-<meta name="mira-doc-build" content="0aa575180ec2"></head>
+<meta name="mira-doc-build" content="91a241292cab"></head>
 <body>
 <header><nav aria-label="Navigazione principale"><a href="../">Documentazione centrale</a><a href="../../">Mira Studio</a></nav></header>
 <main class="doc-specimen">
@@ -80,7 +80,7 @@
 <p class="meta">Proposta del 2 dicembre 2026 · redazione assistita da IA · specimen statico HTML/CSS; laboratorio reattivo compilato da Mira durante la build.</p>
 <nav aria-label="Indice"><a href="#architettura">Architettura</a><a href="#componenti">Componenti</a><a href="#statico">Renderer statico</a><a href="#esempio">Esempio Mira</a><a href="#laboratorio">Laboratorio</a><a href="#contratto">Contratto</a><a href="#roadmap">Roadmap</a></nav>
 
-<p><a href="examples.html">Esempi editabili: editor, codice generato e anteprima GUI</a> · prototipo con editor nativo.</p>
+<p><a href="examples.html">Esempi editabili: editor, codice generato e anteprima GUI</a> · editor nativo leggero.</p>
 <section id="architettura">
 <h2>1. Un modello, tre modalità</h2>
 <ol class="flow panel"><li><strong>Sorgente Mira</strong><small>Contenuto, dati, funzioni e componenti tipizzati</small></li><li><strong>Build checked</strong><small>Risoluzione, esecuzione dei generatori fidati e validazione del documento</small></li><li><strong>HTML semantico + CSS condiviso</strong><small>Solo le aree interattive richiedono codice di esecuzione</small></li></ol>
@@ -256,17 +256,17 @@ Checkpoint Config <span class="mira-semantic-operator">:=</span> <span class="mi
 <h2>Benchmark · ciclo di vita delle isole</h2>
 <p>100 istanze dello stesso componente checkpoint compilato, 90 sospese, poi rimontate. Misura del DOM e del costo delle operazioni host, non della RAM né della fluidità dello scroll.</p>
 <!-- MIRA_DOC_ISLAND_BENCHMARK_START -->
-<div class="table-wrap"><table><caption>Mediane di 7 ripetizioni dopo 2 warm-up</caption><thead><tr><th scope="col">Fase</th><th scope="col">Isole attive</th><th scope="col">Nodi DOM</th><th scope="col">Tempo (ms)</th></tr></thead><tbody><tr><th scope="row">Montaggio iniziale</th><td>100</td><td>1300</td><td>4.80</td></tr><tr><th scope="row">Sospensione di 90</th><td>10</td><td>130</td><td>0.40</td></tr><tr><th scope="row">Rimontaggio di 90</th><td>100</td><td>1300</td><td>4.50</td></tr></tbody></table></div><p>Riduzione dei discendenti DOM nella fase sospesa: <strong>90.0%</strong>. Ripristino dello stato verificato per tutte le istanze.</p><p><small>Chromium 141.0.7390.37 · linux x64 · revisione <code>0aa575180ec26b15b30bd0836b1d186b65dd9452</code> · run 47347737118 / tentativo 1.</small></p><p><a href="island-benchmark.json">Dati grezzi, metodo e limiti (JSON)</a></p>
+<div class="table-wrap"><table><caption>Mediane di 7 ripetizioni dopo 2 warm-up</caption><thead><tr><th scope="col">Fase</th><th scope="col">Isole attive</th><th scope="col">Nodi DOM</th><th scope="col">Tempo (ms)</th></tr></thead><tbody><tr><th scope="row">Montaggio iniziale</th><td>100</td><td>1300</td><td>4.40</td></tr><tr><th scope="row">Sospensione di 90</th><td>10</td><td>130</td><td>0.40</td></tr><tr><th scope="row">Rimontaggio di 90</th><td>100</td><td>1300</td><td>4.50</td></tr></tbody></table></div><p>Riduzione dei discendenti DOM nella fase sospesa: <strong>90.0%</strong>. Ripristino dello stato verificato per tutte le istanze.</p><p><small>Chromium 141.0.7390.37 · linux x64 · revisione <code>91a241292cab39398ae83eafa2d5a2da75e9b5f3</code> · run 47350732494 / tentativo 1.</small></p><p><a href="island-benchmark.json">Dati grezzi, metodo e limiti (JSON)</a></p>
 <!-- MIRA_DOC_ISLAND_BENCHMARK_END -->
 </section>
 </main>
 <footer><small>Mira Doc · Specimen progettuale · Documentazione centrale</small></footer>
-<script src="../offline.js?doc-build=0aa575180ec2" defer></script>
-<script src="../../ui-host.js?doc-build=0aa575180ec2" defer></script>
-<script src="../../typed-data.js?doc-build=0aa575180ec2" defer></script>
-<script src="../../persistent-state.js?doc-build=0aa575180ec2" defer></script>
-<script src="island-catalog.js?doc-build=0aa575180ec2" defer></script>
-<script src="checkpoint.js?doc-build=0aa575180ec2" defer></script>
-<script src="inspector-program.js?doc-build=0aa575180ec2" defer></script>
-<script type="module" src="inspector.js?doc-build=0aa575180ec2"></script>
+<script src="../offline.js?doc-build=91a241292cab" defer></script>
+<script src="../../ui-host.js?doc-build=91a241292cab" defer></script>
+<script src="../../typed-data.js?doc-build=91a241292cab" defer></script>
+<script src="../../persistent-state.js?doc-build=91a241292cab" defer></script>
+<script src="island-catalog.js?doc-build=91a241292cab" defer></script>
+<script src="checkpoint.js?doc-build=91a241292cab" defer></script>
+<script src="inspector-program.js?doc-build=91a241292cab" defer></script>
+<script type="module" src="inspector.js?doc-build=91a241292cab"></script>
 </body></html>
