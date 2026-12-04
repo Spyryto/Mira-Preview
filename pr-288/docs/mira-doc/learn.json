@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "primi-passi",
+      "titolo": "1. Primi passi con Mira",
+      "descrizione": "Valori, nomi, operatori e chiamate. Il tuo primo programma in cinque minuti.",
+      "url": "primi-passi.html",
+      "examples": 3
+    },
+    {
+      "id": "funzioni-dati",
+      "titolo": "2. Funzioni, record e collezioni",
+      "descrizione": "Pipeline, blocchi, select, collect e fold; un piccolo registro lezioni.",
+      "url": "funzioni-dati.html",
+      "examples": 4
+    },
+    {
+      "id": "tipi",
+      "titolo": "3. Programmare con i tipi",
+      "descrizione": "Inferenza, annotazioni e prime diagnostiche; correggi un errore direttamente nell'editor.",
+      "url": "tipi.html",
+      "examples": 2
+    },
+    {
+      "id": "prima-gui",
+      "titolo": "4. La tua prima GUI",
+      "descrizione": "View, stato, transizioni e binding di input. Due applicazioni complete.",
+      "url": "prima-gui.html",
+      "examples": 2
+    },
+    {
+      "id": "sdk",
+      "titolo": "5. Dal browser al tuo computer",
+      "descrizione": "Installazione SDK, esecuzione JS/PHP e pubblicazione di una GUI.",
+      "url": "sdk.html",
+      "examples": 0
+    }
+  ]
+}
