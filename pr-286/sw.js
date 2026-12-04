@@ -1,6 +1,6 @@
 /* This cache version is stamped with the Git commit during the PWA build. */
-const CACHE = 'mira-preview-pr-286-fc874afdf3c9';
-const VERSION = 'fc874afdf3c9';
+const CACHE = 'mira-preview-pr-286-0c5f19837088';
+const VERSION = '0c5f19837088';
 const DOC_ASSETS = [
   "./docs/index.html",
   "./docs/index.json",
@@ -167,7 +167,7 @@ const THEME_ASSETS = [
   './mira-theme.css', './mira-native-theme.css', './cozy-palette.js',
   './compiler.js', './ui-host.js', './gui-specialize.js', './theme-lab.js',
   './lab-highlight.css', './lab-highlight.js'
-].map(path => path + '?v=fc874afdf3c9');
+].map(path => path + '?v=0c5f19837088');
 
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
