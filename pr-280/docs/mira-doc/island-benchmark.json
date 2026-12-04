@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": "8b00f4a81f55d90c9ce29f3ff84bb6c59f831c0f",
-  "runId": "47210268490",
-  "runAttempt": "2",
+  "revision": "0d3b0c6dd9b47bf9b39379cae53fbf4403fceb79",
+  "runId": "47321731115",
+  "runAttempt": "1",
   "environment": {
     "browser": "Chromium 141.0.7390.37",
     "headless": true,
@@ -12,8 +12,8 @@
     },
     "platform": "linux",
     "arch": "x64",
-    "osRelease": "7.0.0-1018-aws",
-    "cpu": "Intel(R) Xeon(R) 6975P-C"
+    "osRelease": "7.0.0-1020-azure",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
   },
   "workload": {
     "count": 100,
@@ -30,9 +30,9 @@
     "mountedNodes": 1300,
     "suspendedNodes": 130,
     "resumedNodes": 1300,
-    "mountMs": 3.5,
-    "suspendMs": 0.3000000000174623,
-    "resumeMs": 3.2999999999883585
+    "mountMs": 4.5,
+    "suspendMs": 0.6000000000058208,
+    "resumeMs": 3.2000000000116415
   },
   "reduction": 0.9,
   "samples": [
@@ -40,57 +40,57 @@
       "mountedNodes": 1300,
       "suspendedNodes": 130,
       "resumedNodes": 1300,
-      "mountMs": 3.5,
-      "suspendMs": 0.20000000001164153,
-      "resumeMs": 4.7000000000116415
+      "mountMs": 4.2000000000116415,
+      "suspendMs": 0.6000000000058208,
+      "resumeMs": 5.699999999982538
     },
     {
       "mountedNodes": 1300,
       "suspendedNodes": 130,
       "resumedNodes": 1300,
-      "mountMs": 4.399999999994179,
-      "suspendMs": 0.3000000000174623,
-      "resumeMs": 3.2999999999883585
-    },
-    {
-      "mountedNodes": 1300,
-      "suspendedNodes": 130,
-      "resumedNodes": 1300,
-      "mountMs": 5.399999999994179,
-      "suspendMs": 0.5,
-      "resumeMs": 4.699999999982538
-    },
-    {
-      "mountedNodes": 1300,
-      "suspendedNodes": 130,
-      "resumedNodes": 1300,
-      "mountMs": 3.1999999999825377,
+      "mountMs": 4.5,
       "suspendMs": 0.39999999999417923,
-      "resumeMs": 2.7000000000116415
+      "resumeMs": 3.2000000000116415
     },
     {
       "mountedNodes": 1300,
       "suspendedNodes": 130,
       "resumedNodes": 1300,
-      "mountMs": 4,
+      "mountMs": 5.7999999999883585,
+      "suspendMs": 0.8000000000174623,
+      "resumeMs": 7
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 4.5,
+      "suspendMs": 0.6000000000058208,
+      "resumeMs": 3.599999999976717
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 5.7999999999883585,
+      "suspendMs": 0.5,
+      "resumeMs": 3
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 4.100000000005821,
+      "suspendMs": 0.7000000000116415,
+      "resumeMs": 3
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 4.699999999982538,
       "suspendMs": 0.40000000002328306,
-      "resumeMs": 2.3000000000174623
-    },
-    {
-      "mountedNodes": 1300,
-      "suspendedNodes": 130,
-      "resumedNodes": 1300,
-      "mountMs": 2.599999999976717,
-      "suspendMs": 0.3000000000174623,
-      "resumeMs": 4.7999999999883585
-    },
-    {
-      "mountedNodes": 1300,
-      "suspendedNodes": 130,
-      "resumedNodes": 1300,
-      "mountMs": 3,
-      "suspendMs": 0.29999999998835847,
-      "resumeMs": 2.6000000000058208
+      "resumeMs": 3.099999999976717
     }
   ],
   "limitations": [
