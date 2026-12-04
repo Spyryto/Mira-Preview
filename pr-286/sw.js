@@ -1,6 +1,6 @@
 /* This cache version is stamped with the Git commit during the PWA build. */
-const CACHE = 'mira-preview-pr-286-91a241292cab';
-const VERSION = '91a241292cab';
+const CACHE = 'mira-preview-pr-286-fc874afdf3c9';
+const VERSION = 'fc874afdf3c9';
 const DOC_ASSETS = [
   "./docs/index.html",
   "./docs/index.json",
@@ -22,6 +22,8 @@ const DOC_ASSETS = [
   "./docs/mira-doc/examples.html",
   "./docs/mira-doc/examples.js",
   "./docs/mira-doc/examples.css",
+  "./docs/mira-doc/example-chrome.js",
+  "./docs/mira-doc/example-chrome.mira",
   "./docs/mira-doc/editable-examples.mira",
   "./docs/mira-doc/example-hosts.json",
   "./docs/mira-doc/example-compile-worker.js",
@@ -44,7 +46,7 @@ const DOC_ASSETS = [
   "./docs/mira-doc/island-checkpoint.js",
   "./docs/mira-doc/island-note.js"
 ];
-const DOC_SHARED = ['./atelier-tokens.css','./mira-atelier.css','./ui-host.js','./typed-data.js','./persistent-state.js','./compiler.js','./worker.js','./cozy-palette.js','./gui-specialize.js','./ui-preview.js'];
+const DOC_SHARED = ['./atelier-tokens.css','./mira-atelier.css','./ui-host.js','./typed-data.js','./persistent-state.js','./compiler.js','./worker.js','./cozy-palette.js','./gui-specialize.js','./ui-preview.js','./syntax-highlight.js'];
 const docPaths = new Set(DOC_ASSETS.map(path=>path.slice(2)));
 const sharedDocPaths = new Set(DOC_SHARED.map(path=>path.slice(2)));
 const ASSETS = [
@@ -165,7 +167,7 @@ const THEME_ASSETS = [
   './mira-theme.css', './mira-native-theme.css', './cozy-palette.js',
   './compiler.js', './ui-host.js', './gui-specialize.js', './theme-lab.js',
   './lab-highlight.css', './lab-highlight.js'
-].map(path => path + '?v=91a241292cab');
+].map(path => path + '?v=fc874afdf3c9');
 
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
