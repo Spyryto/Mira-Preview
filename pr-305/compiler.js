@@ -4210,32 +4210,42 @@ Object.assign(mira_lex_Token.prototype, {
 class mira_optimize_Forwarders {
 	static run(program,guards,comparisons,matches,presence) {
 		let forwards_h = Object.create(null);
+		let compositions = new haxe_ds_StringMap();
+		let externs_h = Object.create(null);
 		let _g = 0;
 		while(_g < program.length) {
 			let d = program[_g];
 			++_g;
+			if(d.isExtern()) {
+				externs_h[d.selector()] = true;
+			}
+		}
+		let _g1 = 0;
+		while(_g1 < program.length) {
+			let d = program[_g1];
+			++_g1;
 			if(!d.isFunction() || d.origin.file == null || d.modulePath == null || d.isAbstractContract || d.isExtern() || d.guiPrimitive || d.scalarValue != null || d.body == null || guards.h.__keys__[d.body.__id__] != null) {
 				continue;
 			}
 			let candidate;
-			let _g1 = d.body;
-			if(_g1 == null) {
+			let _g = d.body;
+			if(_g == null) {
 				candidate = null;
 			} else {
-				switch(_g1._hx_index) {
+				switch(_g._hx_index) {
 				case 21:
-					let selector = _g1.selector;
-					let args = _g1.$arguments;
+					let selector = _g.selector;
+					let args = _g.$arguments;
 					candidate = selector != d.selector() && mira_resolve_Symbols.nativeSelectors().indexOf(selector) < 0 && mira_optimize_Forwarders.exact(args,d.parameters,guards) ? { selector : selector, host : false, callable : false} : null;
 					break;
 				case 22:
-					let selector1 = _g1.selector;
-					let args1 = _g1.$arguments;
+					let selector1 = _g.selector;
+					let args1 = _g.$arguments;
 					candidate = mira_optimize_Forwarders.exact(args1,d.parameters,guards) ? { selector : selector1, host : true, callable : false} : null;
 					break;
 				case 26:
-					let callee = _g1.callee;
-					let arg = _g1.argument;
+					let callee = _g.callee;
+					let arg = _g.argument;
 					if(arg != null && guards.h.__keys__[callee.__id__] == null && mira_optimize_Forwarders.exact([arg],d.parameters,guards)) {
 						if(callee._hx_index == 1) {
 							let name = callee.name;
@@ -4253,6 +4263,27 @@ class mira_optimize_Forwarders {
 			}
 			if(candidate != null) {
 				forwards_h[d.selector()] = candidate;
+			} else if(d.parameters.length == 1) {
+				let _g = d.body;
+				if(_g != null) {
+					if(_g._hx_index == 21) {
+						let _g1 = _g.$arguments;
+						if(_g1.length == 1) {
+							let nested = _g1[0];
+							let outer = _g.selector;
+							if(Object.prototype.hasOwnProperty.call(externs_h,outer) && guards.h.__keys__[nested.__id__] == null) {
+								if(nested._hx_index == 21) {
+									let inner = nested.selector;
+									let args = nested.$arguments;
+									if(Object.prototype.hasOwnProperty.call(externs_h,inner) && mira_optimize_Forwarders.exact(args,d.parameters,guards)) {
+										let key = d.selector();
+										compositions.h[key] = { outer : outer, inner : inner};
+									}
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 		let resolved = new haxe_ds_StringMap();
@@ -4283,19 +4314,30 @@ class mira_optimize_Forwarders {
 				resolved.h[selector] = next;
 			}
 		}
+		let tmp;
 		let h1 = resolved.h;
 		let inlStringMapKeyIterator_h = h1;
 		let inlStringMapKeyIterator_keys = Object.keys(h1);
 		let inlStringMapKeyIterator_length = inlStringMapKeyIterator_keys.length;
 		let inlStringMapKeyIterator_current = 0;
 		if(inlStringMapKeyIterator_current >= inlStringMapKeyIterator_length) {
+			let h = compositions.h;
+			let inlStringMapKeyIterator_h = h;
+			let inlStringMapKeyIterator_keys = Object.keys(h);
+			let inlStringMapKeyIterator_length = inlStringMapKeyIterator_keys.length;
+			let inlStringMapKeyIterator_current = 0;
+			tmp = inlStringMapKeyIterator_current >= inlStringMapKeyIterator_length;
+		} else {
+			tmp = false;
+		}
+		if(tmp) {
 			return;
 		}
-		let pass = new mira_optimize__$Forwarders_ForwarderPass(resolved,guards,comparisons,matches,presence);
-		let _g1 = 0;
-		while(_g1 < program.length) {
-			let d = program[_g1];
-			++_g1;
+		let pass = new mira_optimize__$Forwarders_ForwarderPass(resolved,compositions,guards,comparisons,matches,presence);
+		let _g2 = 0;
+		while(_g2 < program.length) {
+			let d = program[_g2];
+			++_g2;
 			if(d.body == null || d.isExtern() || d.isAbstractContract || d.guiPrimitive || d.scalarValue != null) {
 				continue;
 			}
@@ -4328,8 +4370,9 @@ class mira_optimize_Forwarders {
 }
 mira_optimize_Forwarders.__name__ = true;
 class mira_optimize__$Forwarders_ForwarderPass {
-	constructor(forwards,guards,comparisons,matches,presence) {
+	constructor(forwards,compositions,guards,comparisons,matches,presence) {
 		this.forwards = forwards;
+		this.compositions = compositions;
 		this.guards = guards;
 		this.comparisons = comparisons;
 		this.matches = matches;
@@ -4471,9 +4514,14 @@ class mira_optimize__$Forwarders_ForwarderPass {
 			let args = expr.$arguments;
 			let forwarded = this.forwards.h[selector];
 			let rewritten1 = ws(args);
-			out = forwarded != null && !Lambda.exists(args,function(a) {
+			if(forwarded != null && !Lambda.exists(args,function(a) {
 				return !_gthis.stable(a,locals);
-			}) ? forwarded.callable ? mira_syntax_Expr.Apply(mira_syntax_Expr.HostRef(forwarded.selector),rewritten1[0]) : forwarded.host ? mira_syntax_Expr.HostCall(forwarded.selector,rewritten1) : mira_syntax_Expr.Call(forwarded.selector,rewritten1) : mira_syntax_Expr.Call(selector,rewritten1);
+			})) {
+				out = forwarded.callable ? mira_syntax_Expr.Apply(mira_syntax_Expr.HostRef(forwarded.selector),rewritten1[0]) : forwarded.host ? mira_syntax_Expr.HostCall(forwarded.selector,rewritten1) : mira_syntax_Expr.Call(forwarded.selector,rewritten1);
+			} else {
+				let composition = this.compositions.h[selector];
+				out = composition != null && args.length == 1 && this.stable(args[0],locals) ? mira_syntax_Expr.Call(composition.outer,[mira_syntax_Expr.Call(composition.inner,rewritten1)]) : mira_syntax_Expr.Call(selector,rewritten1);
+			}
 			break;
 		case 22:
 			let selector1 = expr.selector;
