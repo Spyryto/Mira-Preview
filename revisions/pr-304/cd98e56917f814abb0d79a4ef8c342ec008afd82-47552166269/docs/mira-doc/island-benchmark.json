@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "revision": "0dbd14cb2ec160747c6de9f2ca7f133dd6e049b1",
+  "runId": "47552166269",
+  "runAttempt": "1",
+  "environment": {
+    "browser": "Chromium 141.0.7390.37",
+    "headless": true,
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "osRelease": "7.0.0-1018-aws",
+    "cpu": "Intel(R) Xeon(R) 6975P-C"
+  },
+  "workload": {
+    "count": 100,
+    "suspended": 90,
+    "warmups": 2,
+    "repetitions": 7,
+    "program": "checkpoint",
+    "config": {
+      "elements": 10000,
+      "versions": "10"
+    }
+  },
+  "metrics": {
+    "mountedNodes": 1300,
+    "suspendedNodes": 130,
+    "resumedNodes": 1300,
+    "mountMs": 3.6000000000058208,
+    "suspendMs": 0.39999999999417923,
+    "resumeMs": 2.7999999999883585
+  },
+  "reduction": 0.9,
+  "samples": [
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 3.2000000000116415,
+      "suspendMs": 0.40000000000873115,
+      "resumeMs": 3.8000000000029104
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 3.6000000000058208,
+      "suspendMs": 0.19999999999708962,
+      "resumeMs": 2.5
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 4,
+      "suspendMs": 0.39999999999417923,
+      "resumeMs": 6.100000000005821
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 3.1999999999970896,
+      "suspendMs": 0.3000000000029104,
+      "resumeMs": 2.7999999999883585
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 4,
+      "suspendMs": 0.3000000000029104,
+      "resumeMs": 2.3999999999941792
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 4.19999999999709,
+      "suspendMs": 0.39999999999417923,
+      "resumeMs": 5
+    },
+    {
+      "mountedNodes": 1300,
+      "suspendedNodes": 130,
+      "resumedNodes": 1300,
+      "mountMs": 3,
+      "suspendMs": 0.40000000000873115,
+      "resumeMs": 2.3999999999941792
+    }
+  ],
+  "limitations": [
+    "DOM descendants exclude mount containers and the rest of the page.",
+    "Timings cover synchronous host work, not layout, paint, GC, network or scroll policy.",
+    "No heap or RAM measurement.",
+    "Single fixed component and CI browser; not representative of all Mira views."
+  ]
+}
