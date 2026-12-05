@@ -30,11 +30,11 @@
     "targets": {
       "js": {
         "legacyBytes": 17748,
-        "soilBytes": 23598
+        "soilBytes": 23027
       },
       "php": {
         "legacyBytes": 22586,
-        "soilBytes": 33023
+        "soilBytes": 32472
       }
     }
   }

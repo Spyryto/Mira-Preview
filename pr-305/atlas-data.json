@@ -67,7 +67,7 @@
       "path": "src/mira/Compiler.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 185,
+      "lines": 186,
       "imports": [
         "mira.emit.JsEmitter",
         "mira.emit.PhpEmitter",
@@ -267,6 +267,23 @@
       "lines": 44,
       "imports": [],
       "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/lex/Token.hx"
+    },
+    {
+      "id": "mira.optimize.Forwarders",
+      "title": "Forwarders.hx",
+      "path": "src/mira/optimize/Forwarders.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 161,
+      "imports": [
+        "mira.resolve.Symbols",
+        "mira.syntax.Definition",
+        "mira.syntax.Expr",
+        "mira.types.NativeVariants",
+        "mira.types.NumericGuard",
+        "mira.types.ScalarComparison"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx"
     },
     {
       "id": "mira.optimize.TreeShaker",
@@ -1127,6 +1144,30 @@
     {
       "from": "mira.Modules",
       "to": "mira.types.TypeVisibility"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.types.NativeVariants"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.types.NumericGuard"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.types.ScalarComparison"
     },
     {
       "from": "mira.optimize.TreeShaker",
