@@ -8598,14 +8598,14 @@
     {
       "name": "Data / Text Set",
       "path": "lib/collections/Data/Text Set.mira",
-      "source": "module Data / Text Set;\ninterface\nText Set;\nset from: :: ([Text]) -> Text Set;\nhas member: in: :: (Text, Text Set) -> Boolean;\ncontains all members: in: :: ([Text], Text Set) -> Boolean;\ncontains any member: in: :: ([Text], Text Set) -> Boolean;",
+      "source": "module Data / Text Set;\ninterface\nText Set;\nset from: :: ([Text]) -> Text Set;\nmember: is in: :: (Text, Text Set) -> Boolean;\nall members: contained in: :: ([Text], Text Set) -> Boolean;\nany member: contained in: :: ([Text], Text Set) -> Boolean;",
       "category": "Collections",
       "description": "Insieme opaco Text di sola lettura sopra Dictionary.",
       "lab": "./docs/soil/#text-set",
       "kind": "interface",
       "symbols": [
         {
-          "name": "contains all members:in:",
+          "name": "all members:contained in:",
           "kind": "selector",
           "schema": {
             "kind": "Function",
@@ -8627,7 +8627,7 @@
           }
         },
         {
-          "name": "contains any member:in:",
+          "name": "any member:contained in:",
           "kind": "selector",
           "schema": {
             "kind": "Function",
@@ -8649,7 +8649,7 @@
           }
         },
         {
-          "name": "has member:in:",
+          "name": "member:is in:",
           "kind": "selector",
           "schema": {
             "kind": "Function",
