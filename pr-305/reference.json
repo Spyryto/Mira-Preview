@@ -4709,8 +4709,8 @@
       "signature": "public static function hostAccess(name:String, target:Target):String",
       "description": "Emette espressioni Mira su un backend tipizzato, incluse closure e pipeline.",
       "path": "src/mira/emit/SourceEmitter.hx",
-      "line": 542,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L542",
+      "line": 562,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L562",
       "parent": "mira.emit.SourceEmitter"
     },
     {

@@ -3005,9 +3005,33 @@ class mira_emit_SourceEmitter {
 							if(items.length > 0) {
 								let free = [];
 								mira_emit_SourceEmitter.referencedNames(body,[],free);
-								if(target == mira_Target.Php && Lambda.exists(free,function(n) {
-									return parameters.indexOf(n) < 0;
-								})) {
+								let snapshots = [];
+								let safeCaptures = true;
+								if(target == mira_Target.Php) {
+									let _g = 0;
+									while(_g < scope.length) {
+										let outer = scope[_g];
+										++_g;
+										if(free.indexOf(outer) < 0 || parameters.indexOf(outer) >= 0) {
+											continue;
+										}
+										let symbol = mira_resolve_Mangle.name(outer);
+										if(symbol == "__miraHost" || Lambda.exists(scope,function(n) {
+											if(n != outer) {
+												return mira_resolve_Mangle.name(n) == symbol;
+											} else {
+												return false;
+											}
+										})) {
+											safeCaptures = false;
+											break;
+										}
+										if(snapshots.indexOf(symbol) < 0) {
+											snapshots.push(symbol);
+										}
+									}
+								}
+								if(!safeCaptures) {
 									return null;
 								} else {
 									let visible = scope.slice();
@@ -3020,11 +3044,25 @@ class mira_emit_SourceEmitter {
 									}
 									let nativeNames = _g;
 									let statements = [];
-									let safe = true;
 									let _g2 = 0;
-									let _g3 = items.length - 1;
+									let _g3 = snapshots.length;
 									while(_g2 < _g3) {
-										let index = _g2++;
+										let i = _g2++;
+										statements.push("$__miraTailCapture" + i + " = $" + snapshots[i] + ";");
+									}
+									let _g4 = 0;
+									let _g5 = snapshots.length;
+									while(_g4 < _g5) {
+										let i = _g4++;
+										let name = "$" + snapshots[i];
+										statements.push("unset(" + name + "); " + name + " = $__miraTailCapture" + i + ";");
+										statements.push("unset($__miraTailCapture" + i + ");");
+									}
+									let safe = true;
+									let _g6 = 0;
+									let _g7 = items.length - 1;
+									while(_g6 < _g7) {
+										let index = _g6++;
 										let _g = items[index];
 										if(_g._hx_index == 18) {
 											let name = _g.name;

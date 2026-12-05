@@ -195,7 +195,7 @@
       "path": "src/mira/emit/SourceEmitter.hx",
       "group": "Emitter",
       "language": "Haxe",
-      "lines": 781,
+      "lines": 801,
       "imports": [
         "mira.MiraError",
         "mira.Target",
