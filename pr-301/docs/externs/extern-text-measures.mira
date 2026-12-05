@@ -1,0 +1,8 @@
+text js legacy bytes = 3214;
+text js legacy ns = 1525;
+text js extern bytes = 5968;
+text js extern ns = 2684;
+text php legacy bytes = 3379;
+text php legacy ns = 24290;
+text php extern bytes = 6257;
+text php extern ns = 15883;
