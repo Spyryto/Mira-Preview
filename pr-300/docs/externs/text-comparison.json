@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "scope": "Checked Text contract; same Mira app, tree shaking; code bytes exclude adapters; runtime per mixed Text call (8 operations), no timing gates",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "revision": "e6e4b3f57da083f6783c7865b3c9da7ffb69d428",
+    "runId": "47545367632",
+    "php": "8.3.37"
+  },
+  "warmups": 2,
+  "samples": 7,
+  "iterations": 1000,
+  "legacyAdapterBytes": {
+    "js": 1134,
+    "php": 1550
+  },
+  "targets": {
+    "js": {
+      "legacy": {
+        "bytes": 3214,
+        "medianNs": 2120,
+        "samplesNs": [
+          2567.402,
+          2221.763,
+          2119.867,
+          2053.9,
+          1697.826,
+          3052.117,
+          1060.138
+        ]
+      },
+      "extern": {
+        "bytes": 5968,
+        "medianNs": 1514,
+        "samplesNs": [
+          1275.071,
+          2744.795,
+          1683.025,
+          1513.604,
+          1055.99,
+          2893.166,
+          1051.931
+        ]
+      }
+    },
+    "php": {
+      "legacy": {
+        "bytes": 3379,
+        "medianNs": 17013,
+        "samplesNs": [
+          17013.304,
+          17074.668,
+          16995.252,
+          16953.69,
+          17079.446,
+          17111.279,
+          17011.509
+        ]
+      },
+      "extern": {
+        "bytes": 6257,
+        "medianNs": 11079,
+        "samplesNs": [
+          11084.142,
+          11172.052,
+          11085.622,
+          11047.609,
+          11079.193,
+          11050.272,
+          11001.083
+        ]
+      }
+    }
+  }
+}
