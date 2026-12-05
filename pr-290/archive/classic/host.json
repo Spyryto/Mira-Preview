@@ -1,0 +1,11 @@
+{
+  "values": [],
+  "callables": [
+    "log",
+    "alert",
+    "render"
+  ],
+  "selectors": [
+    "get:from:"
+  ]
+}
