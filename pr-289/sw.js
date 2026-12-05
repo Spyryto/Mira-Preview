@@ -1,6 +1,6 @@
 /* This cache version is stamped with the Git commit during the PWA build. */
-const CACHE = 'mira-preview-pr-289-1dbbcb6305b5';
-const VERSION = '1dbbcb6305b5';
+const CACHE = 'mira-preview-pr-289-398b3d102895';
+const VERSION = '398b3d102895';
 const DOC_ASSETS = [
   "./docs/index.html",
   "./docs/index.json",
@@ -50,7 +50,7 @@ const DOC_SHARED = ['./atelier-tokens.css','./mira-atelier.css','./ui-host.js','
 const docPaths = new Set(DOC_ASSETS.map(path=>path.slice(2)));
 const sharedDocPaths = new Set(DOC_SHARED.map(path=>path.slice(2)));
 const ASSETS = [
-  "./ide.html", "./ide.css", "./ide-bundle.js", "./ide-analysis-worker.js", "./ast-stats.js", "./ide-theme-lab.html", "./ide-theme-lab.js",
+  "./ide.html", "./editor.html", "./editor-shell.css", "./ide.css", "./ide-bundle.js", "./ide-analysis-worker.js", "./ast-stats.js", "./ide-theme-lab.html", "./ide-theme-lab.js",
   './',
   './index.html',
   './guide.html',
@@ -167,7 +167,7 @@ const THEME_ASSETS = [
   './mira-theme.css', './mira-native-theme.css', './cozy-palette.js',
   './compiler.js', './ui-host.js', './gui-specialize.js', './theme-lab.js',
   './lab-highlight.css', './lab-highlight.js'
-].map(path => path + '?v=1dbbcb6305b5');
+].map(path => path + '?v=398b3d102895');
 
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
@@ -245,7 +245,7 @@ self.addEventListener('fetch', event => {
           .then(hit => hit || fetch(request))));
       return;
     }
-    const page = url.pathname.endsWith('/ide-theme-lab.html') ? './ide-theme-lab.html' : url.pathname.endsWith('/ide.html') ? './ide.html' : url.pathname.endsWith('/guide.html') ? './guide.html'
+    const page = url.pathname.endsWith('/ide-theme-lab.html') ? './ide-theme-lab.html' : url.pathname.endsWith('/editor.html') ? './editor.html' : url.pathname.endsWith('/ide.html') ? './ide.html' : url.pathname.endsWith('/guide.html') ? './guide.html'
       : url.pathname.endsWith('/labs.html') ? './labs.html'
       : url.pathname.endsWith('/atelier-lab.html') ? './atelier-lab.html'
       : url.pathname.endsWith('/projection-lab.html') ? './projection-lab.html'
