@@ -2938,7 +2938,24 @@ class mira_emit_SourceEmitter {
 				_g16.push(mira_emit_SourceEmitter.expression(arg,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls));
 			}
 			let emittedArgs = _g16;
-			emitted = target == mira_Target.Php && nativeCalls != null && nativeCalls.h[expr.__id__] == "strlen" ? "\\strlen(" + emittedArgs[0] + ")" : mira_emit_SourceEmitter.selectorCall(selector,emittedArgs,target,false);
+			let builtin = target == mira_Target.Php && nativeCalls != null ? nativeCalls.h[expr.__id__] : null;
+			if(builtin == null) {
+				emitted = mira_emit_SourceEmitter.selectorCall(selector,emittedArgs,target,false);
+			} else {
+				switch(builtin) {
+				case "str_contains":case "str_ends_with":case "str_starts_with":
+					emitted = "\\" + builtin + "(needle: " + emittedArgs[0] + ", haystack: " + emittedArgs[1] + ")";
+					break;
+				case "strlen":
+					emitted = "\\strlen(" + emittedArgs[0] + ")";
+					break;
+				case "unicode_split":
+					emitted = "\\preg_split('//u', " + emittedArgs[0] + ", -1, \\PREG_SPLIT_NO_EMPTY)";
+					break;
+				default:
+					emitted = mira_emit_SourceEmitter.selectorCall(selector,emittedArgs,target,false);
+				}
+			}
 			break;
 		case 22:
 			let selector1 = expr.selector;
@@ -4221,9 +4238,42 @@ class mira_optimize_Forwarders {
 			++_g;
 			if(d.isExtern()) {
 				externs_h[d.selector()] = true;
-				if(nativeCalls != null && d.parameters.length == 1 && d.externPhp != null && d.externPhp.expression && StringTools.trim(d.externPhp.code) == "strlen($" + mira_resolve_Mangle.name(d.parameters[0]) + ")") {
-					let key = d.selector();
-					nativeSelectors.h[key] = "strlen";
+				if(nativeCalls != null && d.externPhp != null && d.externPhp.expression) {
+					let code = StringTools.trim(d.externPhp.code);
+					let _g = [];
+					let _g1 = 0;
+					let _g2 = d.parameters;
+					while(_g1 < _g2.length) {
+						let name = _g2[_g1];
+						++_g1;
+						_g.push("$" + mira_resolve_Mangle.name(name));
+					}
+					let args = _g;
+					if(args.length == 1) {
+						if(code == "strlen(" + args[0] + ")") {
+							let key = d.selector();
+							nativeSelectors.h[key] = "strlen";
+						} else if(code == "preg_split('//u', " + args[0] + ", -1, PREG_SPLIT_NO_EMPTY)") {
+							let key = d.selector();
+							nativeSelectors.h[key] = "unicode_split";
+						}
+					} else if(args.length == 2) {
+						let builtin = "str_contains";
+						if(code == builtin + "(" + args[1] + ", " + args[0] + ")") {
+							let key = d.selector();
+							nativeSelectors.h[key] = builtin;
+						}
+						let builtin1 = "str_starts_with";
+						if(code == builtin1 + "(" + args[1] + ", " + args[0] + ")") {
+							let key = d.selector();
+							nativeSelectors.h[key] = builtin1;
+						}
+						let builtin2 = "str_ends_with";
+						if(code == builtin2 + "(" + args[1] + ", " + args[0] + ")") {
+							let key = d.selector();
+							nativeSelectors.h[key] = builtin2;
+						}
+					}
 				}
 			}
 		}
@@ -4576,7 +4626,7 @@ class mira_optimize__$Forwarders_ForwarderPass {
 			if(out._hx_index == 21) {
 				let selector = out.selector;
 				let args = out.$arguments;
-				if(args.length == 1 && Object.prototype.hasOwnProperty.call(this.nativeSelectors.h,selector)) {
+				if(Object.prototype.hasOwnProperty.call(this.nativeSelectors.h,selector)) {
 					this.nativeCalls.set(out,this.nativeSelectors.h[selector]);
 				}
 			}

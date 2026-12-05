@@ -195,7 +195,7 @@
       "path": "src/mira/emit/SourceEmitter.hx",
       "group": "Emitter",
       "language": "Haxe",
-      "lines": 804,
+      "lines": 812,
       "imports": [
         "mira.MiraError",
         "mira.Target",
@@ -274,7 +274,7 @@
       "path": "src/mira/optimize/Forwarders.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 205,
+      "lines": 217,
       "imports": [
         "mira.resolve.Symbols",
         "mira.syntax.Definition",

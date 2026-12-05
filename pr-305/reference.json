@@ -4709,8 +4709,8 @@
       "signature": "public static function hostAccess(name:String, target:Target):String",
       "description": "Emette espressioni Mira su un backend tipizzato, incluse closure e pipeline.",
       "path": "src/mira/emit/SourceEmitter.hx",
-      "line": 565,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L565",
+      "line": 573,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L573",
       "parent": "mira.emit.SourceEmitter"
     },
     {
@@ -4719,8 +4719,8 @@
       "signature": "public static function tailStatements(expr:Expr,target:Target,scope:Array<String>, parameters:Array<String>,reservedHostNames:Array<String>, ?guards:ObjectMap<Dynamic,NumericGuard>,?comparisons:ObjectMap<Dynamic,ScalarComparison>, ?scalarMatches:ObjectMap<Dynamic,Array<NativeCase>>,?provenPresence:ObjectMap<Dynamic,Bool>, ?nativeCalls:ObjectMap<Dynamic,String>):Null<String>",
       "description": "Emette espressioni Mira su un backend tipizzato, incluse closure e pipeline.",
       "path": "src/mira/emit/SourceEmitter.hx",
-      "line": 337,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L337",
+      "line": 345,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L345",
       "parent": "mira.emit.SourceEmitter"
     },
     {
@@ -5268,8 +5268,8 @@
       "signature": "public function new(forwards,compositions,guards,comparisons,matches,presence,nativeSelectors,nativeCalls)",
       "description": "Membro pubblico di mira.optimize.Forwarders.",
       "path": "src/mira/optimize/Forwarders.hx",
-      "line": 118,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx#L118",
+      "line": 130,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx#L130",
       "parent": "mira.optimize.Forwarders"
     },
     {
@@ -5288,8 +5288,8 @@
       "signature": "public function walk(expr:Expr,locals:Array<String>):Expr",
       "description": "Membro pubblico di mira.optimize.Forwarders.",
       "path": "src/mira/optimize/Forwarders.hx",
-      "line": 145,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx#L145",
+      "line": 157,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx#L157",
       "parent": "mira.optimize.Forwarders"
     },
     {
