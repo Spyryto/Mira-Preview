@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "lib/common/Data/Soil Storage Policy.mira",
-      "lines": 66
+      "lines": 80
     },
     {
       "path": "lib/storage/Providers/Soil Storage Browser.mira",
@@ -30,11 +30,11 @@
     "targets": {
       "js": {
         "legacyBytes": 17748,
-        "soilBytes": 23027
+        "soilBytes": 23730
       },
       "php": {
         "legacyBytes": 22586,
-        "soilBytes": 32472
+        "soilBytes": 36450
       }
     }
   }

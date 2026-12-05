@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="it">
-<head><script src="../../preview-context.js?v=359da52d59fb56d6e825ec81e1a3b543e24db9d7"></script>
+<head><script src="../../preview-context.js?v=d8de9100fd3701d47ccc5a7fcfb2a66b7936a95d"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mira Doc · Sistema documentale a componenti</title>
-<link rel="stylesheet" href="../../atelier-tokens.css?doc-build=33d6de847993">
-<link rel="stylesheet" href="../style.css?doc-build=33d6de847993">
-<link rel="stylesheet" href="../../mira-atelier.css?doc-build=33d6de847993">
+<link rel="stylesheet" href="../../atelier-tokens.css?doc-build=8851a0c7da5c">
+<link rel="stylesheet" href="../style.css?doc-build=8851a0c7da5c">
+<link rel="stylesheet" href="../../mira-atelier.css?doc-build=8851a0c7da5c">
 <style>
 /* Specimen only; inherit the central docs palette, type and print rules. */
 .doc-specimen { --doc-gap: 1rem; }
@@ -70,7 +70,7 @@
 .doc-specimen #checkpoint-types th,.doc-specimen #checkpoint-types td{overflow-wrap:anywhere;vertical-align:top}
 .doc-specimen .mira-semantic-operator,.doc-specimen .mira-semantic-placeholder{color:var(--blue)}
 </style>
-<meta name="mira-doc-build" content="33d6de847993"></head>
+<meta name="mira-doc-build" content="8851a0c7da5c"></head>
 <body>
 <header><nav aria-label="Navigazione principale"><a href="../">Documentazione centrale</a><a href="../../">Mira Studio</a></nav></header>
 <main class="doc-specimen">
@@ -256,17 +256,17 @@ Checkpoint Config <span class="mira-semantic-operator">:=</span> <span class="mi
 <h2>Benchmark · ciclo di vita delle isole</h2>
 <p>100 istanze dello stesso componente checkpoint compilato, 90 sospese, poi rimontate. Misura del DOM e del costo delle operazioni host, non della RAM né della fluidità dello scroll.</p>
 <!-- MIRA_DOC_ISLAND_BENCHMARK_START -->
-<div class="table-wrap"><table><caption>Mediane di 7 ripetizioni dopo 2 warm-up</caption><thead><tr><th scope="col">Fase</th><th scope="col">Isole attive</th><th scope="col">Nodi DOM</th><th scope="col">Tempo (ms)</th></tr></thead><tbody><tr><th scope="row">Montaggio iniziale</th><td>100</td><td>1300</td><td>3.30</td></tr><tr><th scope="row">Sospensione di 90</th><td>10</td><td>130</td><td>0.30</td></tr><tr><th scope="row">Rimontaggio di 90</th><td>100</td><td>1300</td><td>3.10</td></tr></tbody></table></div><p>Riduzione dei discendenti DOM nella fase sospesa: <strong>90.0%</strong>. Ripristino dello stato verificato per tutte le istanze.</p><p><small>Chromium 141.0.7390.37 · linux x64 · revisione <code>33d6de8479935dfa54a0c906cdbd89c52a4ae854</code> · run 47572273302 / tentativo 1.</small></p><p><a href="island-benchmark.json">Dati grezzi, metodo e limiti (JSON)</a></p>
+<div class="table-wrap"><table><caption>Mediane di 7 ripetizioni dopo 2 warm-up</caption><thead><tr><th scope="col">Fase</th><th scope="col">Isole attive</th><th scope="col">Nodi DOM</th><th scope="col">Tempo (ms)</th></tr></thead><tbody><tr><th scope="row">Montaggio iniziale</th><td>100</td><td>1300</td><td>3.80</td></tr><tr><th scope="row">Sospensione di 90</th><td>10</td><td>130</td><td>0.40</td></tr><tr><th scope="row">Rimontaggio di 90</th><td>100</td><td>1300</td><td>3.80</td></tr></tbody></table></div><p>Riduzione dei discendenti DOM nella fase sospesa: <strong>90.0%</strong>. Ripristino dello stato verificato per tutte le istanze.</p><p><small>Chromium 141.0.7390.37 · linux x64 · revisione <code>8851a0c7da5ce79e4fe7f14eb60331f65cde3ebc</code> · run 47573023047 / tentativo 1.</small></p><p><a href="island-benchmark.json">Dati grezzi, metodo e limiti (JSON)</a></p>
 <!-- MIRA_DOC_ISLAND_BENCHMARK_END -->
 </section>
 </main>
 <footer><small>Mira Doc · Specimen progettuale · Documentazione centrale</small></footer>
-<script src="../offline.js?doc-build=33d6de847993" defer></script>
-<script src="../../ui-host.js?doc-build=33d6de847993" defer></script>
-<script src="../../typed-data.js?doc-build=33d6de847993" defer></script>
-<script src="../../persistent-state.js?doc-build=33d6de847993" defer></script>
-<script src="island-catalog.js?doc-build=33d6de847993" defer></script>
-<script src="checkpoint.js?doc-build=33d6de847993" defer></script>
-<script src="inspector-program.js?doc-build=33d6de847993" defer></script>
-<script type="module" src="inspector.js?doc-build=33d6de847993"></script>
+<script src="../offline.js?doc-build=8851a0c7da5c" defer></script>
+<script src="../../ui-host.js?doc-build=8851a0c7da5c" defer></script>
+<script src="../../typed-data.js?doc-build=8851a0c7da5c" defer></script>
+<script src="../../persistent-state.js?doc-build=8851a0c7da5c" defer></script>
+<script src="island-catalog.js?doc-build=8851a0c7da5c" defer></script>
+<script src="checkpoint.js?doc-build=8851a0c7da5c" defer></script>
+<script src="inspector-program.js?doc-build=8851a0c7da5c" defer></script>
+<script type="module" src="inspector.js?doc-build=8851a0c7da5c"></script>
 </body></html>
