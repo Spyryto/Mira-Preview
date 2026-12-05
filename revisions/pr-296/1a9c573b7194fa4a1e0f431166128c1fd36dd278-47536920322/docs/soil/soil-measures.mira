@@ -1,0 +1,5 @@
+lesson legacy js = 18330;
+lesson soil js = 26064;
+lesson legacy php = 23230;
+lesson soil php = 35386;
+storage benchmark rows = [["Node / Map","Chiave non valida (nessun I/O)","3.654","5.214","1.43x"],["Node / Map","Ciclo con testo Unicode breve","2.029","5.984","2.95x"],["Node / Map","Ciclo con 64 KiB UTF-8","51.842","51.142","0.99x"],["PHP / filesystem","Chiave non valida (nessun I/O)","5.305","220.442","41.55x"],["PHP / filesystem","Ciclo con testo Unicode breve","75.283","210.678","2.80x"],["PHP / filesystem","Ciclo con 64 KiB UTF-8","156.723","250.883","1.60x"]];
