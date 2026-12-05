@@ -4562,8 +4562,8 @@
       "signature": "public static function check(source:String, ?host:HostEnvironment, ?readModule:String->Null<String>, ?entry:String, ?providers:mira.resolve.ProviderBindings):Array<Dynamic>",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 123,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L123",
+      "line": 125,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L125",
       "parent": "mira.Compiler"
     },
     {
@@ -4572,8 +4572,8 @@
       "signature": "public static function inspectTokens(source:String):String",
       "description": "Restituisce una stringa JSON con token, testi e coordinate sorgente.",
       "path": "src/mira/Compiler.hx",
-      "line": 172,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L172",
+      "line": 174,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L174",
       "parent": "mira.Compiler"
     },
     {
@@ -4582,8 +4582,8 @@
       "signature": "public static function interfaces(source:String,?host:HostEnvironment,?readModule:String->Null<String>,?entry:String,?providers:mira.resolve.ProviderBindings):Dynamic",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 137,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L137",
+      "line": 139,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L139",
       "parent": "mira.Compiler"
     },
     {
@@ -4602,8 +4602,8 @@
       "signature": "public static function scopeAt(source:String,line:Int,column:Int,?host:HostEnvironment,?readModule:String->Null<String>):Dynamic",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 130,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L130",
+      "line": 132,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L132",
       "parent": "mira.Compiler"
     },
     {
@@ -4612,8 +4612,8 @@
       "signature": "public static function specialize(source:String,name:String,args:Array<mira.types.Type>,?host:HostEnvironment, ?readModule:String->Null<String>,?entry:String):Dynamic",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 158,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L158",
+      "line": 160,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L160",
       "parent": "mira.Compiler"
     },
     {
@@ -4642,8 +4642,8 @@
       "signature": "public static function usages(source:String,?host:HostEnvironment,?readModule:String->Null<String>,?entry:String,?providers:mira.resolve.ProviderBindings):Dynamic",
       "description": "Facade riutilizzata da CLI e Mira Studio; espone parsing, traspilazione e ispezione lessicale.",
       "path": "src/mira/Compiler.hx",
-      "line": 167,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L167",
+      "line": 169,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx#L169",
       "parent": "mira.Compiler"
     },
     {
@@ -4677,7 +4677,7 @@
     {
       "id": "mira.emit.PhpEmitter.emit",
       "kind": "method",
-      "signature": "public static function emit(definitions:Array<Definition>, symbols:Symbols, ?locations:Array<GeneratedLocation>, ?guards:haxe.ds.ObjectMap<Dynamic,mira.types.NumericGuard>, ?comparisons:haxe.ds.ObjectMap<Dynamic,mira.types.ScalarComparison>, ?scalarMatches:haxe.ds.ObjectMap<Dynamic,Array<mira.types.NativeVariants.NativeCase>>, ?provenPresence:haxe.ds.ObjectMap<Dynamic,Bool>):String",
+      "signature": "public static function emit(definitions:Array<Definition>, symbols:Symbols, ?locations:Array<GeneratedLocation>, ?guards:haxe.ds.ObjectMap<Dynamic,mira.types.NumericGuard>, ?comparisons:haxe.ds.ObjectMap<Dynamic,mira.types.ScalarComparison>, ?scalarMatches:haxe.ds.ObjectMap<Dynamic,Array<mira.types.NativeVariants.NativeCase>>, ?provenPresence:haxe.ds.ObjectMap<Dynamic,Bool>,?nativeCalls:haxe.ds.ObjectMap<Dynamic,String>):String",
       "description": "Converte tutte le definizioni Mira in un programma PHP.",
       "path": "src/mira/emit/PhpEmitter.hx",
       "line": 11,
@@ -4696,7 +4696,7 @@
     {
       "id": "mira.emit.SourceEmitter.expression",
       "kind": "method",
-      "signature": "public static function expression(expr:Expr, target:Target, scope:Array<String>, reservedHostNames:Array<String>, ?guards:ObjectMap<Dynamic,NumericGuard>, ?comparisons:ObjectMap<Dynamic,ScalarComparison>, ?scalarMatches:ObjectMap<Dynamic,Array<NativeCase>>, ?provenPresence:ObjectMap<Dynamic,Bool>):String",
+      "signature": "public static function expression(expr:Expr, target:Target, scope:Array<String>, reservedHostNames:Array<String>, ?guards:ObjectMap<Dynamic,NumericGuard>, ?comparisons:ObjectMap<Dynamic,ScalarComparison>, ?scalarMatches:ObjectMap<Dynamic,Array<NativeCase>>, ?provenPresence:ObjectMap<Dynamic,Bool>, ?nativeCalls:ObjectMap<Dynamic,String>):String",
       "description": "Produce un'espressione JS/PHP tenendo conto dello scope e delle collisioni dei nomi.",
       "path": "src/mira/emit/SourceEmitter.hx",
       "line": 14,
@@ -4709,18 +4709,18 @@
       "signature": "public static function hostAccess(name:String, target:Target):String",
       "description": "Emette espressioni Mira su un backend tipizzato, incluse closure e pipeline.",
       "path": "src/mira/emit/SourceEmitter.hx",
-      "line": 562,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L562",
+      "line": 565,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L565",
       "parent": "mira.emit.SourceEmitter"
     },
     {
       "id": "mira.emit.SourceEmitter.tailStatements",
       "kind": "method",
-      "signature": "public static function tailStatements(expr:Expr,target:Target,scope:Array<String>, parameters:Array<String>,reservedHostNames:Array<String>, ?guards:ObjectMap<Dynamic,NumericGuard>,?comparisons:ObjectMap<Dynamic,ScalarComparison>, ?scalarMatches:ObjectMap<Dynamic,Array<NativeCase>>,?provenPresence:ObjectMap<Dynamic,Bool>):Null<String>",
+      "signature": "public static function tailStatements(expr:Expr,target:Target,scope:Array<String>, parameters:Array<String>,reservedHostNames:Array<String>, ?guards:ObjectMap<Dynamic,NumericGuard>,?comparisons:ObjectMap<Dynamic,ScalarComparison>, ?scalarMatches:ObjectMap<Dynamic,Array<NativeCase>>,?provenPresence:ObjectMap<Dynamic,Bool>, ?nativeCalls:ObjectMap<Dynamic,String>):Null<String>",
       "description": "Emette espressioni Mira su un backend tipizzato, incluse closure e pipeline.",
       "path": "src/mira/emit/SourceEmitter.hx",
-      "line": 334,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L334",
+      "line": 337,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L337",
       "parent": "mira.emit.SourceEmitter"
     },
     {
@@ -5265,17 +5265,17 @@
     {
       "id": "mira.optimize.Forwarders.new",
       "kind": "constructor",
-      "signature": "public function new(forwards,compositions,guards,comparisons,matches,presence)",
+      "signature": "public function new(forwards,compositions,guards,comparisons,matches,presence,nativeSelectors,nativeCalls)",
       "description": "Membro pubblico di mira.optimize.Forwarders.",
       "path": "src/mira/optimize/Forwarders.hx",
-      "line": 108,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx#L108",
+      "line": 118,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx#L118",
       "parent": "mira.optimize.Forwarders"
     },
     {
       "id": "mira.optimize.Forwarders.run",
       "kind": "method",
-      "signature": "public static function run(program:Array<Definition>,guards:ObjectMap<Dynamic,NumericGuard>, comparisons:ObjectMap<Dynamic,ScalarComparison>,matches:ObjectMap<Dynamic,Array<NativeCase>>, presence:ObjectMap<Dynamic,Bool>):Void",
+      "signature": "public static function run(program:Array<Definition>,guards:ObjectMap<Dynamic,NumericGuard>, comparisons:ObjectMap<Dynamic,ScalarComparison>,matches:ObjectMap<Dynamic,Array<NativeCase>>, presence:ObjectMap<Dynamic,Bool>,?nativeCalls:ObjectMap<Dynamic,String>):Void",
       "description": "Membro pubblico di mira.optimize.Forwarders.",
       "path": "src/mira/optimize/Forwarders.hx",
       "line": 26,
@@ -5288,8 +5288,8 @@
       "signature": "public function walk(expr:Expr,locals:Array<String>):Expr",
       "description": "Membro pubblico di mira.optimize.Forwarders.",
       "path": "src/mira/optimize/Forwarders.hx",
-      "line": 133,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx#L133",
+      "line": 145,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx#L145",
       "parent": "mira.optimize.Forwarders"
     },
     {
@@ -5304,7 +5304,7 @@
     {
       "id": "mira.optimize.TreeShaker.run",
       "kind": "method",
-      "signature": "public static function run(program:Array<Definition>,guards:haxe.ds.ObjectMap<Dynamic,NumericGuard>,?report:Dynamic):Array<Definition>",
+      "signature": "public static function run(program:Array<Definition>,guards:haxe.ds.ObjectMap<Dynamic,NumericGuard>,?report:Dynamic,?nativeCalls:haxe.ds.ObjectMap<Dynamic,String>):Array<Definition>",
       "description": "Membro pubblico di mira.optimize.TreeShaker.",
       "path": "src/mira/optimize/TreeShaker.hx",
       "line": 12,
@@ -7168,11 +7168,11 @@
     {
       "id": "mira.types.Dependencies.new",
       "kind": "constructor",
-      "signature": "public function new(program:Array<Definition>,orderComponents:Bool = true)",
+      "signature": "public function new(program:Array<Definition>,orderComponents:Bool = true, ?nativeCalls:haxe.ds.ObjectMap<Dynamic,String>)",
       "description": "Membro pubblico di mira.types.Dependencies.",
       "path": "src/mira/types/Dependencies.hx",
-      "line": 17,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/Dependencies.hx#L17",
+      "line": 18,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/Dependencies.hx#L18",
       "parent": "mira.types.Dependencies"
     },
     {
@@ -7181,8 +7181,8 @@
       "signature": "public function ordered():Array<Array<String>> return groups; public function recursive(group:Array<String>):Bool return group.length > 1 || edges.get(group[0]).indexOf(group[0]) >= 0; function visit(name:String):Void",
       "description": "Membro pubblico di mira.types.Dependencies.",
       "path": "src/mira/types/Dependencies.hx",
-      "line": 52,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/Dependencies.hx#L52",
+      "line": 54,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/Dependencies.hx#L54",
       "parent": "mira.types.Dependencies"
     },
     {
@@ -7191,8 +7191,8 @@
       "signature": "public function reachable(roots:Array<String>,statements:Array<Definition>):Map<String,Bool>",
       "description": "Membro pubblico di mira.types.Dependencies.",
       "path": "src/mira/types/Dependencies.hx",
-      "line": 37,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/Dependencies.hx#L37",
+      "line": 39,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/Dependencies.hx#L39",
       "parent": "mira.types.Dependencies"
     },
     {

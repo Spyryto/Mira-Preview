@@ -7,5 +7,5 @@
   ],
   "checked": true,
   "permission": "allowExterns",
-  "inline": false
+  "inline": "php-strlen-only"
 }

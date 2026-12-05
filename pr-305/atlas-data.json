@@ -67,7 +67,7 @@
       "path": "src/mira/Compiler.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 186,
+      "lines": 188,
       "imports": [
         "mira.emit.JsEmitter",
         "mira.emit.PhpEmitter",
@@ -195,7 +195,7 @@
       "path": "src/mira/emit/SourceEmitter.hx",
       "group": "Emitter",
       "language": "Haxe",
-      "lines": 801,
+      "lines": 804,
       "imports": [
         "mira.MiraError",
         "mira.Target",
@@ -274,7 +274,7 @@
       "path": "src/mira/optimize/Forwarders.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 188,
+      "lines": 205,
       "imports": [
         "mira.resolve.Symbols",
         "mira.syntax.Definition",
@@ -636,7 +636,7 @@
       "path": "src/mira/types/Dependencies.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 118,
+      "lines": 123,
       "imports": [
         "mira.syntax.Definition",
         "mira.syntax.Expr"

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "status": "experimental",
+  "forms": [
+    "expression",
+    "body"
+  ],
+  "checked": true,
+  "permission": "allowExterns",
+  "inline": "php-strlen-only"
+}

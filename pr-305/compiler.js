@@ -1099,9 +1099,10 @@ class mira_Compiler {
 		if(profile != null) {
 			profile.mark("checking");
 		}
+		let nativeCalls = target == mira_Target.Php && treeShake ? new haxe_ds_ObjectMap() : null;
 		if(treeShake) {
-			mira_optimize_Forwarders.run(definitions,guards,comparisons,scalarMatches,provenPresence);
-			definitions = mira_optimize_TreeShaker.run(definitions,guards,optimization);
+			mira_optimize_Forwarders.run(definitions,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
+			definitions = mira_optimize_TreeShaker.run(definitions,guards,optimization,nativeCalls);
 			if(profile != null) {
 				profile.mark("pruning");
 			}
@@ -1113,7 +1114,7 @@ class mira_Compiler {
 			result = mira_emit_JsEmitter.emit(definitions,symbols,locations,guards,scalarMatches,provenPresence);
 			break;
 		case 1:
-			result = mira_emit_PhpEmitter.emit(definitions,symbols,locations,guards,comparisons,scalarMatches,provenPresence);
+			result = mira_emit_PhpEmitter.emit(definitions,symbols,locations,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 			break;
 		}
 		if(profile != null) {
@@ -2446,7 +2447,7 @@ class mira_emit_JsEmitter {
 }
 mira_emit_JsEmitter.__name__ = true;
 class mira_emit_PhpEmitter {
-	static emit(definitions,symbols,locations,guards,comparisons,scalarMatches,provenPresence) {
+	static emit(definitions,symbols,locations,guards,comparisons,scalarMatches,provenPresence,nativeCalls) {
 		let lines = ["<?php","declare(strict_types=1);",""];
 		let generatedLine = lines.length + 1;
 		let _g = 0;
@@ -2492,7 +2493,7 @@ class mira_emit_PhpEmitter {
 			}
 			let visibleGlobals = symbols.globalsOf(definition.modulePath).concat(definition.importedGlobals);
 			let scope = definition.isFunction() ? definition.parameters.concat(visibleGlobals) : visibleGlobals;
-			let expr = mira_emit_SourceEmitter.expression(definition.scalarValue == null ? definition.body : definition.scalarValue,mira_Target.Php,scope,symbols.hostNames,guards,comparisons,scalarMatches,provenPresence);
+			let expr = mira_emit_SourceEmitter.expression(definition.scalarValue == null ? definition.body : definition.scalarValue,mira_Target.Php,scope,symbols.hostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 			if(definition.isStatement) {
 				lines.push(expr + ";");
 			} else if(definition.isFunction()) {
@@ -2519,7 +2520,7 @@ class mira_emit_PhpEmitter {
 				if(globals.length > 0) {
 					lines.push("  global " + globals.join(", ") + ";");
 				}
-				let tail = mira_emit_SourceEmitter.tailStatements(definition.scalarValue == null ? definition.body : definition.scalarValue,mira_Target.Php,scope,definition.parameters,symbols.hostNames,guards,comparisons,scalarMatches,provenPresence);
+				let tail = mira_emit_SourceEmitter.tailStatements(definition.scalarValue == null ? definition.body : definition.scalarValue,mira_Target.Php,scope,definition.parameters,symbols.hostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 				lines.push("  " + (tail == null ? "return " + expr + ";" : tail));
 				lines.push("}");
 				lines.push("");
@@ -2535,7 +2536,7 @@ class mira_emit_PhpEmitter {
 }
 mira_emit_PhpEmitter.__name__ = true;
 class mira_emit_SourceEmitter {
-	static expression(expr,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) {
+	static expression(expr,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) {
 		let emitted;
 		switch(expr._hx_index) {
 		case 0:
@@ -2587,7 +2588,7 @@ class mira_emit_SourceEmitter {
 		case 6:
 			let record = expr.record;
 			let key1 = expr.key;
-			emitted = provenPresence != null && provenPresence.h.__keys__[expr.__id__] != null ? "(" + mira_emit_SourceEmitter.expression(record,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ")[" + (target == mira_Target.Php ? mira_emit_SourceEmitter.phpString(key1) : JSON.stringify(key1)) + "]" : "(" + mira_emit_SourceEmitter.expression(mira_syntax_Expr.FieldAccessor(key1),target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ")(" + mira_emit_SourceEmitter.expression(record,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ")";
+			emitted = provenPresence != null && provenPresence.h.__keys__[expr.__id__] != null ? "(" + mira_emit_SourceEmitter.expression(record,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ")[" + (target == mira_Target.Php ? mira_emit_SourceEmitter.phpString(key1) : JSON.stringify(key1)) + "]" : "(" + mira_emit_SourceEmitter.expression(mira_syntax_Expr.FieldAccessor(key1),target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ")(" + mira_emit_SourceEmitter.expression(record,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ")";
 			break;
 		case 7:
 			let _g = expr.option;
@@ -2600,17 +2601,17 @@ class mira_emit_SourceEmitter {
 			let none = target == mira_Target.Php ? "['tag' => 'None']" : "({tag: 'None'})";
 			let body = provenPresence != null && provenPresence.h.__keys__[expr.__id__] != null ? some : present + " ? " + some + " : " + none;
 			let wrapper = target == mira_Target.Php ? "(static fn(" + value3 + ") => " + body + ")" : "((" + value3 + ") => " + body + ")";
-			emitted = wrapper + "(" + mira_emit_SourceEmitter.expression(record1,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ")";
+			emitted = wrapper + "(" + mira_emit_SourceEmitter.expression(record1,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ")";
 			break;
 		case 8:
 			let key3 = expr.key;
-			emitted = mira_emit_SourceEmitter.expression(mira_syntax_Expr.FieldAccessor(key3),target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+			emitted = mira_emit_SourceEmitter.expression(mira_syntax_Expr.FieldAccessor(key3),target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 			break;
 		case 9:
 			let predicate = expr.condition;
 			let whenTrue = expr.whenTrue;
 			let whenFalse = expr.whenFalse;
-			emitted = "(" + mira_emit_SourceEmitter.expression(predicate,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + " ? " + mira_emit_SourceEmitter.expression(whenTrue,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + " : " + mira_emit_SourceEmitter.expression(whenFalse,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ")";
+			emitted = "(" + mira_emit_SourceEmitter.expression(predicate,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + " ? " + mira_emit_SourceEmitter.expression(whenTrue,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + " : " + mira_emit_SourceEmitter.expression(whenFalse,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ")";
 			break;
 		case 10:
 			let input = expr.value;
@@ -2632,7 +2633,7 @@ class mira_emit_SourceEmitter {
 			let body1 = "(" + predicate1 + " ? " + yes + "(" + v + ") : " + no + "('" + message + "'))";
 			let params = v + ", " + yes + ", " + no;
 			let wrapper1 = target == mira_Target.Php ? "(static fn(" + params + ") => " + body1 + ")" : "((" + params + ") => " + body1 + ")";
-			emitted = wrapper1 + "(" + mira_emit_SourceEmitter.expression(input,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ", " + mira_emit_SourceEmitter.expression(success,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ", " + mira_emit_SourceEmitter.expression(failure,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ")";
+			emitted = wrapper1 + "(" + mira_emit_SourceEmitter.expression(input,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ", " + mira_emit_SourceEmitter.expression(success,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ", " + mira_emit_SourceEmitter.expression(failure,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ")";
 			break;
 		case 11:
 			let _g1 = expr.result;
@@ -2651,7 +2652,7 @@ class mira_emit_SourceEmitter {
 			let no1 = target == mira_Target.Php ? "['tag' => 'Err', 'value' => " + mira_emit_SourceEmitter.phpString(message1) + "]" : "({tag: 'Err', value: " + JSON.stringify(message1) + "})";
 			let body2 = "(" + predicate2 + " ? " + yes1 + " : " + no1 + ")";
 			let wrapper2 = target == mira_Target.Php ? "(static fn(" + v1 + ") => " + body2 + ")" : "((" + v1 + ") => " + body2 + ")";
-			emitted = wrapper2 + "(" + mira_emit_SourceEmitter.expression(input1,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ")";
+			emitted = wrapper2 + "(" + mira_emit_SourceEmitter.expression(input1,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ")";
 			break;
 		case 12:
 			let _g2 = expr.sum;
@@ -2659,7 +2660,7 @@ class mira_emit_SourceEmitter {
 			let payload = expr.payload;
 			let fields = payload == null ? ["tag"] : ["tag","value"];
 			let values = payload == null ? [mira_syntax_Expr.Text(tag)] : [mira_syntax_Expr.Text(tag),payload];
-			emitted = mira_emit_SourceEmitter.expression(mira_syntax_Expr.Record(fields,values),target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+			emitted = mira_emit_SourceEmitter.expression(mira_syntax_Expr.Record(fields,values),target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 			break;
 		case 13:
 			let input2 = expr.value;
@@ -2699,7 +2700,7 @@ class mira_emit_SourceEmitter {
 			} else {
 				fused = null;
 			}
-			let args = [mira_emit_SourceEmitter.expression(fused == null ? input2 : fused.receiver,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence)];
+			let args = [mira_emit_SourceEmitter.expression(fused == null ? input2 : fused.receiver,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls)];
 			if(direct && target == mira_Target.Php) {
 				let _g = 0;
 				while(_g < captures.length) {
@@ -2722,7 +2723,7 @@ class mira_emit_SourceEmitter {
 				let handler = prefix1 + "__miraMatchHandler" + i;
 				if(!direct) {
 					formals.push(handler);
-					args.push(mira_emit_SourceEmitter.expression(handlers[i],target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence));
+					args.push(mira_emit_SourceEmitter.expression(handlers[i],target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls));
 				}
 				let arity;
 				let _g = handlers[i];
@@ -2759,7 +2760,7 @@ class mira_emit_SourceEmitter {
 						let parameters = _g.parameters;
 						let branch = _g.body;
 						let binding = parameters.length == 0 ? "" : (target == mira_Target.Php ? "$" : "const ") + mira_resolve_Mangle.name(parameters[0]) + " = " + argument + "; ";
-						action = "{ " + binding + "return " + mira_emit_SourceEmitter.expression(branch,target,parameters.concat(scope),reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + "; }";
+						action = "{ " + binding + "return " + mira_emit_SourceEmitter.expression(branch,target,parameters.concat(scope),reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + "; }";
 					} else {
 						throw new mira_MiraError("Expected direct match handler");
 					}
@@ -2786,7 +2787,7 @@ class mira_emit_SourceEmitter {
 			while(_g6 < items.length) {
 				let item = items[_g6];
 				++_g6;
-				_g5.push(mira_emit_SourceEmitter.expression(item,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence));
+				_g5.push(mira_emit_SourceEmitter.expression(item,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls));
 			}
 			emitted = "[" + _g5.join(", ") + "]";
 			break;
@@ -2807,7 +2808,7 @@ class mira_emit_SourceEmitter {
 					key = mira_emit_SourceEmitter.phpString(keys[index]);
 					break;
 				}
-				let value = mira_emit_SourceEmitter.expression(values1[index],target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+				let value = mira_emit_SourceEmitter.expression(values1[index],target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 				let emitted;
 				switch(target._hx_index) {
 				case 0:
@@ -2859,15 +2860,15 @@ class mira_emit_SourceEmitter {
 					if(_g1._hx_index == 18) {
 						let name = _g1.name;
 						let value = _g1.value;
-						let rhs = mira_emit_SourceEmitter.expression(value,target,innerScope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+						let rhs = mira_emit_SourceEmitter.expression(value,target,innerScope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 						let symbol = mira_resolve_Mangle.name(name);
 						statements.push((target == mira_Target.Php ? "$" : "const ") + symbol + " = " + rhs + ";");
 						innerScope.unshift(name);
 					} else {
-						statements.push(mira_emit_SourceEmitter.expression(items[index],target,innerScope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ";");
+						statements.push(mira_emit_SourceEmitter.expression(items[index],target,innerScope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ";");
 					}
 				}
-				let last = mira_emit_SourceEmitter.expression(items[items.length - 1],target,innerScope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+				let last = mira_emit_SourceEmitter.expression(items[items.length - 1],target,innerScope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 				let contents = statements.join(" ") + " return " + last + ";";
 				switch(target._hx_index) {
 				case 0:
@@ -2893,7 +2894,7 @@ class mira_emit_SourceEmitter {
 					break;
 				}
 			} else {
-				let value = mira_emit_SourceEmitter.expression(body4,target,innerScope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+				let value = mira_emit_SourceEmitter.expression(body4,target,innerScope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 				switch(target._hx_index) {
 				case 0:
 					emitted = "((" + formals1.join(", ") + ") => " + value + ")";
@@ -2918,13 +2919,13 @@ class mira_emit_SourceEmitter {
 			if(["+","-","*","/","%","==","!=","<",">","<=",">=","AND","OR"].indexOf(symbol1) < 0) {
 				throw new mira_MiraError("Unsupported operator " + symbol1);
 			}
-			emitted = mira_emit_SourceEmitter.binarySource(symbol1,mira_emit_SourceEmitter.expression(left,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence),mira_emit_SourceEmitter.expression(right,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence),target,comparisons == null ? null : comparisons.h[expr.__id__]);
+			emitted = mira_emit_SourceEmitter.binarySource(symbol1,mira_emit_SourceEmitter.expression(left,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls),mira_emit_SourceEmitter.expression(right,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls),target,comparisons == null ? null : comparisons.h[expr.__id__]);
 			break;
 		case 20:
 			let symbol2 = expr.symbol;
 			let left1 = expr.left;
 			let right1 = expr.right;
-			emitted = mira_emit_SourceEmitter.operatorSection(symbol2,left1,right1,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,comparisons == null ? null : comparisons.h[expr.__id__]);
+			emitted = mira_emit_SourceEmitter.operatorSection(symbol2,left1,right1,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls,comparisons == null ? null : comparisons.h[expr.__id__]);
 			break;
 		case 21:
 			let selector = expr.selector;
@@ -2934,9 +2935,10 @@ class mira_emit_SourceEmitter {
 			while(_g17 < $arguments.length) {
 				let arg = $arguments[_g17];
 				++_g17;
-				_g16.push(mira_emit_SourceEmitter.expression(arg,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence));
+				_g16.push(mira_emit_SourceEmitter.expression(arg,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls));
 			}
-			emitted = mira_emit_SourceEmitter.selectorCall(selector,_g16,target,false);
+			let emittedArgs = _g16;
+			emitted = target == mira_Target.Php && nativeCalls != null && nativeCalls.h[expr.__id__] == "strlen" ? "\\strlen(" + emittedArgs[0] + ")" : mira_emit_SourceEmitter.selectorCall(selector,emittedArgs,target,false);
 			break;
 		case 22:
 			let selector1 = expr.selector;
@@ -2946,7 +2948,7 @@ class mira_emit_SourceEmitter {
 			while(_g19 < arguments1.length) {
 				let arg = arguments1[_g19];
 				++_g19;
-				_g18.push(mira_emit_SourceEmitter.expression(arg,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence));
+				_g18.push(mira_emit_SourceEmitter.expression(arg,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls));
 			}
 			emitted = mira_emit_SourceEmitter.selectorCall(selector1,_g18,target,true);
 			break;
@@ -2955,17 +2957,17 @@ class mira_emit_SourceEmitter {
 		case 24:
 			let selector2 = expr.selector;
 			let arguments2 = expr.$arguments;
-			emitted = mira_emit_SourceEmitter.section(selector2,arguments2,target,scope,reservedHostNames,false,guards,comparisons,scalarMatches,provenPresence);
+			emitted = mira_emit_SourceEmitter.section(selector2,arguments2,target,scope,reservedHostNames,false,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 			break;
 		case 25:
 			let selector3 = expr.selector;
 			let arguments3 = expr.$arguments;
-			emitted = mira_emit_SourceEmitter.section(selector3,arguments3,target,scope,reservedHostNames,true,guards,comparisons,scalarMatches,provenPresence);
+			emitted = mira_emit_SourceEmitter.section(selector3,arguments3,target,scope,reservedHostNames,true,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 			break;
 		case 26:
 			let callee = expr.callee;
 			let arg = expr.argument;
-			emitted = "(" + mira_emit_SourceEmitter.expression(callee,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) + ")(" + (arg == null ? "" : mira_emit_SourceEmitter.expression(arg,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence)) + ")";
+			emitted = "(" + mira_emit_SourceEmitter.expression(callee,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) + ")(" + (arg == null ? "" : mira_emit_SourceEmitter.expression(arg,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls)) + ")";
 			break;
 		}
 		if(guards != null && guards.h.__keys__[expr.__id__] != null) {
@@ -2974,20 +2976,20 @@ class mira_emit_SourceEmitter {
 			return emitted;
 		}
 	}
-	static tailStatements(expr,target,scope,parameters,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) {
+	static tailStatements(expr,target,scope,parameters,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls) {
 		if(guards == null || guards.h.__keys__[expr.__id__] != null) {
 			return null;
 		}
 		let emit = function(value,visible) {
-			return mira_emit_SourceEmitter.expression(value,target,visible,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+			return mira_emit_SourceEmitter.expression(value,target,visible,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 		};
 		switch(expr._hx_index) {
 		case 9:
 			let predicate = expr.condition;
 			let yes = expr.whenTrue;
 			let no = expr.whenFalse;
-			let a = mira_emit_SourceEmitter.tailStatements(yes,target,scope,parameters,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
-			let b = mira_emit_SourceEmitter.tailStatements(no,target,scope,parameters,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+			let a = mira_emit_SourceEmitter.tailStatements(yes,target,scope,parameters,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
+			let b = mira_emit_SourceEmitter.tailStatements(no,target,scope,parameters,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls);
 			if(a == null && b == null) {
 				return null;
 			} else {
@@ -3478,7 +3480,7 @@ class mira_emit_SourceEmitter {
 		}
 		return "(" + left + " " + (symbol == "AND" ? "&&" : symbol == "OR" ? "||" : symbol) + " " + right + ")";
 	}
-	static operatorSection(symbol,left,right,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,comparison) {
+	static operatorSection(symbol,left,right,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls,comparison) {
 		if(["+","-","*","/","%","==","!=","<",">","<=",">=","AND","OR"].indexOf(symbol) < 0) {
 			throw new mira_MiraError("Unsupported operator section " + symbol);
 		}
@@ -3490,7 +3492,7 @@ class mira_emit_SourceEmitter {
 			parameters.push(parameter);
 			operands.push(target == mira_Target.Php ? "$" + parameter : parameter);
 		} else {
-			operands.push(mira_emit_SourceEmitter.expression(operand,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence));
+			operands.push(mira_emit_SourceEmitter.expression(operand,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls));
 		}
 		let operand1 = right;
 		if(operand1._hx_index == 23) {
@@ -3498,7 +3500,7 @@ class mira_emit_SourceEmitter {
 			parameters.push(parameter);
 			operands.push(target == mira_Target.Php ? "$" + parameter : parameter);
 		} else {
-			operands.push(mira_emit_SourceEmitter.expression(operand1,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence));
+			operands.push(mira_emit_SourceEmitter.expression(operand1,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls));
 		}
 		if(parameters.length == 0) {
 			throw new mira_MiraError("Operator section needs a placeholder");
@@ -3519,7 +3521,7 @@ class mira_emit_SourceEmitter {
 			return "(fn(" + formals.join(", ") + ") => " + body + ")";
 		}
 	}
-	static section(selector,$arguments,target,scope,reservedHostNames,fromHost,guards,comparisons,scalarMatches,provenPresence) {
+	static section(selector,$arguments,target,scope,reservedHostNames,fromHost,guards,comparisons,scalarMatches,provenPresence,nativeCalls) {
 		let params = [];
 		let emittedArgs = [];
 		let _g = 0;
@@ -3531,7 +3533,7 @@ class mira_emit_SourceEmitter {
 				params.push(param);
 				emittedArgs.push(target == mira_Target.Php ? "$" + param : param);
 			} else {
-				emittedArgs.push(mira_emit_SourceEmitter.expression(argument,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence));
+				emittedArgs.push(mira_emit_SourceEmitter.expression(argument,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence,nativeCalls));
 			}
 		}
 		if(params.length == 0) {
@@ -4208,16 +4210,21 @@ Object.assign(mira_lex_Token.prototype, {
 	__class__: mira_lex_Token
 });
 class mira_optimize_Forwarders {
-	static run(program,guards,comparisons,matches,presence) {
+	static run(program,guards,comparisons,matches,presence,nativeCalls) {
 		let forwards_h = Object.create(null);
 		let compositions = new haxe_ds_StringMap();
 		let externs_h = Object.create(null);
+		let nativeSelectors = new haxe_ds_StringMap();
 		let _g = 0;
 		while(_g < program.length) {
 			let d = program[_g];
 			++_g;
 			if(d.isExtern()) {
 				externs_h[d.selector()] = true;
+				if(nativeCalls != null && d.parameters.length == 1 && d.externPhp != null && d.externPhp.expression && StringTools.trim(d.externPhp.code) == "strlen($" + mira_resolve_Mangle.name(d.parameters[0]) + ")") {
+					let key = d.selector();
+					nativeSelectors.h[key] = "strlen";
+				}
 			}
 		}
 		let _g1 = 0;
@@ -4315,6 +4322,7 @@ class mira_optimize_Forwarders {
 			}
 		}
 		let tmp;
+		let tmp1;
 		let h1 = resolved.h;
 		let inlStringMapKeyIterator_h = h1;
 		let inlStringMapKeyIterator_keys = Object.keys(h1);
@@ -4326,6 +4334,16 @@ class mira_optimize_Forwarders {
 			let inlStringMapKeyIterator_keys = Object.keys(h);
 			let inlStringMapKeyIterator_length = inlStringMapKeyIterator_keys.length;
 			let inlStringMapKeyIterator_current = 0;
+			tmp1 = inlStringMapKeyIterator_current >= inlStringMapKeyIterator_length;
+		} else {
+			tmp1 = false;
+		}
+		if(tmp1) {
+			let h = nativeSelectors.h;
+			let inlStringMapKeyIterator_h = h;
+			let inlStringMapKeyIterator_keys = Object.keys(h);
+			let inlStringMapKeyIterator_length = inlStringMapKeyIterator_keys.length;
+			let inlStringMapKeyIterator_current = 0;
 			tmp = inlStringMapKeyIterator_current >= inlStringMapKeyIterator_length;
 		} else {
 			tmp = false;
@@ -4333,7 +4351,7 @@ class mira_optimize_Forwarders {
 		if(tmp) {
 			return;
 		}
-		let pass = new mira_optimize__$Forwarders_ForwarderPass(resolved,compositions,guards,comparisons,matches,presence);
+		let pass = new mira_optimize__$Forwarders_ForwarderPass(resolved,compositions,guards,comparisons,matches,presence,nativeSelectors,nativeCalls);
 		let _g2 = 0;
 		while(_g2 < program.length) {
 			let d = program[_g2];
@@ -4370,13 +4388,15 @@ class mira_optimize_Forwarders {
 }
 mira_optimize_Forwarders.__name__ = true;
 class mira_optimize__$Forwarders_ForwarderPass {
-	constructor(forwards,compositions,guards,comparisons,matches,presence) {
+	constructor(forwards,compositions,guards,comparisons,matches,presence,nativeSelectors,nativeCalls) {
 		this.forwards = forwards;
 		this.compositions = compositions;
 		this.guards = guards;
 		this.comparisons = comparisons;
 		this.matches = matches;
 		this.presence = presence;
+		this.nativeSelectors = nativeSelectors;
+		this.nativeCalls = nativeCalls;
 	}
 	stable(expr,locals) {
 		if(this.guards.h.__keys__[expr.__id__] != null) {
@@ -4552,6 +4572,15 @@ class mira_optimize__$Forwarders_ForwarderPass {
 			mira_optimize__$Forwarders_ForwarderPass.carry(this.matches,expr,out);
 			mira_optimize__$Forwarders_ForwarderPass.carry(this.presence,expr,out);
 		}
+		if(this.nativeCalls != null) {
+			if(out._hx_index == 21) {
+				let selector = out.selector;
+				let args = out.$arguments;
+				if(args.length == 1 && Object.prototype.hasOwnProperty.call(this.nativeSelectors.h,selector)) {
+					this.nativeCalls.set(out,this.nativeSelectors.h[selector]);
+				}
+			}
+		}
 		return out;
 	}
 	static carry(map,source,dest) {
@@ -4565,7 +4594,7 @@ Object.assign(mira_optimize__$Forwarders_ForwarderPass.prototype, {
 	__class__: mira_optimize__$Forwarders_ForwarderPass
 });
 class mira_optimize_TreeShaker {
-	static run(program,guards,report) {
+	static run(program,guards,report,nativeCalls) {
 		let start = HxOverrides.now() / 1000;
 		let roots = [];
 		let statements = [];
@@ -4579,7 +4608,7 @@ class mira_optimize_TreeShaker {
 				roots.push(d.isFunction() ? d.selector() : d.name);
 			}
 		}
-		let graph = new mira_types_Dependencies(program,false);
+		let graph = new mira_types_Dependencies(program,false,nativeCalls);
 		let live = graph.reachable(roots,statements);
 		let _g1 = [];
 		let _g2 = 0;
@@ -10440,7 +10469,7 @@ class mira_types_ContractVerifier {
 }
 mira_types_ContractVerifier.__name__ = true;
 class mira_types_Dependencies {
-	constructor(program,orderComponents) {
+	constructor(program,orderComponents,nativeCalls) {
 		if(orderComponents == null) {
 			orderComponents = true;
 		}
@@ -10451,6 +10480,7 @@ class mira_types_Dependencies {
 		this.low = new haxe_ds_StringMap();
 		this.indices = new haxe_ds_StringMap();
 		this.edges = new haxe_ds_StringMap();
+		this.nativeCalls = nativeCalls;
 		let _g = 0;
 		while(_g < program.length) {
 			let d = program[_g];
@@ -10469,7 +10499,7 @@ class mira_types_Dependencies {
 				let name = d.isFunction() ? d.selector() : d.name;
 				let found = new haxe_ds_StringMap();
 				if(!d.isAbstractContract) {
-					mira_types_Dependencies.walk(d.body,d.parameters.slice(),found);
+					this.walk(d.body,d.parameters.slice(),found);
 				}
 				let _g = [];
 				let h = found.h;
@@ -10510,7 +10540,7 @@ class mira_types_Dependencies {
 		while(_g < statements.length) {
 			let d = statements[_g];
 			++_g;
-			mira_types_Dependencies.walk(d.body,[],found);
+			this.walk(d.body,[],found);
 		}
 		let h = found.h;
 		let name_h = h;
@@ -10583,7 +10613,7 @@ class mira_types_Dependencies {
 			this.groups.push(group);
 		}
 	}
-	static walk(expr,locals,found) {
+	walk(expr,locals,found) {
 		switch(expr._hx_index) {
 		case 0:
 			let name = expr.value;
@@ -10609,13 +10639,13 @@ class mira_types_Dependencies {
 		case 6:
 			let _g5 = expr.key;
 			let receiver = expr.record;
-			mira_types_Dependencies.walk(receiver,locals,found);
+			this.walk(receiver,locals,found);
 			break;
 		case 7:
 			let _g6 = expr.key;
 			let _g7 = expr.option;
 			let receiver1 = expr.record;
-			mira_types_Dependencies.walk(receiver1,locals,found);
+			this.walk(receiver1,locals,found);
 			break;
 		case 8:
 			let _g8 = expr.key;
@@ -10624,43 +10654,43 @@ class mira_types_Dependencies {
 			let predicate = expr.condition;
 			let yes = expr.whenTrue;
 			let no = expr.whenFalse;
-			mira_types_Dependencies.walk(predicate,locals,found);
-			mira_types_Dependencies.walk(yes,locals,found);
-			mira_types_Dependencies.walk(no,locals,found);
+			this.walk(predicate,locals,found);
+			this.walk(yes,locals,found);
+			this.walk(no,locals,found);
 			break;
 		case 10:
 			let _g9 = expr.required;
 			let value = expr.value;
 			let success = expr.success;
 			let failure = expr.failure;
-			mira_types_Dependencies.walk(value,locals,found);
-			mira_types_Dependencies.walk(success,locals,found);
-			mira_types_Dependencies.walk(failure,locals,found);
+			this.walk(value,locals,found);
+			this.walk(success,locals,found);
+			this.walk(failure,locals,found);
 			break;
 		case 11:
 			let _g10 = expr.required;
 			let _g11 = expr.result;
 			let value1 = expr.value;
-			mira_types_Dependencies.walk(value1,locals,found);
+			this.walk(value1,locals,found);
 			break;
 		case 12:
 			let _g12 = expr.sum;
 			let _g13 = expr.tag;
 			let payload = expr.payload;
 			if(payload != null) {
-				mira_types_Dependencies.walk(payload,locals,found);
+				this.walk(payload,locals,found);
 			}
 			break;
 		case 13:
 			let _g14 = expr.tags;
 			let input = expr.value;
 			let handlers = expr.handlers;
-			mira_types_Dependencies.walk(input,locals,found);
+			this.walk(input,locals,found);
 			let _g15 = 0;
 			while(_g15 < handlers.length) {
 				let handler = handlers[_g15];
 				++_g15;
-				mira_types_Dependencies.walk(handler,locals,found);
+				this.walk(handler,locals,found);
 			}
 			break;
 		case 14:
@@ -10669,7 +10699,7 @@ class mira_types_Dependencies {
 			while(_g16 < args.length) {
 				let arg = args[_g16];
 				++_g16;
-				mira_types_Dependencies.walk(arg,locals,found);
+				this.walk(arg,locals,found);
 			}
 			break;
 		case 15:
@@ -10679,13 +10709,13 @@ class mira_types_Dependencies {
 			while(_g18 < args1.length) {
 				let arg = args1[_g18];
 				++_g18;
-				mira_types_Dependencies.walk(arg,locals,found);
+				this.walk(arg,locals,found);
 			}
 			break;
 		case 16:
 			let parameters = expr.parameters;
 			let body = expr.body;
-			mira_types_Dependencies.walk(body,parameters.concat(locals),found);
+			this.walk(body,parameters.concat(locals),found);
 			break;
 		case 17:
 			let items = expr.expressions;
@@ -10697,41 +10727,43 @@ class mira_types_Dependencies {
 				if(item._hx_index == 18) {
 					let name = item.name;
 					let value = item.value;
-					mira_types_Dependencies.walk(value,inner,found);
+					this.walk(value,inner,found);
 					inner.push(name);
 				} else {
-					mira_types_Dependencies.walk(item,inner,found);
+					this.walk(item,inner,found);
 				}
 			}
 			break;
 		case 18:
 			let _g20 = expr.name;
 			let value2 = expr.value;
-			mira_types_Dependencies.walk(value2,locals,found);
+			this.walk(value2,locals,found);
 			break;
 		case 19:
 			let _g21 = expr.symbol;
 			let left = expr.left;
 			let right = expr.right;
-			mira_types_Dependencies.walk(left,locals,found);
-			mira_types_Dependencies.walk(right,locals,found);
+			this.walk(left,locals,found);
+			this.walk(right,locals,found);
 			break;
 		case 20:
 			let _g22 = expr.symbol;
 			let left1 = expr.left;
 			let right1 = expr.right;
-			mira_types_Dependencies.walk(left1,locals,found);
-			mira_types_Dependencies.walk(right1,locals,found);
+			this.walk(left1,locals,found);
+			this.walk(right1,locals,found);
 			break;
 		case 21:
 			let selector = expr.selector;
 			let args2 = expr.$arguments;
-			found.h[selector] = true;
+			if(this.nativeCalls == null || this.nativeCalls.h.__keys__[expr.__id__] == null) {
+				found.h[selector] = true;
+			}
 			let _g23 = 0;
 			while(_g23 < args2.length) {
 				let arg = args2[_g23];
 				++_g23;
-				mira_types_Dependencies.walk(arg,locals,found);
+				this.walk(arg,locals,found);
 			}
 			break;
 		case 22:
@@ -10741,7 +10773,7 @@ class mira_types_Dependencies {
 			while(_g25 < args3.length) {
 				let arg = args3[_g25];
 				++_g25;
-				mira_types_Dependencies.walk(arg,locals,found);
+				this.walk(arg,locals,found);
 			}
 			break;
 		case 23:
@@ -10754,7 +10786,7 @@ class mira_types_Dependencies {
 			while(_g26 < args4.length) {
 				let arg = args4[_g26];
 				++_g26;
-				mira_types_Dependencies.walk(arg,locals,found);
+				this.walk(arg,locals,found);
 			}
 			break;
 		case 25:
@@ -10764,15 +10796,15 @@ class mira_types_Dependencies {
 			while(_g28 < args5.length) {
 				let arg = args5[_g28];
 				++_g28;
-				mira_types_Dependencies.walk(arg,locals,found);
+				this.walk(arg,locals,found);
 			}
 			break;
 		case 26:
 			let callee = expr.callee;
 			let arg = expr.argument;
-			mira_types_Dependencies.walk(callee,locals,found);
+			this.walk(callee,locals,found);
 			if(arg != null) {
-				mira_types_Dependencies.walk(arg,locals,found);
+				this.walk(arg,locals,found);
 			}
 			break;
 		}
