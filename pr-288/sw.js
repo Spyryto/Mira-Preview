@@ -1,6 +1,6 @@
 /* This cache version is stamped with the Git commit during the PWA build. */
-const CACHE = 'mira-preview-pr-288-0f6a268a838e';
-const VERSION = '0f6a268a838e';
+const CACHE = 'mira-preview-pr-288-fd1ec0b2e5bb';
+const VERSION = 'fd1ec0b2e5bb';
 const DOC_ASSETS = [
   "./docs/index.html",
   "./docs/index.json",
@@ -30,6 +30,20 @@ const DOC_ASSETS = [
   "./docs/mira-doc/sdk.mira",
   "./docs/mira-doc/learn.html",
   "./docs/mira-doc/learn.json",
+  "./docs/mira-doc/ricetta-compensi.html",
+  "./docs/mira-doc/ricetta-compensi.mira",
+  "./docs/mira-doc/ricetta-liste.html",
+  "./docs/mira-doc/ricetta-liste.mira",
+  "./docs/mira-doc/ricetta-indici.html",
+  "./docs/mira-doc/ricetta-indici.mira",
+  "./docs/mira-doc/ricetta-validazione.html",
+  "./docs/mira-doc/ricetta-validazione.mira",
+  "./docs/mira-doc/ricetta-scheda-lezione.html",
+  "./docs/mira-doc/ricetta-scheda-lezione.mira",
+  "./docs/mira-doc/ricetta-identita-gui.html",
+  "./docs/mira-doc/ricetta-identita-gui.mira",
+  "./docs/mira-doc/cookbook.html",
+  "./docs/mira-doc/cookbook.json",
   "./docs/mira-doc/index.html",
   "./docs/mira-doc/examples.html",
   "./docs/mira-doc/examples.js",
@@ -179,7 +193,7 @@ const THEME_ASSETS = [
   './mira-theme.css', './mira-native-theme.css', './cozy-palette.js',
   './compiler.js', './ui-host.js', './gui-specialize.js', './theme-lab.js',
   './lab-highlight.css', './lab-highlight.js'
-].map(path => path + '?v=0f6a268a838e');
+].map(path => path + '?v=fd1ec0b2e5bb');
 
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{

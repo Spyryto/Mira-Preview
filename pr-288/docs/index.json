@@ -7,6 +7,11 @@
     "url": "mira-doc/learn.html",
     "dati": "mira-doc/learn.json"
   },
+  "cookbook": {
+    "titolo": "Mira Cookbook",
+    "url": "mira-doc/cookbook.html",
+    "dati": "mira-doc/cookbook.json"
+  },
   "sezioni": [
     {
       "id": "knowledge",

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "ricetta-compensi",
+      "titolo": "Calcolare compensi e saldo da incassare",
+      "descrizione": "Filtrare e sommare un registro senza modificare i dati originali.",
+      "url": "ricetta-compensi.html",
+      "examples": 1
+    },
+    {
+      "id": "ricetta-liste",
+      "titolo": "Aggiungere e rimuovere elementi per ID",
+      "descrizione": "Costruire nuove liste, conservando quella precedente.",
+      "url": "ricetta-liste.html",
+      "examples": 1
+    },
+    {
+      "id": "ricetta-indici",
+      "titolo": "Raggruppare record e ritrovarli per chiave",
+      "descrizione": "Creare una funzione di ricerca riutilizzabile con index:by:.",
+      "url": "ricetta-indici.html",
+      "examples": 1
+    },
+    {
+      "id": "ricetta-validazione",
+      "titolo": "Controllare una lista prima di elaborarla",
+      "descrizione": "Verificare requisiti globali con length of:, any: e all:.",
+      "url": "ricetta-validazione.html",
+      "examples": 1
+    },
+    {
+      "id": "ricetta-scheda-lezione",
+      "titolo": "Costruire una scheda con totale aggiornato",
+      "descrizione": "Collegare input, pulsanti e checkbox a un unico modello.",
+      "url": "ricetta-scheda-lezione.html",
+      "examples": 1
+    },
+    {
+      "id": "ricetta-identita-gui",
+      "titolo": "Riordinare una GUI senza perdere lo stato locale",
+      "descrizione": "Identità stabile dei componenti con each:identified by:view:.",
+      "url": "ricetta-identita-gui.html",
+      "examples": 1
+    }
+  ]
+}
