@@ -1,8 +1,8 @@
-lesson legacy js = 17920;
-lesson soil js = 24103;
-lesson legacy php = 22772;
-lesson soil php = 32760;
-storage benchmark rows = [["Node / Map","Chiave non valida (nessun I/O)","4.249","1.573","0.37x"],["Node / Map","Ciclo con testo Unicode breve","1.870","4.713","2.52x"],["Node / Map","Ciclo con 64 KiB UTF-8","122.258","130.160","1.06x"],["PHP / filesystem","Chiave non valida (nessun I/O)","5.887","10.473","1.78x"],["PHP / filesystem","Ciclo con testo Unicode breve","298.834","344.474","1.15x"],["PHP / filesystem","Ciclo con 64 KiB UTF-8","368.594","423.624","1.15x"]];
-storage compiler rows = [["Node / Map","Chiave non valida (nessun I/O)","1.635","1.576","1.573"],["Node / Map","Ciclo con testo Unicode breve","4.579","4.895","4.713"],["Node / Map","Ciclo con 64 KiB UTF-8","119.840","130.416","130.160"],["PHP / filesystem","Chiave non valida (nessun I/O)","10.516","10.643","10.473"],["PHP / filesystem","Ciclo con testo Unicode breve","336.959","335.396","344.474"],["PHP / filesystem","Ciclo con 64 KiB UTF-8","420.988","416.558","423.624"]];
-storage emitted rows = [["JS","Prima delle proiezioni","11877","16","6"],["JS","Prima del match","11877","16","6"],["JS","Attuale","11877","16","6"],["PHP","Prima delle proiezioni","17570","16","6"],["PHP","Prima del match","17570","16","6"],["PHP","Attuale","17570","16","6"]];
+lesson legacy js = 17772;
+lesson soil js = 23626;
+lesson legacy php = 22626;
+lesson soil php = 32509;
+storage benchmark rows = [["Node / Map","Chiave non valida (nessun I/O)","3.415","1.154","0.34x"],["Node / Map","Ciclo con testo Unicode breve","1.219","3.111","2.55x"],["Node / Map","Ciclo con 64 KiB UTF-8","82.710","101.203","1.22x"],["PHP / filesystem","Chiave non valida (nessun I/O)","4.286","7.810","1.82x"],["PHP / filesystem","Ciclo con testo Unicode breve","273.936","260.559","0.95x"],["PHP / filesystem","Ciclo con 64 KiB UTF-8","284.520","302.228","1.06x"]];
+storage compiler rows = [["Node / Map","Chiave non valida (nessun I/O)","1.196","1.093","1.154"],["Node / Map","Ciclo con testo Unicode breve","2.879","3.110","3.111"],["Node / Map","Ciclo con 64 KiB UTF-8","83.750","101.330","101.203"],["PHP / filesystem","Chiave non valida (nessun I/O)","7.919","7.910","7.810"],["PHP / filesystem","Ciclo con testo Unicode breve","257.635","257.646","260.559"],["PHP / filesystem","Ciclo con 64 KiB UTF-8","311.490","307.437","302.228"]];
+storage emitted rows = [["JS","Prima delle proiezioni","11877","16","6"],["JS","Prima del match","11877","16","6"],["JS","Attuale","11548","0","6"],["PHP","Prima delle proiezioni","17570","16","6"],["PHP","Prima del match","17570","16","6"],["PHP","Attuale","17465","0","6"]];
 storage compiler status = "Revisioni disponibili; confronto eseguito.";

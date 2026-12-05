@@ -2665,9 +2665,8 @@ class mira_emit_SourceEmitter {
 			let prefix1 = target == mira_Target.Php ? "$" : "";
 			let v2 = prefix1 + "__miraMatchValue";
 			let formals = [v2];
-			let direct = guards != null && !Lambda.exists(handlers,function(h) {
-				return !mira_emit_SourceEmitter.directMatchHandler(h);
-			});
+			let captures = guards == null ? null : mira_emit_SourceEmitter.directMatchCaptures(handlers,scope);
+			let direct = captures != null;
 			let fused;
 			if(input2._hx_index == 7) {
 				let _g = input2.option;
@@ -2698,6 +2697,16 @@ class mira_emit_SourceEmitter {
 				fused = null;
 			}
 			let args = [mira_emit_SourceEmitter.expression(fused == null ? input2 : fused.receiver,target,scope,reservedHostNames,guards,comparisons,scalarMatches,provenPresence)];
+			if(direct && target == mira_Target.Php) {
+				let _g = 0;
+				while(_g < captures.length) {
+					let name = captures[_g];
+					++_g;
+					let symbol = "$" + mira_resolve_Mangle.name(name);
+					formals.push(symbol);
+					args.push(symbol);
+				}
+			}
 			let knownSome = fused != null && provenPresence != null && provenPresence.h.__keys__[input2.__id__] != null;
 			let codes = scalarMatches == null ? null : scalarMatches.h[expr.__id__];
 			let tag1 = codes != null ? v2 : target == mira_Target.Php ? v2 + "['tag']" : v2 + ".tag";
@@ -3070,24 +3079,68 @@ class mira_emit_SourceEmitter {
 		let body = "if (!(" + tests.join(" && ") + ")) throw new " + (target == mira_Target.Php ? "\\RuntimeException" : "Error") + "('" + message + "'); return " + v + ";";
 		return (target == mira_Target.Php ? "(static function(" + v + ") { " + body + " })" : "((" + v + ") => { " + body + " })") + "(" + value + ")";
 	}
-	static directMatchHandler(handler) {
-		if(handler._hx_index == 16) {
-			let parameters = handler.parameters;
-			let body = handler.body;
-			if(parameters.length <= 1) {
-				if(body._hx_index == 17) {
-					let _g = body.expressions;
-					return false;
+	static directMatchCaptures(handlers,scope) {
+		let captures = [];
+		let parametersSeen = [];
+		let _g = 0;
+		while(_g < handlers.length) {
+			let handler = handlers[_g];
+			++_g;
+			if(handler._hx_index == 16) {
+				let parameters = handler.parameters;
+				let body = handler.body;
+				if(parameters.length <= 1) {
+					if(body._hx_index == 17) {
+						let _g = body.expressions;
+						return null;
+					}
+					let free = [];
+					mira_emit_SourceEmitter.referencedNames(body,parameters,free);
+					let _g = 0;
+					while(_g < free.length) {
+						let name = free[_g];
+						++_g;
+						if(scope.indexOf(name) < 0) {
+							return null;
+						}
+						if(captures.indexOf(name) < 0) {
+							captures.push(name);
+						}
+					}
+					let _g1 = 0;
+					while(_g1 < parameters.length) {
+						let name = parameters[_g1];
+						++_g1;
+						if(parametersSeen.indexOf(name) < 0) {
+							parametersSeen.push(name);
+						}
+					}
+				} else {
+					return null;
 				}
-				let free = [];
-				mira_emit_SourceEmitter.referencedNames(body,parameters,free);
-				return free.length == 0;
 			} else {
-				return false;
+				return null;
 			}
-		} else {
-			return false;
 		}
+		let _g1 = 0;
+		while(_g1 < captures.length) {
+			let name = captures[_g1];
+			++_g1;
+			let symbol = mira_resolve_Mangle.name(name);
+			if(symbol == "__miraHost") {
+				return null;
+			}
+			let _g = 0;
+			let _g2 = captures.concat(parametersSeen);
+			while(_g < _g2.length) {
+				let other = _g2[_g];
+				++_g;
+				if(other != name && mira_resolve_Mangle.name(other) == symbol) {
+					return null;
+				}
+			}
+		}
+		return captures;
 	}
 	static referencedNames(value,bound,names) {
 		switch(value._hx_index) {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a",
+  "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8",
   "graph": {
     "nodes": [
       {
@@ -8669,7 +8669,7 @@
           "value": {
             "file": "lib/graph/graph.mira",
             "sha256": "fd675c432ff4747eb3dfb7acec9ffaed2180182860d1130d2ced7d4bf3ce8866",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8680,7 +8680,7 @@
           "value": {
             "file": "docs/knowledge/model.mira",
             "sha256": "a2a7341205246e1871d5030fc9846ddd13395c6d16290e810cbd71dff538dfd8",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8691,7 +8691,7 @@
           "value": {
             "file": "docs/knowledge/pilot.mira",
             "sha256": "0dde841f7cd376f33b74c692c44c328388749f2de5331a64f048d35e6de88bd4",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8702,7 +8702,7 @@
           "value": {
             "file": "docs/usage/view.mira",
             "sha256": "9b6f55f39d3763daf3449f4f85d8c6a4b9936ad56b7511cc74e046c26627c9a0",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8713,7 +8713,7 @@
           "value": {
             "file": "catalog/examples/invoice-total.mira",
             "sha256": "f7c80a2b6247957eaf5fc9bdaf8c7c1d90c8f1d81c20d3e3189d0e00839d6ba2",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8724,7 +8724,7 @@
           "value": {
             "file": "catalog/examples/concert-margin.mira",
             "sha256": "f4276c4483ba6be4b076d82a7a62f2c9fe7517b056a6f3e24d735565fcb04dc0",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8735,7 +8735,7 @@
           "value": {
             "file": "catalog/examples/salary-adjustment.mira",
             "sha256": "2a17b84cd2be71a2bd8a3d048d20ef7e1d15ac693e12c6b66c0f2e4fde286ec8",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8746,7 +8746,7 @@
           "value": {
             "file": "catalog/examples/fuel-efficiency.mira",
             "sha256": "6f0f19cf119e6baebe71407070daf003400c2da19cad7921ffbfe547abe55eda",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8757,7 +8757,7 @@
           "value": {
             "file": "catalog/examples/cash-discount.mira",
             "sha256": "6681999e57eeb7f0b4deb52255e2a3e57692531cd49c7942656c58dbd104282c",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8768,7 +8768,7 @@
           "value": {
             "file": "catalog/examples/scale-estimate.mira",
             "sha256": "7a6188f53aad626e517e290fec1657dea8477c32692d879e77beaa81399fd99a",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8779,7 +8779,7 @@
           "value": {
             "file": "catalog/examples/three-step-score.mira",
             "sha256": "66a1f52cf5e57869cbb935b33039e95645702b51a25c8f10978f937a38e7990d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8790,7 +8790,7 @@
           "value": {
             "file": "catalog/examples/tax-and-discount.mira",
             "sha256": "af93ae46d85de1ae68d9b922f95911e5c011b5b9ae3924e2cce2d543e5712ed1",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8801,7 +8801,7 @@
           "value": {
             "file": "catalog/examples/calculated-arguments.mira",
             "sha256": "0b25f447ffa79ec3e7027a48e3b0ddc57b6681c9e922bae736fc376c62502f7b",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8812,7 +8812,7 @@
           "value": {
             "file": "catalog/examples/shipping-charge.mira",
             "sha256": "09068e87ba4cdfbf5d11269379e90bca05e6934dc6d18cb8601dd79bd1dd0ca1",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8823,7 +8823,7 @@
           "value": {
             "file": "catalog/examples/fractional-invoice.mira",
             "sha256": "ce9c97e3d213958baa71f0401532d9c44eec22fba7034b608e852beea3297e03",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8834,7 +8834,7 @@
           "value": {
             "file": "catalog/examples/minutes-rate.mira",
             "sha256": "e16e311147ceeae663e30701cb4e5c56644d72310ab34bbe75ff7fd03e7d41a8",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8845,7 +8845,7 @@
           "value": {
             "file": "catalog/examples/band-title.mira",
             "sha256": "701a1fd42d7111e3351c0e34300ee21a194c9debe75d577f65e8e96fb0e27652",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8856,7 +8856,7 @@
           "value": {
             "file": "catalog/examples/welcome-label.mira",
             "sha256": "1c1f6387f115cae94070826ac2191b9653e4932199ea1863896ca07c380fb843",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8867,7 +8867,7 @@
           "value": {
             "file": "catalog/examples/left-to-right.mira",
             "sha256": "88b38402ed855ce1f487600ec180f32ce686bc604d1a576cd9e0c91f07bfc247",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8878,7 +8878,7 @@
           "value": {
             "file": "catalog/examples/modulo-remainder.mira",
             "sha256": "a79e97b827c968b5e55ac300676c6c17aaacea822c15f981ebc1523380af00f9",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8889,7 +8889,7 @@
           "value": {
             "file": "catalog/examples/stage-production.mira",
             "sha256": "5c35d8b8c51ca70c4fa22bcfcc9e1595a83c3050c3daecc6ed4edbfa9110f16d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8900,7 +8900,7 @@
           "value": {
             "file": "catalog/examples/split-payment.mira",
             "sha256": "5428f32eb765ee6076fc8c6c18c868106e00dfd0bfef2dc06cb4b95a0a9849e1",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8911,7 +8911,7 @@
           "value": {
             "file": "catalog/examples/reduce-price.mira",
             "sha256": "8b96e195af14218687140925e56ad0c5b6c439d6f99dead734aed769d22148c4",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8922,7 +8922,7 @@
           "value": {
             "file": "catalog/examples/triple-quantity.mira",
             "sha256": "033f0ab49c6210bcb6c3cd371adac005bbb9ea0099bddfb652945ce7c396862e",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8933,7 +8933,7 @@
           "value": {
             "file": "catalog/examples/mix-two-inputs.mira",
             "sha256": "d258ce61a7ec3259bea56d7cca17b85ff35c455d5a7b069beb8d229b6692fab4",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8944,7 +8944,7 @@
           "value": {
             "file": "catalog/examples/fee-calculator.mira",
             "sha256": "3a1b3a328135066e4a7afc26783b004b07aa57a0661306bd20786cd751ceff83",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8955,7 +8955,7 @@
           "value": {
             "file": "catalog/examples/recording-level.mira",
             "sha256": "e35e629f6ace2cbdaa1acf99c2c7bc0b5b3a3444a2f869f01a9d97df25bcb98d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8966,7 +8966,7 @@
           "value": {
             "file": "catalog/examples/revised-budget.mira",
             "sha256": "285303b8cae2cedadc05e7116af77bb1ca702255ab7891d7e71033e9523eddbe",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8977,7 +8977,7 @@
           "value": {
             "file": "catalog/examples/extra-budget.mira",
             "sha256": "daa3aa57af0067b49bd853aae71b85bf47f4794332c59420deaf981f773fe62f",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8988,7 +8988,7 @@
           "value": {
             "file": "catalog/examples/rate-factory.mira",
             "sha256": "ac60a7137da1056c50541568dc005c3671658ae60c9fca12fcefd99c4c87dadb",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -8999,7 +8999,7 @@
           "value": {
             "file": "catalog/examples/declare-later.mira",
             "sha256": "9ff0066ec34cadcbe156d2d6610696c3d67491bd18b982d06d92f2c30462aee2",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9010,7 +9010,7 @@
           "value": {
             "file": "catalog/examples/commented-forward.mira",
             "sha256": "12e831126dc6f26542bc2ed3d86fea99d7a0dc69a460978c1edb056f5142acbe",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9021,7 +9021,7 @@
           "value": {
             "file": "catalog/examples/practice-log.mira",
             "sha256": "92667a360946a03666f915ee502dbec405fbc68411e250113ec004efc66b73d8",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9032,7 +9032,7 @@
           "value": {
             "file": "catalog/examples/setlist-plan.mira",
             "sha256": "e252f79b4ac80b7d04d7cc9f859fbeeb0be5d773513dadc743721b737ddb85a3",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9043,7 +9043,7 @@
           "value": {
             "file": "catalog/examples/gig-ledger.mira",
             "sha256": "e14e106a6c1c8bbfc47ee4f5f33bd4dd32ce02cdae31710170c941fd4a43635a",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9054,7 +9054,7 @@
           "value": {
             "file": "catalog/examples/teaching-ledger.mira",
             "sha256": "d68284ea864da75743b8ebd98e155e86eb531fce60ff453a48b88b280405e5d4",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9065,7 +9065,7 @@
           "value": {
             "file": "catalog/examples/browser-alert.mira",
             "sha256": "b09e601ab811d26ce6baf6282a007742e91a1f97faed3a3c517089f42321f28a",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9076,7 +9076,7 @@
           "value": {
             "file": "catalog/examples/browser-view.mira",
             "sha256": "8efed2964dd2f2aa8b79be2e6d85d46eec9190343b22d47e832d696cc676f71d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9087,7 +9087,7 @@
           "value": {
             "file": "catalog/examples/browser-counter.mira",
             "sha256": "755e52409d7257cfa5e17cdb8e01e9341509022fa377054c033474d02cccdfa0",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9098,7 +9098,7 @@
           "value": {
             "file": "catalog/examples/lesson-accessors.mira",
             "sha256": "e6b9199f174c0e94f5b5cae9ad0d28544cfa968921bf4495b7c2bfcfdb6af6ac",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9109,7 +9109,7 @@
           "value": {
             "file": "catalog/examples/student-accessors.mira",
             "sha256": "0c9924c2c96ef4189029180bc7466e6997da045e2a1f5517ca5b5ccd3827ede3",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9120,7 +9120,7 @@
           "value": {
             "file": "catalog/examples/threshold-comparisons.mira",
             "sha256": "a09e2c368b256b32605c41a9b0a19348c3580662db4b3cdf535597df1a91622d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9131,7 +9131,7 @@
           "value": {
             "file": "catalog/examples/equality-comparisons.mira",
             "sha256": "eeec2a412515e39a3c8338ffe5a1d1b4305b8c4e96d4bb1a17cd926bf7e00289",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9142,7 +9142,7 @@
           "value": {
             "file": "catalog/examples/conditional-label.mira",
             "sha256": "2f42a520d9dca11511c160bc2f0290485eef8ba834b7307d2d3c5bf12d446f47",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9153,7 +9153,7 @@
           "value": {
             "file": "catalog/examples/conditional-fee.mira",
             "sha256": "bc0e43a4b5adce49d03e3c6cd21e4f5fd83fc2bfac4ca806513b6e250dc7e95d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9164,7 +9164,7 @@
           "value": {
             "file": "catalog/examples/filter-numbers.mira",
             "sha256": "47c00dfe2d7dd9a1b53d60785c09cf54a4f0aa2a454c7cf0bbe53687d09e3ca5",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9175,7 +9175,7 @@
           "value": {
             "file": "catalog/examples/filter-lessons.mira",
             "sha256": "0a403a74606c146f732c873c6df24ab76a5e74a2b11d38b4afc6c439c9c5619f",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9186,7 +9186,7 @@
           "value": {
             "file": "catalog/examples/operator-threshold.mira",
             "sha256": "06a9d02d3b11f121e6572e82287ea459c14089dcaaf3131b24b322a4d2b1daa3",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9197,7 +9197,7 @@
           "value": {
             "file": "catalog/examples/operator-as-argument.mira",
             "sha256": "b22c869a2d308b2c6dcf0aef6066bdec4a57e356de7f748af85579f9ece10c8b",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9208,7 +9208,7 @@
           "value": {
             "file": "catalog/examples/record-field-path.mira",
             "sha256": "bcf6c69a893ecf84e3f863b82f6b49a2db387b7081b326fb60c08309b41773dd",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9219,7 +9219,7 @@
           "value": {
             "file": "catalog/examples/record-field-quoted.mira",
             "sha256": "e9668178f16123f17202e47c12cefa46520df1cdd8e0bf85ea41d51045405c03",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9230,7 +9230,7 @@
           "value": {
             "file": "catalog/examples/record-field-words.mira",
             "sha256": "0b095562d9419af2e3574cbdaec28d054e9e9b77eda2e401b576906fad456040",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9241,7 +9241,7 @@
           "value": {
             "file": "catalog/examples/collect-if-lessons.mira",
             "sha256": "19f1108a6b344ebd46722dbc60012e001adcda3fe45e2c60a877b4c582eb4248",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9252,7 +9252,7 @@
           "value": {
             "file": "catalog/examples/collect-with-numbers.mira",
             "sha256": "c5871b115eb0cd060c7af9bbf4695c51cb1856603c543c46bf7c2c482591881d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9263,7 +9263,7 @@
           "value": {
             "file": "catalog/examples/conditional-natural-label.mira",
             "sha256": "fb00b4c45d2048999e9f3a2a3689c94c03fc09465b32cc27bda1fefff8e8c1be",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9274,7 +9274,7 @@
           "value": {
             "file": "catalog/examples/conditional-natural-lazy.mira",
             "sha256": "ba63a8695e75b1290004be540f721377d0f1884cc5d53342ec78b6e68e20f92b",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9285,7 +9285,7 @@
           "value": {
             "file": "catalog/examples/conditional-optional-commas.mira",
             "sha256": "d9917b0ef0beed3fbcb3f1e5eed151377b97b9bd16324e0a66e008a9303da956",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9296,7 +9296,7 @@
           "value": {
             "file": "catalog/examples/block-fee.mira",
             "sha256": "1f581816a11c6c6181ec6416dc58c75c96b5bcf2ce72cea94e906544176466bb",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9307,7 +9307,7 @@
           "value": {
             "file": "catalog/examples/block-filter.mira",
             "sha256": "442d19b2fb632da3a520dab3ece86f67e852e08350a642f373736a5c0d8e6aec",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9318,7 +9318,7 @@
           "value": {
             "file": "catalog/examples/block-fold-numbers.mira",
             "sha256": "e36c3c91905282add2300b72a6bb994e3d99b55b027573e1e0284b5bdbd93247",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9329,7 +9329,7 @@
           "value": {
             "file": "catalog/examples/block-fold-fees.mira",
             "sha256": "ea344cec1954ee1b9ead85e6b60afb4c232fd2f8b70bc41a57708ed6e92df35a",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9340,7 +9340,7 @@
           "value": {
             "file": "catalog/examples/precedence-fee.mira",
             "sha256": "5c9134d36c5988da2f14642e8605e341078c314e66a2ddbab9d98b583c46bd00",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9351,7 +9351,7 @@
           "value": {
             "file": "catalog/examples/precedence-nested-field.mira",
             "sha256": "1645a247168df6fdcc23fb09be720fbbbc353edcf737ce516901cca3e705c675",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9362,7 +9362,7 @@
           "value": {
             "file": "catalog/examples/bare-fold-fees.mira",
             "sha256": "601959e7048f7ea39e283df5bdb48afffd92e87270ac9d6d0a83f2aba178901c",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9373,7 +9373,7 @@
           "value": {
             "file": "catalog/examples/bare-collect-map.mira",
             "sha256": "53d1cb111bdebaf8169a7e95429b06fd52a46fd3ce443aebddc8a8b12bc7ddb1",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9384,7 +9384,7 @@
           "value": {
             "file": "catalog/examples/block-steps-last.mira",
             "sha256": "a0174a758bae79e7139f3cb13099f2da0ace758d35791383c2678093556c59a9",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9395,7 +9395,7 @@
           "value": {
             "file": "catalog/examples/block-steps-fold.mira",
             "sha256": "a7b2ef1fcdba78293b5587fa2d4257af9c199c31796bcd8ec4ec823acb7b65bc",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9406,7 +9406,7 @@
           "value": {
             "file": "catalog/examples/local-values-fee.mira",
             "sha256": "5980f50dff046905fee8bcf4b45cc328069922e8efb040dd98c2ef7e94cd5bbe",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9417,7 +9417,7 @@
           "value": {
             "file": "catalog/examples/local-values-closure.mira",
             "sha256": "bf6faebe9149eddae76990dd7a8ff4b5dd5a0eab381f353bbde03244295f068d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9428,7 +9428,7 @@
           "value": {
             "file": "catalog/examples/local-values-fold.mira",
             "sha256": "eb946c162db082a59535f1b64cc3895cdb1e5270a62ed1a31094f371376ebc73",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9439,7 +9439,7 @@
           "value": {
             "file": "catalog/examples/legal-nested-shadow.mira",
             "sha256": "6b18b4d17fed381ebe809e9c41c9c027f0444ff092033c360a9e6160bfa33b68",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9450,7 +9450,7 @@
           "value": {
             "file": "catalog/examples/function-parameter-shadow.mira",
             "sha256": "f809d559ad3d550b7dee3b822d70ce0da681ba173dfa80fb45d804268832e497",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9461,7 +9461,7 @@
           "value": {
             "file": "catalog/examples/nullary-value.mira",
             "sha256": "5d61236ce21c2aceb15d718ebaf6d5b13d1178462a829979c944ca52f7079189",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9472,7 +9472,7 @@
           "value": {
             "file": "catalog/examples/nullary-closure.mira",
             "sha256": "a4b7e7d627176c23bacc2c877b10f11cc0d761729c5e58bba45075c2fec5d976",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9483,7 +9483,7 @@
           "value": {
             "file": "lib/gui.mira",
             "sha256": "8b466128178028f8c1892133b4ddc638a693b639c28aea610b0ab6f4cfee3d00",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9494,7 +9494,7 @@
           "value": {
             "file": "catalog/examples/gui-greeting.mira",
             "sha256": "ab512d2a79016f1a2901043f2172e1e8d3e0d80226c1740bb30c982f88367290",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9505,7 +9505,7 @@
           "value": {
             "file": "catalog/examples/gui-lesson.mira",
             "sha256": "95b33c2f3a875e56a08bf58791b104bd4c12f93168d9314ca282ddb5ff8fd4f0",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9516,7 +9516,7 @@
           "value": {
             "file": "catalog/examples/gui-independent.mira",
             "sha256": "b95822dda1c763a253d3be6dacf24c7ebfc877c027d783f571b050af7ad6e926",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9527,7 +9527,7 @@
           "value": {
             "file": "catalog/examples/gui-reset.mira",
             "sha256": "091bd5e39ce237d34646479cc7ee3755c5816f679850f22361b1760c576a9b4e",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9538,7 +9538,7 @@
           "value": {
             "file": "catalog/examples/gui-dashboard.mira",
             "sha256": "8def6e107e3c0b0b288511cc5fb13afe5fea5f5431700f5b9ac15de56c26b40f",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9549,7 +9549,7 @@
           "value": {
             "file": "catalog/examples/gui-style-toggle.mira",
             "sha256": "ed0914d4d114e94be66a1bcb80bb12c7e7ae82b0e771f2cacf9660e42e5f6fe9",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9560,7 +9560,7 @@
           "value": {
             "file": "catalog/examples/record-update-basic.mira",
             "sha256": "ed347e461b338d1df6f64c06cb24f8eb8d8972c8a44fb0a89efb2b7762434f47",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9571,7 +9571,7 @@
           "value": {
             "file": "catalog/examples/record-update-section.mira",
             "sha256": "e585930f385d0338c43ef6263099a1d5e16ba0eee504076ba0b905acfa42c0de",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9582,7 +9582,7 @@
           "value": {
             "file": "catalog/examples/record-update-form.mira",
             "sha256": "de98b08ff1d4c40e011305c72c9eddc173f6b4685d0cfe75469c187db5da3d9b",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9593,7 +9593,7 @@
           "value": {
             "file": "catalog/examples/sequence-edit.mira",
             "sha256": "f199b3a6557ea0a2c7f3ac5cf4aef48456b8c0282b88ca87aff0fb63b605f71a",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9604,7 +9604,7 @@
           "value": {
             "file": "catalog/examples/sequence-native-fold.mira",
             "sha256": "9f7ed3950546b8b043e9fe3a36a46703944305343bacf1aff6a408c0e7220781",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9615,7 +9615,7 @@
           "value": {
             "file": "catalog/examples/sequence-gui-list.mira",
             "sha256": "0457409a4402522b6398b3f630c90af3015b4be7f19f0daa87e7e8c7fd4294a0",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9626,7 +9626,7 @@
           "value": {
             "file": "catalog/examples/gui-keyed-descriptors.mira",
             "sha256": "e545ede2e9f42a2e7d696d1247c4be40427f7dc7954775c07bcbce1c0be1611d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9637,7 +9637,7 @@
           "value": {
             "file": "catalog/examples/gui-keyed-students.mira",
             "sha256": "094d05118a777cd5b434ea3e29ee50f7ad4a1a3d942c0cafe4294b5eef26c76d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9648,7 +9648,7 @@
           "value": {
             "file": "catalog/examples/gui-checked-counter.mira",
             "sha256": "b07db9747808d39a6fd69bdd534bd3ae673f828a633eb1afd2cad9a14442555a",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9659,7 +9659,7 @@
           "value": {
             "file": "catalog/examples/gui-checked-form.mira",
             "sha256": "da465b8651c9d99c076a5a87eab406a9c5d9d0c595846e70dda8875411c0f17d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9670,7 +9670,7 @@
           "value": {
             "file": "catalog/examples/gui-checked-styles.mira",
             "sha256": "9833ead8e0a0de2c8c040f31b7b106241d92704cf45861e395d43ba530ee983d",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9681,7 +9681,7 @@
           "value": {
             "file": "catalog/examples/gui-checked-widgets.mira",
             "sha256": "02359d36ccbf1bb2cc6d8eeec42692742808f68660429990d84bda8cf3ab6b9e",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9692,7 +9692,7 @@
           "value": {
             "file": "catalog/examples/sequence-native-length.mira",
             "sha256": "82c34293f8d71850a472457813598e2ffb68b55eaf810eb9c4be7a02aa4039b8",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9703,7 +9703,7 @@
           "value": {
             "file": "catalog/examples/sequence-native-quantifiers.mira",
             "sha256": "6aa2dffbd86448ac18bb1474f7b79d7a452f6dcc94c15f59f6b99e1781396319",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9714,7 +9714,7 @@
           "value": {
             "file": "catalog/examples/sequence-native-index.mira",
             "sha256": "efd546a6daa5301d4c392520d47cb4b676db417951cb985a1134ca0282122e71",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9725,7 +9725,7 @@
           "value": {
             "file": "catalog/examples/function-type-annotations.mira",
             "sha256": "6e394f4697ffa726f7ad30f9751a48ac8cce66aad90add083b2645c6f8848a35",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9736,7 +9736,7 @@
           "value": {
             "file": "catalog/examples/transparent-type-aliases.mira",
             "sha256": "400f85dff6f49afde97d31a29ca25995b5bc371616944a93876188d18fdc1fca",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9747,7 +9747,7 @@
           "value": {
             "file": "catalog/examples/separate-function-signatures.mira",
             "sha256": "80411c227925991d275875b5d333ebca1930b190f2ef41d137870b1cafd945fd",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
@@ -9758,7 +9758,7 @@
           "value": {
             "file": "catalog/examples/gui-checked-callbacks.mira",
             "sha256": "933232971e9fe915aca4a5b126509e97c081604aaddbb58462d163934dfb37cf",
-            "revision": "f72d5cc3377bc3c4c260450c643187c1f490835a"
+            "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8"
           }
         }
       },
