@@ -4709,8 +4709,18 @@
       "signature": "public static function hostAccess(name:String, target:Target):String",
       "description": "Emette espressioni Mira su un backend tipizzato, incluse closure e pipeline.",
       "path": "src/mira/emit/SourceEmitter.hx",
-      "line": 483,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L483",
+      "line": 542,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L542",
+      "parent": "mira.emit.SourceEmitter"
+    },
+    {
+      "id": "mira.emit.SourceEmitter.tailStatements",
+      "kind": "method",
+      "signature": "public static function tailStatements(expr:Expr,target:Target,scope:Array<String>, parameters:Array<String>,reservedHostNames:Array<String>, ?guards:ObjectMap<Dynamic,NumericGuard>,?comparisons:ObjectMap<Dynamic,ScalarComparison>, ?scalarMatches:ObjectMap<Dynamic,Array<NativeCase>>,?provenPresence:ObjectMap<Dynamic,Bool>):Null<String>",
+      "description": "Emette espressioni Mira su un backend tipizzato, incluse closure e pipeline.",
+      "path": "src/mira/emit/SourceEmitter.hx",
+      "line": 334,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx#L334",
       "parent": "mira.emit.SourceEmitter"
     },
     {

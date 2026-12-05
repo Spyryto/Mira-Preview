@@ -2429,7 +2429,8 @@ class mira_emit_JsEmitter {
 				}
 				let args = _g;
 				lines.push("function " + mira_resolve_Mangle.selector(definition.labels) + "(" + args.join(", ") + ") {");
-				lines.push("  return " + expr + ";");
+				let tail = mira_emit_SourceEmitter.tailStatements(definition.scalarValue == null ? definition.body : definition.scalarValue,mira_Target.JavaScript,scope,definition.parameters,symbols.hostNames,guards,null,scalarMatches,provenPresence);
+				lines.push("  " + (tail == null ? "return " + expr + ";" : tail));
 				lines.push("}");
 				lines.push("");
 			} else {
@@ -2517,7 +2518,8 @@ class mira_emit_PhpEmitter {
 				if(globals.length > 0) {
 					lines.push("  global " + globals.join(", ") + ";");
 				}
-				lines.push("  return " + expr + ";");
+				let tail = mira_emit_SourceEmitter.tailStatements(definition.scalarValue == null ? definition.body : definition.scalarValue,mira_Target.Php,scope,definition.parameters,symbols.hostNames,guards,comparisons,scalarMatches,provenPresence);
+				lines.push("  " + (tail == null ? "return " + expr + ";" : tail));
 				lines.push("}");
 				lines.push("");
 			} else {
@@ -2969,6 +2971,101 @@ class mira_emit_SourceEmitter {
 			return mira_emit_SourceEmitter.numericGuard(emitted,target,guards.h[expr.__id__]);
 		} else {
 			return emitted;
+		}
+	}
+	static tailStatements(expr,target,scope,parameters,reservedHostNames,guards,comparisons,scalarMatches,provenPresence) {
+		if(guards == null || guards.h.__keys__[expr.__id__] != null) {
+			return null;
+		}
+		let emit = function(value,visible) {
+			return mira_emit_SourceEmitter.expression(value,target,visible,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+		};
+		switch(expr._hx_index) {
+		case 9:
+			let predicate = expr.condition;
+			let yes = expr.whenTrue;
+			let no = expr.whenFalse;
+			let a = mira_emit_SourceEmitter.tailStatements(yes,target,scope,parameters,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+			let b = mira_emit_SourceEmitter.tailStatements(no,target,scope,parameters,reservedHostNames,guards,comparisons,scalarMatches,provenPresence);
+			if(a == null && b == null) {
+				return null;
+			} else {
+				return "if (" + emit(predicate,scope) + ") { " + (a == null ? "return " + emit(yes,scope) + ";" : a) + " } else { " + (b == null ? "return " + emit(no,scope) + ";" : b) + " }";
+			}
+			break;
+		case 26:
+			if(expr.argument == null) {
+				let callee = expr.callee;
+				if(callee._hx_index == 16) {
+					let formals = callee.parameters;
+					let body = callee.body;
+					if(formals.length == 0 && guards.h.__keys__[callee.__id__] == null && guards.h.__keys__[body.__id__] == null) {
+						if(body._hx_index == 17) {
+							let items = body.expressions;
+							if(items.length > 0) {
+								let free = [];
+								mira_emit_SourceEmitter.referencedNames(body,[],free);
+								if(target == mira_Target.Php && Lambda.exists(free,function(n) {
+									return parameters.indexOf(n) < 0;
+								})) {
+									return null;
+								} else {
+									let visible = scope.slice();
+									let _g = [];
+									let _g1 = 0;
+									while(_g1 < visible.length) {
+										let name = visible[_g1];
+										++_g1;
+										_g.push(mira_resolve_Mangle.name(name));
+									}
+									let nativeNames = _g;
+									let statements = [];
+									let safe = true;
+									let _g2 = 0;
+									let _g3 = items.length - 1;
+									while(_g2 < _g3) {
+										let index = _g2++;
+										let _g = items[index];
+										if(_g._hx_index == 18) {
+											let name = _g.name;
+											let value = _g.value;
+											let symbol = mira_resolve_Mangle.name(name);
+											if(symbol == "__miraHost" || nativeNames.indexOf(symbol) >= 0 || guards.h.__keys__[items[index].__id__] != null) {
+												safe = false;
+											} else if(safe) {
+												statements.push((target == mira_Target.Php ? "$" : "const ") + symbol + " = " + emit(value,visible) + ";");
+												visible.unshift(name);
+												nativeNames.push(symbol);
+											}
+										} else if(safe) {
+											statements.push(emit(items[index],visible) + ";");
+										}
+									}
+									if(!safe) {
+										return null;
+									} else {
+										statements.push("return " + emit(items[items.length - 1],visible) + ";");
+										return statements.join(" ");
+									}
+								}
+							} else {
+								return null;
+							}
+						} else {
+							return null;
+						}
+					} else {
+						return null;
+					}
+				} else {
+					return null;
+				}
+			} else {
+				return null;
+			}
+			break;
+		default:
+			return null;
 		}
 	}
 	static lengthValidation(target,input,value,length) {

@@ -29,12 +29,12 @@
     "scope": "Lesson Import, checked + tree shaking, emitted program UTF-8 bytes only",
     "targets": {
       "js": {
-        "legacyBytes": 17772,
-        "soilBytes": 23626
+        "legacyBytes": 17748,
+        "soilBytes": 23598
       },
       "php": {
-        "legacyBytes": 22626,
-        "soilBytes": 32509
+        "legacyBytes": 22586,
+        "soilBytes": 32469
       }
     }
   }

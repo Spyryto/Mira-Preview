@@ -5,9 +5,9 @@
     "node": "v22.23.5",
     "platform": "linux",
     "arch": "x64",
-    "cpu": "AMD EPYC 9V45 96-Core Processor",
-    "revision": "d8ad3cbb3465bdddcb0a8d8cd54f39e4eb15e4e8",
-    "runId": "47561547177",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "revision": "b10a2d49ad40532a395938b320c213346d54baef",
+    "runId": "47564466477",
     "php": "8.3.37"
   },
   "warmups": 2,
@@ -21,105 +21,105 @@
     "js": {
       "legacy": {
         "bytes": 3214,
-        "medianNs": 1045,
+        "medianNs": 1771,
         "samplesNs": [
-          1101.4308,
-          1038.6629,
-          1045.2409,
-          1017.1685,
-          953.9259,
-          1048.3601,
-          1046.0352
+          1745.6001,
+          1746.3845,
+          1826.5269,
+          1823.8839,
+          1877.4082,
+          1770.8564,
+          1584.9037
         ],
         "totalBytes": 4684,
-        "relativeToNative": 1.0048076923076923,
-        "callsPerSecond": 956938
+        "relativeToNative": 1.0314502038439137,
+        "callsPerSecond": 564653
       },
       "extern": {
         "bytes": 5968,
-        "medianNs": 1058,
+        "medianNs": 1722,
         "samplesNs": [
-          1060.3107,
-          1077.9915,
-          1133.3822,
-          1014.865,
-          1042.7141,
-          1045.5515,
-          1058.0253
+          1725.8651,
+          1700.5266,
+          1722.073,
+          1732.4133,
+          1708.1117,
+          1725.6667,
+          1671.423
         ],
         "totalBytes": 5968,
-        "relativeToNative": 1.0173076923076922,
-        "callsPerSecond": 945180,
-        "timeSavedPercent": -1.2440191387559807,
-        "speedup": 0.9877126654064272
+        "relativeToNative": 1.0029120559114735,
+        "callsPerSecond": 580720,
+        "timeSavedPercent": 2.766798418972327,
+        "speedup": 1.0284552845528456
       },
       "native": {
         "bytes": 1111,
-        "medianNs": 1040,
+        "medianNs": 1717,
         "samplesNs": [
-          1094.5044,
-          1051.5064,
-          1080.9499,
-          995.9364,
-          1039.6686,
-          1026.0029,
-          1012.2901
+          1717.1758,
+          1680.6743,
+          1940.6648,
+          1814.0604,
+          1734.4852,
+          1671.8398,
+          1640.4098
         ],
         "totalBytes": 1111,
         "relativeToNative": 1,
-        "callsPerSecond": 961538
+        "callsPerSecond": 582411
       }
     },
     "php": {
       "legacy": {
         "bytes": 3379,
-        "medianNs": 14616,
+        "medianNs": 26923,
         "samplesNs": [
-          14039.0035,
-          14667.6626,
-          14466.8826,
-          14616.3689,
-          14744.4759,
-          14776.3401,
-          14135.6956
+          26923.108,
+          26818.543,
+          27003.2222,
+          27061.5845,
+          27060.5707,
+          26642.1452,
+          26797.4494
         ],
         "totalBytes": 5235,
-        "relativeToNative": 1.6310679611650485,
-        "callsPerSecond": 68418
+        "relativeToNative": 1.6214767525897373,
+        "callsPerSecond": 37143
       },
       "extern": {
         "bytes": 6257,
-        "medianNs": 9609,
+        "medianNs": 17460,
         "samplesNs": [
-          9287.8231,
-          9245.7133,
-          9366.7426,
-          9664.4204,
-          9862.9381,
-          9689.7949,
-          9608.509
+          17531.5154,
+          17620.7717,
+          17459.869,
+          17176.8515,
+          17229.0156,
+          17465.1952,
+          17228.6728
         ],
         "totalBytes": 6257,
-        "relativeToNative": 1.0723133578841648,
-        "callsPerSecond": 104069,
-        "timeSavedPercent": 34.25697865353038,
-        "speedup": 1.5210739931314392
+        "relativeToNative": 1.051553842447603,
+        "callsPerSecond": 57274,
+        "timeSavedPercent": 35.14838613824611,
+        "speedup": 1.5419816723940436
       },
       "native": {
         "bytes": 1492,
-        "medianNs": 8961,
+        "medianNs": 16604,
         "samplesNs": [
-          8673.2143,
-          8969.0453,
-          9155.0419,
-          8894.5074,
-          8961.0876,
-          8655.297,
-          9013.6888
+          16583.3025,
+          16603.7999,
+          16740.7777,
+          16424.9923,
+          17314.5959,
+          16395.0483,
+          18072.3233
         ],
         "totalBytes": 1492,
         "relativeToNative": 1,
-        "callsPerSecond": 111595
+        "callsPerSecond": 60226
       }
     }
   }

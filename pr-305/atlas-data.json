@@ -161,7 +161,7 @@
       "path": "src/mira/emit/JsEmitter.hx",
       "group": "Emitter",
       "language": "Haxe",
-      "lines": 56,
+      "lines": 59,
       "imports": [
         "mira.MiraError",
         "mira.Target",
@@ -178,7 +178,7 @@
       "path": "src/mira/emit/PhpEmitter.hx",
       "group": "Emitter",
       "language": "Haxe",
-      "lines": 61,
+      "lines": 64,
       "imports": [
         "mira.MiraError",
         "mira.Target",
@@ -195,7 +195,7 @@
       "path": "src/mira/emit/SourceEmitter.hx",
       "group": "Emitter",
       "language": "Haxe",
-      "lines": 722,
+      "lines": 781,
       "imports": [
         "mira.MiraError",
         "mira.Target",
