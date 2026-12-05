@@ -1,0 +1,37 @@
+<!doctype html><html lang="it"><head><script src="../../preview-context.js?v=d3424297a0a3f41cb75a0c07eb0abaffb9c8ccfe"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riordinare una GUI senza perdere lo stato locale</title><link rel="stylesheet" href="../style.css?doc-build=22c6a1f0a0d0"><link rel="stylesheet" href="../../atelier-tokens.css?doc-build=22c6a1f0a0d0"><link rel="stylesheet" href="../../mira-atelier.css?doc-build=22c6a1f0a0d0"><link rel="stylesheet" href="examples.css?doc-build=22c6a1f0a0d0"><meta name="mira-doc-build" content="22c6a1f0a0d0"></head><body><header><nav aria-label="Navigazione principale"><a href="cookbook.html">Mira Cookbook</a> <a href="../">Documentazione</a> <a href="ricetta-identita-gui.mira">Sorgente Mira Doc</a></nav></header><main><p class="eyebrow">MIRA / COOKBOOK</p><h1>Riordinare una GUI senza perdere lo stato locale</h1><h2>Identità stabile dei componenti con each:identified by:view:.</h2><nav class="mira-doc-toc" aria-label="Indice del documento"><p><strong>Indice del documento</strong></p><ol><li><a href="#mira-doc-problem">Problema</a></li><li><a href="#mira-doc-bricks">I mattoni della soluzione</a><ol><li><a href="#mira-doc-brick-1">Identità distinta dalla posizione</a></li><li><a href="#mira-doc-brick-2">Componenti con stato locale</a></li><li><a href="#mira-doc-brick-3">Liste di componenti con chiavi</a></li></ol></li><li><a href="#mira-doc-strategy">Strategia</a></li><li><a href="#mira-doc-solution">Soluzione</a></li><li><a href="#mira-doc-try">Prova tu</a></li><li><a href="#mira-doc-limits">Da sapere</a></li></ol></nav><section class="mira-doc-section" id="mira-doc-problem"><h3>Problema</h3><p>Hai righe con un editor locale. Se cambi l&#39;ordine degli allievi, le note e i contatori devono continuare ad appartenere alla persona giusta.</p></section><section class="mira-doc-section" id="mira-doc-bricks"><h3>I mattoni della soluzione</h3><section class="mira-doc-section" id="mira-doc-brick-1"><h4>Identità distinta dalla posizione</h4><p>Una riga di dati porta una chiave stabile, per esempio id. Se invertiamo due record, cambiano le posizioni, non gli identificatori. Il pattern consiste nel proiettare una chiave dal record: (_ ~ id).</p><article class="panel doc-example" data-doc-example="console"><h5>Le chiavi seguono i dati</h5><pre data-example-source><code>ada = {id: 1, name: &quot;Ada&quot;};
+lia = {id: 2, name: &quot;Lia&quot;};
+before = collect: [ada, lia], with: (_ ~ id);
+after = collect: [lia, ada], with: (_ ~ id);
+result = {before: before, after: after};</code></pre></article><p>Le stesse due chiavi compaiono in ordine diverso.</p></section><section class="mira-doc-section" id="mira-doc-brick-2"><h4>Componenti con stato locale</h4><p>state: crea una vista figlia con il proprio stato iniziale. Due istanze della stessa funzione possono avere stati distinti: non serve spostare ogni dato locale nel modello del genitore.</p><article class="panel doc-example" data-doc-example="gui"><h5>Due contatori indipendenti</h5><pre data-example-source><code>import &quot;lib/gui.mira&quot;;
+counter: caption = state: 0, view: {n | row: [
+  button: caption, update: {old | old + 1},
+  text: n
+]};
+render (column: [(counter: &quot;A +1&quot;), (counter: &quot;B +1&quot;)]);</code></pre></article><p>Premi A due volte e B una volta: i contatori non si influenzano.</p></section><section class="mira-doc-section" id="mira-doc-brick-3"><h4>Liste di componenti con chiavi</h4><p>each:identified by:view: combina una lista, una proiezione della chiave e una funzione che descrive ogni riga. L&#39;host GUI riconosce le istanze per chiave e tipo tra fratelli. Al contrario, una normale lista di widget senza chiave è riconciliata per posizione.</p><article class="panel doc-example" data-doc-example="gui"><h5>Una lista di righe identificate</h5><pre data-example-source><code>import &quot;lib/gui.mira&quot;;
+students = [{id: 1, name: &quot;Ada&quot;}, {id: 2, name: &quot;Lia&quot;}];
+student row: item = text: (item ~ name);
+render (column: (each: students,
+  identified by: (_ ~ id), view: (student row: _)));</code></pre></article><p>Inverti i due record nel sorgente e riesegui per osservare l&#39;ordine delle righe. Nella soluzione completa il riordino avviene invece durante la stessa esecuzione.</p></section></section><section class="mira-doc-section" id="mira-doc-strategy"><h3>Strategia</h3><p>Mantieni l&#39;ordine e la visibilità nel modello del genitore; usa un componente con stato locale per ogni allievo. Costruisci le righe con each e l&#39;ID stabile come chiave. Il renderer può così spostare le istanze senza scambiarne lo stato.</p></section><section class="mira-doc-section" id="mira-doc-solution"><h3>Soluzione</h3><article class="panel doc-example" data-doc-example="gui"><h4>Programma completo</h4><pre data-example-source><code>import &quot;lib/gui.mira&quot;;
+ada = {id: 1, name: &quot;Ada&quot;};
+lia = {id: 2, name: &quot;Lia&quot;};
+local editor: model = column: [
+  text input: &quot;Note&quot;, value: (model ~ note),
+    update: {old, entered | update: old, with: {note: entered}},
+  text: (model ~ count),
+  button: &quot;+1&quot;, update: {old | update: old, with: {count: (old ~ count + 1)}}
+];
+student row: item = column: [
+  title: (item ~ name),
+  state: {note: &quot;&quot;, count: 0}, view: (local editor: _)
+];
+visible students: model = select: (
+  if (model ~ reversed) then [lia, ada] else [ada, lia]
+), if: {item |
+  if (item ~ id == 1) then (model ~ show ada) else true
+};
+view: model = column: [
+  column: (each: (visible students: model), identified by: (_ ~ id), view: (student row: _)),
+  button: &quot;Inverti&quot;, update: {old | update: old, with: {reversed: (if (old ~ reversed) then false else true)}},
+  button: &quot;Mostra/nascondi Ada&quot;, update: {old | update: old, with: {show ada: (if (old ~ show ada) then false else true)}}
+];
+render (state: {reversed: false, show ada: true}, view: (view: _));</code></pre></article><p>each:identified by:view: assegna a ciascuna riga la chiave ricavata dall&#39;ID, indipendente dalla posizione. state crea un modello locale per la riga. Il renderer mantiene le istanze riconosciute per chiave e tipo durante il riordino, anziché scambiare i contenuti dei controlli.</p></section><section class="mira-doc-section" id="mira-doc-try"><h3>Prova tu</h3><p>Inserisci una nota per Ada e premi il suo +1. Premi Inverti: la nota e il contatore seguono Ada. Nascondi e mostra Ada: il componente è stato rimosso e ricreato, quindi lo stato locale torna iniziale.</p></section><section class="mira-doc-section" id="mira-doc-limits"><h3>Da sapere</h3><p>Le chiavi devono essere univoche tra fratelli e stabili nel tempo. La chiave identifica un&#39;istanza montata, non uno storage permanente: la rimozione non garantisce di recuperare lo stato.</p></section><nav aria-label="Navigazione della raccolta"><a href="ricetta-scheda-lezione.html">← Costruire una scheda con totale aggiornato</a> <a href="cookbook.html">Mira Cookbook</a> </nav></main><footer><small>Mira · Documentazione centrale · Contenuto versionato nel repository</small></footer><script src="../../ui-host.js?doc-build=22c6a1f0a0d0" defer></script><script src="example-chrome.js?doc-build=22c6a1f0a0d0" defer></script><script src="examples.js?doc-build=22c6a1f0a0d0" defer></script><script src="../offline.js?doc-build=22c6a1f0a0d0" defer></script></body></html>
