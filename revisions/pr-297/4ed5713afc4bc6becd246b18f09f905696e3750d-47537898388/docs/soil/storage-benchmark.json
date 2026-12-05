@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "status": "measured",
+  "revision": "0bc3740ecca56ea29ba98cf1d908aa0655584475",
+  "runId": "47537898388",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+  },
+  "workload": {
+    "warmups": 2,
+    "repetitions": 7,
+    "scenarios": [
+      {
+        "id": "invalid",
+        "label": "Chiave non valida (nessun I/O)",
+        "js": 4000,
+        "php": 4000,
+        "payloadBytes": 0,
+        "unit": "request"
+      },
+      {
+        "id": "small",
+        "label": "Ciclo con testo Unicode breve",
+        "js": 2000,
+        "php": 120,
+        "payloadBytes": 11,
+        "unit": "cycle"
+      },
+      {
+        "id": "large",
+        "label": "Ciclo con 64 KiB UTF-8",
+        "js": 100,
+        "php": 40,
+        "payloadBytes": 65536,
+        "unit": "cycle"
+      }
+    ],
+    "key": "lesson",
+    "invalidKey": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!"
+  },
+  "targets": {
+    "js": {
+      "status": "measured",
+      "runtime": "v22.23.5",
+      "scenarios": {
+        "invalid": {
+          "legacy": {
+            "samples": [
+              5893.246,
+              5562.3415,
+              5557.52275,
+              5580.20925,
+              5572.5805,
+              5509.60325,
+              5492.6375
+            ],
+            "medianNs": 5562
+          },
+          "soil": {
+            "samples": [
+              2181.17025,
+              2204.489,
+              2731.7425,
+              2205.871,
+              2482.031,
+              2187.487,
+              2579.068
+            ],
+            "medianNs": 2206
+          }
+        },
+        "small": {
+          "legacy": {
+            "samples": [
+              4682.0385,
+              2714.111,
+              2643.1785,
+              2727.8815,
+              3602.243,
+              2828.5325,
+              3424.783
+            ],
+            "medianNs": 2829
+          },
+          "soil": {
+            "samples": [
+              7659.5235,
+              6612.3225,
+              6708.4715,
+              6950.6915,
+              6253.8725,
+              6922.6085,
+              7023.394
+            ],
+            "medianNs": 6923
+          }
+        },
+        "large": {
+          "legacy": {
+            "samples": [
+              113341.74,
+              109254.89,
+              123194.97,
+              119024.67,
+              108264.43,
+              126776.26,
+              132583.45
+            ],
+            "medianNs": 119025
+          },
+          "soil": {
+            "samples": [
+              132029.28,
+              118285.43,
+              100602.06,
+              122871.77,
+              130147.77,
+              124450.15,
+              108799.83
+            ],
+            "medianNs": 122872
+          }
+        }
+      }
+    },
+    "php": {
+      "status": "measured",
+      "runtime": "8.3.37",
+      "scenarios": {
+        "invalid": {
+          "legacy": {
+            "samples": [
+              8070.306,
+              7802.11225,
+              8648.3765,
+              7605.88975,
+              7671.64325,
+              7696.352,
+              8037.76
+            ],
+            "medianNs": 7802
+          },
+          "soil": {
+            "samples": [
+              14743.46175,
+              14249.3555,
+              13846.65175,
+              13574.8385,
+              15187.03275,
+              13968.06975,
+              14036.8245
+            ],
+            "medianNs": 14037
+          }
+        },
+        "small": {
+          "legacy": {
+            "samples": [
+              227161.125,
+              190373.48333333334,
+              180630.05833333332,
+              195717.86666666667,
+              185135.19166666668,
+              184271.21666666667,
+              207121.725
+            ],
+            "medianNs": 190373
+          },
+          "soil": {
+            "samples": [
+              257546.76666666666,
+              255062.44166666668,
+              287195.61666666664,
+              314098.23333333334,
+              249074.275,
+              249522.575,
+              327525.99166666664
+            ],
+            "medianNs": 257547
+          }
+        },
+        "large": {
+          "legacy": {
+            "samples": [
+              291049.975,
+              279172.05,
+              268196.725,
+              266183.5,
+              283030.275,
+              271833.8,
+              283969.925
+            ],
+            "medianNs": 279172
+          },
+          "soil": {
+            "samples": [
+              331158.65,
+              341386.325,
+              333904.95,
+              323535.05,
+              332228.25,
+              317142.1,
+              332567.2
+            ],
+            "medianNs": 332228
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Node uses an in-memory Map implementing Storage methods, not browser localStorage.",
+    "PHP measures real temporary-directory filesystem operations with OS caches; no fsync.",
+    "Invalid-key workload performs no storage operations; includes boundary/Result costs, not a pure isolated policy function.",
+    "Each valid cycle includes save, read, remove and success checks. Times are per cycle, not per single I/O.",
+    "Compilation, program setup and process startup excluded; PHP warms up inside each sample process.",
+    "No timing gates, no claim of general performance or mobile-device results."
+  ]
+}
