@@ -33,4 +33,4 @@
       bar.append(a,close);root.append(bar);document.body.append(host);
     };
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add,{once:true});else add();
-  })("mira-preview-pr-305:","305","d8de9100fd3701d47ccc5a7fcfb2a66b7936a95d");
+  })("mira-preview-pr-305:","305","619f26922dc97a2bbfd30d054e9f02881e9b67d7");
