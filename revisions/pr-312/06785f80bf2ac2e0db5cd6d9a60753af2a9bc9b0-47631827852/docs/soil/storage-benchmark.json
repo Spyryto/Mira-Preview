@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 2,
+  "status": "measured",
+  "representationComparison": {
+    "status": "measured",
+    "ref": "d8de9100fd3701d47ccc5a7fcfb2a66b7936a95d",
+    "path": "lib/common/Data/Soil Storage Policy.mira",
+    "scope": "Same current compiler and adapters; Option policy is default, scalar policy experimental only"
+  },
+  "textProviderComparison": {
+    "status": "measured",
+    "baseline": "soil",
+    "experimental": "soilExtern",
+    "scope": "Same current compiler, Option policy and Storage adapter; Text Extern runs without Text host adapter"
+  },
+  "compilerComparison": {
+    "status": "measured",
+    "reason": null,
+    "refs": [
+      "02ec676400a5f6d8185475d4721f7b0357682008",
+      "8d4b228a2f0c761dc9e7436a1def924139130db3",
+      "fb762e01962136206f7367107919195b1835e230",
+      "731228b7ce2a6fe4c51c304167f52436f6fbfb08",
+      "89b654b8c3ac4ac5b009a8f797a757dbfad4acd3",
+      "6b10a575a7c9375f58e2038cb5823464818242d9",
+      "461b160a0646e8a40930a277c281a64da71c3945"
+    ],
+    "variants": [
+      "legacy",
+      "soil",
+      "soilScalarExperimental",
+      "soilExtern",
+      "soilBeforeFields",
+      "soilBeforeMatch",
+      "soilBeforeBlocks",
+      "soilBeforeForwarding"
+    ],
+    "emitted": {
+      "js": {
+        "legacy": {
+          "sha256": "03419677803e966019e2609be61be1e1758f6eb00c7aba91826827851e9909f9",
+          "bytes": 5694,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soil": {
+          "sha256": "b61b50d027fd74af358103f3824892010e8037636e8386b6bd8dc788f9d1c932",
+          "bytes": 10973,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soilScalarExperimental": {
+          "sha256": "6d38a74644120378d93acbb337f52e9ffeac93a6f4287070eb5f60c7709aff29",
+          "bytes": 11676,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soilExtern": {
+          "sha256": "ad967770c45c7a48bf48226dbe98772127a934a6a734e339da16ee4cdbfee2c1",
+          "bytes": 12585,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soilBeforeFields": {
+          "sha256": "b5cbd4d027b6e867af0a74a3529f70dbaa8e6527b7551cc17483d773097654f9",
+          "bytes": 11877,
+          "handlerReferences": 16,
+          "fieldGuardSites": 6
+        },
+        "soilBeforeMatch": {
+          "sha256": "b5cbd4d027b6e867af0a74a3529f70dbaa8e6527b7551cc17483d773097654f9",
+          "bytes": 11877,
+          "handlerReferences": 16,
+          "fieldGuardSites": 6
+        },
+        "soilBeforeBlocks": {
+          "sha256": "751d87eb5ba08d717dffb82b4b765fddbc4e3003f2c2f1bc1da5b4c893b9a334",
+          "bytes": 11548,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soilBeforeForwarding": {
+          "sha256": "0fdb4a2eccf2745703f152f8751c88e8969d534427e9fa9a2f62d4c49779d595",
+          "bytes": 11544,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        }
+      },
+      "php": {
+        "legacy": {
+          "sha256": "a8779f48086404dfc3b8dd3b82fed1f725e980c04fd240a2ea9fb0682778e422",
+          "bytes": 7582,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soil": {
+          "sha256": "9f8018bdab411099035c4c7ed0c0aca2d05fc5ee8048c224a74fbdd9be05c44a",
+          "bytes": 17468,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soilScalarExperimental": {
+          "sha256": "3b723e0c0aad75d16f975362c1153d511756fe41fba14c292f75d26c2bc2bcea",
+          "bytes": 21446,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soilExtern": {
+          "sha256": "32f0b105514790e13eb3c3ed550450d800458eeb7547b45b15ba5ce3f8544abe",
+          "bytes": 18692,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soilBeforeFields": {
+          "sha256": "f82362ba8f928927a2de69899520bf79c6faf04c4965a2183283f67043d85399",
+          "bytes": 17570,
+          "handlerReferences": 16,
+          "fieldGuardSites": 6
+        },
+        "soilBeforeMatch": {
+          "sha256": "f82362ba8f928927a2de69899520bf79c6faf04c4965a2183283f67043d85399",
+          "bytes": 17570,
+          "handlerReferences": 16,
+          "fieldGuardSites": 6
+        },
+        "soilBeforeBlocks": {
+          "sha256": "55baeadbbe40a245989eaccd3e4bdda0c0ae7d04064127302409900e0ab250af",
+          "bytes": 17465,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        },
+        "soilBeforeForwarding": {
+          "sha256": "50ef00c055e5e6013a6016b5a2b9f3b92ed779c1bde88163da064b0c4017f895",
+          "bytes": 18019,
+          "handlerReferences": 0,
+          "fieldGuardSites": 6
+        }
+      }
+    }
+  },
+  "revision": "c1bfd859e2f0749bd63830e1cc373532ae4437a9",
+  "runId": "47631827852",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) 6975P-C"
+  },
+  "workload": {
+    "warmups": 2,
+    "repetitions": 7,
+    "scenarios": [
+      {
+        "id": "invalid",
+        "label": "Chiave non valida (nessun I/O)",
+        "js": 4000,
+        "php": 4000,
+        "payloadBytes": 0,
+        "unit": "request"
+      },
+      {
+        "id": "invalidText",
+        "label": "Testo non valido (nessun I/O)",
+        "js": 4000,
+        "php": 4000,
+        "payloadBytes": null,
+        "unit": "request"
+      },
+      {
+        "id": "small",
+        "label": "Ciclo con testo Unicode breve",
+        "js": 2000,
+        "php": 120,
+        "payloadBytes": 11,
+        "unit": "cycle"
+      },
+      {
+        "id": "large",
+        "label": "Ciclo con 64 KiB UTF-8",
+        "js": 100,
+        "php": 40,
+        "payloadBytes": 65536,
+        "unit": "cycle"
+      }
+    ],
+    "key": "lesson",
+    "invalidKey": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!"
+  },
+  "targets": {
+    "js": {
+      "status": "measured",
+      "runtime": "v22.23.5",
+      "scenarios": {
+        "invalid": {
+          "legacy": {
+            "samples": [
+              3797.44825,
+              3437.2805,
+              3449.753,
+              3488.98225,
+              3526.84225,
+              3500.9345,
+              3563.61925
+            ],
+            "medianNs": 3501
+          },
+          "soil": {
+            "samples": [
+              1552.8335,
+              1514.3255,
+              1814.82525,
+              1562.41325,
+              1591.61875,
+              1832.65625,
+              1556.062
+            ],
+            "medianNs": 1562
+          },
+          "soilScalarExperimental": {
+            "samples": [
+              1892.206,
+              1521.85675,
+              1493.38925,
+              1561.76675,
+              1481.2595,
+              1509.97675,
+              1572.6875
+            ],
+            "medianNs": 1522
+          },
+          "soilExtern": {
+            "samples": [
+              1569.899,
+              1484.5855,
+              1461.3035,
+              1502.52525,
+              1753.661,
+              1514.225,
+              1521.24425
+            ],
+            "medianNs": 1514
+          },
+          "soilBeforeFields": {
+            "samples": [
+              1494.048,
+              1482.12325,
+              1833.7435,
+              1819.757,
+              1520.24875,
+              1538.83975,
+              2025.127
+            ],
+            "medianNs": 1539
+          },
+          "soilBeforeMatch": {
+            "samples": [
+              1488.0135,
+              1490.18225,
+              1510.275,
+              1515.0275,
+              1524.03625,
+              1557.32225,
+              1512.75575
+            ],
+            "medianNs": 1513
+          },
+          "soilBeforeBlocks": {
+            "samples": [
+              1537.35625,
+              1898.54975,
+              1500.806,
+              1552.59175,
+              1638.074,
+              1820.62975,
+              1496.73725
+            ],
+            "medianNs": 1553
+          },
+          "soilBeforeForwarding": {
+            "samples": [
+              1511.13075,
+              1483.5625,
+              1512.51475,
+              1727.307,
+              1495.04,
+              1495.19475,
+              1543.1215
+            ],
+            "medianNs": 1511
+          }
+        },
+        "invalidText": {
+          "legacy": {
+            "samples": [
+              4059.96275,
+              4306.46575,
+              4050.696,
+              3979.35975,
+              4142.44475,
+              4307.55225,
+              4069.55625
+            ],
+            "medianNs": 4070
+          },
+          "soil": {
+            "samples": [
+              553.90475,
+              730.7725,
+              811.47875,
+              762.13925,
+              602.13875,
+              592.53575,
+              986.27025
+            ],
+            "medianNs": 731
+          },
+          "soilScalarExperimental": {
+            "samples": [
+              511.203,
+              619.56075,
+              577.1245,
+              888.76575,
+              596.294,
+              595.9245,
+              665.80875
+            ],
+            "medianNs": 596
+          },
+          "soilExtern": {
+            "samples": [
+              1432.22225,
+              524.2085,
+              631.6765,
+              624.86275,
+              878.22,
+              583.574,
+              617.98575
+            ],
+            "medianNs": 625
+          },
+          "soilBeforeFields": {
+            "samples": [
+              669.575,
+              915.87975,
+              592.5675,
+              606.83925,
+              723.80725,
+              553.03875,
+              623.04075
+            ],
+            "medianNs": 623
+          },
+          "soilBeforeMatch": {
+            "samples": [
+              633.16025,
+              527.6855,
+              908.68,
+              560.86575,
+              604.6665,
+              857.824,
+              558.65525
+            ],
+            "medianNs": 605
+          },
+          "soilBeforeBlocks": {
+            "samples": [
+              657.69525,
+              558.4365,
+              537.52425,
+              762.157,
+              550.054,
+              660.01675,
+              804.53275
+            ],
+            "medianNs": 658
+          },
+          "soilBeforeForwarding": {
+            "samples": [
+              814.30775,
+              540.07375,
+              554.4835,
+              566.22525,
+              689.9075,
+              633.84025,
+              550.57875
+            ],
+            "medianNs": 566
+          }
+        },
+        "small": {
+          "legacy": {
+            "samples": [
+              1958.3845,
+              1351.3455,
+              2561.84,
+              2201.281,
+              1656.878,
+              2953.7685,
+              1669.5105
+            ],
+            "medianNs": 1958
+          },
+          "soil": {
+            "samples": [
+              4762.0565,
+              3666.7845,
+              4213.719,
+              4459.392,
+              4214.049,
+              4502.5805,
+              4258.622
+            ],
+            "medianNs": 4259
+          },
+          "soilScalarExperimental": {
+            "samples": [
+              4818.0955,
+              3086.8425,
+              4165.0785,
+              3769.8755,
+              4123.739,
+              3866.8675,
+              4199.9835
+            ],
+            "medianNs": 4124
+          },
+          "soilExtern": {
+            "samples": [
+              4795.565,
+              4330.397,
+              3975.6065,
+              4276.5565,
+              3946.0255,
+              4306.921,
+              3940.222
+            ],
+            "medianNs": 4277
+          },
+          "soilBeforeFields": {
+            "samples": [
+              7079.465,
+              3956.6315,
+              3847.4515,
+              4185.1925,
+              4164.333,
+              4116.003,
+              4225.6685
+            ],
+            "medianNs": 4164
+          },
+          "soilBeforeMatch": {
+            "samples": [
+              5786.762,
+              3433.6445,
+              5129,
+              3834.1055,
+              4270.861,
+              3854.092,
+              4220.0745
+            ],
+            "medianNs": 4220
+          },
+          "soilBeforeBlocks": {
+            "samples": [
+              3600.3955,
+              3752.386,
+              4103.452,
+              4273.7985,
+              3756.23,
+              6128.062,
+              3972.9315
+            ],
+            "medianNs": 3973
+          },
+          "soilBeforeForwarding": {
+            "samples": [
+              4760.903,
+              3828.024,
+              3765.448,
+              5091.985,
+              6141.877,
+              4593.956,
+              3858.798
+            ],
+            "medianNs": 4594
+          }
+        },
+        "large": {
+          "legacy": {
+            "samples": [
+              79760,
+              80668.92,
+              47067.06,
+              94178.48,
+              79481.56,
+              79215.12,
+              91277.69
+            ],
+            "medianNs": 79760
+          },
+          "soil": {
+            "samples": [
+              105024.36,
+              99842.78,
+              50413.71,
+              82353.42,
+              95478.05,
+              93611.1,
+              81354.67
+            ],
+            "medianNs": 93611
+          },
+          "soilScalarExperimental": {
+            "samples": [
+              49973.13,
+              83202.24,
+              87514.36,
+              82500.78,
+              82300.83,
+              81853.36,
+              94234.83
+            ],
+            "medianNs": 82501
+          },
+          "soilExtern": {
+            "samples": [
+              65908.92,
+              84440.3,
+              82387.85,
+              98193.65,
+              97582.7,
+              84791.84,
+              81411.58
+            ],
+            "medianNs": 84440
+          },
+          "soilBeforeFields": {
+            "samples": [
+              82172.85,
+              109695.99,
+              82230.62,
+              81474.74,
+              81989.45,
+              95604.17,
+              82521.08
+            ],
+            "medianNs": 82231
+          },
+          "soilBeforeMatch": {
+            "samples": [
+              82631.19,
+              83314.56,
+              95158.01,
+              85996.49,
+              81757.48,
+              82617.8,
+              97826.6
+            ],
+            "medianNs": 83315
+          },
+          "soilBeforeBlocks": {
+            "samples": [
+              96534.3,
+              82674.4,
+              82069.48,
+              94583.94,
+              98258.46,
+              85331.02,
+              82211.53
+            ],
+            "medianNs": 85331
+          },
+          "soilBeforeForwarding": {
+            "samples": [
+              82561.76,
+              99231.29,
+              83906.87,
+              82161.68,
+              82090.78,
+              97023.86,
+              99184.86
+            ],
+            "medianNs": 83907
+          }
+        }
+      }
+    },
+    "php": {
+      "status": "measured",
+      "runtime": "8.3.37",
+      "scenarios": {
+        "invalid": {
+          "legacy": {
+            "samples": [
+              5299.74225,
+              5307.172,
+              5247.71725,
+              5279.03525,
+              5352.465,
+              5288.906,
+              5297.0915
+            ],
+            "medianNs": 5297
+          },
+          "soil": {
+            "samples": [
+              9004.27975,
+              9072.2035,
+              8954.44,
+              8936.93375,
+              8918.0405,
+              8920.2355,
+              8960.67475
+            ],
+            "medianNs": 8954
+          },
+          "soilScalarExperimental": {
+            "samples": [
+              9226.59075,
+              9286.309,
+              9279.1475,
+              9286.6075,
+              9250.6645,
+              9204.87,
+              9273.315
+            ],
+            "medianNs": 9273
+          },
+          "soilExtern": {
+            "samples": [
+              6413.41775,
+              6376.26775,
+              6424.7615,
+              6370.3475,
+              6375.45475,
+              6395.16125,
+              6374.103
+            ],
+            "medianNs": 6376
+          },
+          "soilBeforeFields": {
+            "samples": [
+              9528.725,
+              9438.10875,
+              9443.6085,
+              9349.10275,
+              9725.69,
+              9404.42225,
+              9302.78025
+            ],
+            "medianNs": 9438
+          },
+          "soilBeforeMatch": {
+            "samples": [
+              9521.38725,
+              9464.582,
+              9556.49875,
+              9360.665,
+              9322.88275,
+              9386.878,
+              9365.664
+            ],
+            "medianNs": 9387
+          },
+          "soilBeforeBlocks": {
+            "samples": [
+              9422.6025,
+              9379.99,
+              9438.42225,
+              9328.80975,
+              9390.8725,
+              9403.24175,
+              9341.25975
+            ],
+            "medianNs": 9391
+          },
+          "soilBeforeForwarding": {
+            "samples": [
+              9593.6835,
+              9665.6265,
+              9359.07125,
+              9441.73075,
+              9322.25925,
+              9625.06875,
+              9511.3305
+            ],
+            "medianNs": 9511
+          }
+        },
+        "invalidText": {
+          "legacy": {
+            "samples": [
+              6131.997,
+              6172.329,
+              6104.38475,
+              6107.0755,
+              6153.04475,
+              6136.5735,
+              6105.79025
+            ],
+            "medianNs": 6132
+          },
+          "soil": {
+            "samples": [
+              10877.0415,
+              10930.244,
+              10881.817,
+              10873.61675,
+              10890.9915,
+              10794.2665,
+              11160.54175
+            ],
+            "medianNs": 10882
+          },
+          "soilScalarExperimental": {
+            "samples": [
+              10892.233,
+              11020.29525,
+              10982.776,
+              10890.69475,
+              10900.07375,
+              10880.03175,
+              10909.5925
+            ],
+            "medianNs": 10900
+          },
+          "soilExtern": {
+            "samples": [
+              8332.417,
+              8218.147,
+              8195.0105,
+              8101.10225,
+              8182.21075,
+              8210.92475,
+              8151.68325
+            ],
+            "medianNs": 8195
+          },
+          "soilBeforeFields": {
+            "samples": [
+              11900.83475,
+              11856.685,
+              11855.828,
+              11733.00075,
+              12083.542,
+              11744.4665,
+              11669.47425
+            ],
+            "medianNs": 11856
+          },
+          "soilBeforeMatch": {
+            "samples": [
+              11931.43575,
+              11892.89675,
+              11865.8585,
+              11741.50525,
+              11733.52475,
+              11833.525,
+              11774.65925
+            ],
+            "medianNs": 11834
+          },
+          "soilBeforeBlocks": {
+            "samples": [
+              11418.009,
+              11353.354,
+              11366.995,
+              11389.487,
+              11441.0575,
+              11363.31325,
+              11372.54825
+            ],
+            "medianNs": 11373
+          },
+          "soilBeforeForwarding": {
+            "samples": [
+              11406.385,
+              11397.22425,
+              11355.706,
+              11311.0205,
+              11326.39925,
+              11753.487,
+              11520.9245
+            ],
+            "medianNs": 11397
+          }
+        },
+        "small": {
+          "legacy": {
+            "samples": [
+              140209.85,
+              72680.40833333334,
+              72165.85833333334,
+              73418.80833333333,
+              75312.19166666667,
+              74507.36666666667,
+              72927.48333333334
+            ],
+            "medianNs": 73419
+          },
+          "soil": {
+            "samples": [
+              167538.7,
+              128525.875,
+              106112.425,
+              109439.33333333333,
+              110463.425,
+              109149.99166666667,
+              109664.95833333333
+            ],
+            "medianNs": 109665
+          },
+          "soilScalarExperimental": {
+            "samples": [
+              109587.06666666667,
+              111898.25833333333,
+              108529.625,
+              109274.80833333333,
+              110460.44166666667,
+              110097.65833333334,
+              108036.21666666666
+            ],
+            "medianNs": 109587
+          },
+          "soilExtern": {
+            "samples": [
+              167900.25833333333,
+              101803.4,
+              97907.5,
+              107486.45,
+              99397.975,
+              99704.85,
+              99265.83333333333
+            ],
+            "medianNs": 99705
+          },
+          "soilBeforeFields": {
+            "samples": [
+              121672.65833333334,
+              111307.70833333333,
+              110935.54166666667,
+              116419.06666666667,
+              114984.3,
+              117428.825,
+              111892.00833333333
+            ],
+            "medianNs": 114984
+          },
+          "soilBeforeMatch": {
+            "samples": [
+              122624.775,
+              113343.48333333334,
+              114292.425,
+              143843.425,
+              110762.51666666666,
+              116066.75833333333,
+              111561.075
+            ],
+            "medianNs": 114292
+          },
+          "soilBeforeBlocks": {
+            "samples": [
+              111533.375,
+              109236.74166666667,
+              110608.50833333333,
+              120156.2,
+              110594.025,
+              110752.26666666666,
+              113544.8
+            ],
+            "medianNs": 110752
+          },
+          "soilBeforeForwarding": {
+            "samples": [
+              113987.38333333333,
+              113370.11666666667,
+              116078.83333333333,
+              111044.25,
+              110988.38333333333,
+              119109.2,
+              210795.525
+            ],
+            "medianNs": 113987
+          }
+        },
+        "large": {
+          "legacy": {
+            "samples": [
+              136388.4,
+              134857.625,
+              138916.125,
+              153718.725,
+              166291.675,
+              143702.175,
+              135246.525
+            ],
+            "medianNs": 138916
+          },
+          "soil": {
+            "samples": [
+              218573.825,
+              185681.675,
+              189711.35,
+              173149.2,
+              194315.75,
+              195373.075,
+              186142.5
+            ],
+            "medianNs": 189711
+          },
+          "soilScalarExperimental": {
+            "samples": [
+              174284.9,
+              191699.975,
+              190378.3,
+              193521.475,
+              182671.4,
+              191237.8,
+              196091.025
+            ],
+            "medianNs": 191238
+          },
+          "soilExtern": {
+            "samples": [
+              161622.9,
+              195281.925,
+              162789.4,
+              196218.175,
+              174984.35,
+              207781.35,
+              165537.5
+            ],
+            "medianNs": 174984
+          },
+          "soilBeforeFields": {
+            "samples": [
+              189910.05,
+              181124.55,
+              184167.275,
+              204117.275,
+              175442.775,
+              194554.15,
+              179092.05
+            ],
+            "medianNs": 184167
+          },
+          "soilBeforeMatch": {
+            "samples": [
+              182802.25,
+              192303.975,
+              195298.075,
+              225432.95,
+              185951.55,
+              189496.15,
+              186117.225
+            ],
+            "medianNs": 189496
+          },
+          "soilBeforeBlocks": {
+            "samples": [
+              182386.3,
+              176860.85,
+              185685.45,
+              214816.825,
+              201168.575,
+              187818.3,
+              187866.05
+            ],
+            "medianNs": 187818
+          },
+          "soilBeforeForwarding": {
+            "samples": [
+              210915.375,
+              174319.575,
+              186864.5,
+              209835.85,
+              186977.85,
+              185396.375,
+              214310.775
+            ],
+            "medianNs": 186978
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Node uses an in-memory Map implementing Storage methods, not browser localStorage.",
+    "PHP measures real temporary-directory filesystem operations with OS caches; no fsync.",
+    "Invalid-key and invalid-text workloads perform no storage operations; include boundary/Result costs, not a pure isolated policy function. Malformed input is a lone UTF-16 surrogate in JS and invalid UTF-8 bytes in PHP; not a common byte count.",
+    "Each valid cycle includes save, read, remove and success checks. Times are per cycle, not per single I/O.",
+    "Compilation, program setup and process startup excluded; PHP warms up inside each sample process.",
+    "Historical compiler variants use the pinned pre-representation Storage policy and otherwise current library sources, host adapters, checked settings and Haxe. soil uses the restored Option policy; soilScalarExperimental uses the pinned scalar policy; soilExtern uses the same Option policy with Text Extern. The latter runs without the Text host adapter. Only Compiler, TypeChecker, SourceEmitter, JsEmitter and PhpEmitter are substituted for historical Storage compilers; these are not full historical builds.",
+    "Handler references count generated identifiers, not runtime allocations. Field guard sites count emitted missing-field diagnostics, not executed guards.",
+    "No timing gates, no claim of general performance or mobile-device results."
+  ]
+}
