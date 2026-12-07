@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "profile": "sqlite-rpc-table",
+  "source": "examples/inventory",
+  "files": [
+    {
+      "name": "schema.sql",
+      "lines": 13,
+      "url": "source/schema.sql"
+    },
+    {
+      "name": "Statements.mira",
+      "lines": 12,
+      "url": "source/Statements.mira"
+    },
+    {
+      "name": "App.mira",
+      "lines": 23,
+      "url": "source/App.mira"
+    },
+    {
+      "name": "Protocol.mira",
+      "lines": 13,
+      "url": "source/Protocol.mira"
+    },
+    {
+      "name": "services.mira",
+      "lines": 3,
+      "url": "source/services.mira"
+    },
+    {
+      "name": "Client.mira",
+      "lines": 65,
+      "url": "source/Client.mira"
+    },
+    {
+      "name": "Project.mira",
+      "lines": 11,
+      "url": "source/Project.mira"
+    }
+  ]
+}
