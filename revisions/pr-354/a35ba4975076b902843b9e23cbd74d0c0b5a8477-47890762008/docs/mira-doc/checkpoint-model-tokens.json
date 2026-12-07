@@ -1,0 +1,3078 @@
+{
+  "schemaVersion": 1,
+  "resolution": "resolved-selectors",
+  "diagnostic": null,
+  "typing": "checked",
+  "typeDiagnostic": null,
+  "types": {
+    "declarations": [
+      {
+        "name": "checkpoint choices",
+        "type": "[Text]",
+        "line": 2,
+        "column": 1
+      },
+      {
+        "name": "checkpoint accepts:",
+        "type": "(Text) -> Boolean",
+        "line": 4,
+        "column": 1
+      },
+      {
+        "name": "checkpoint count:",
+        "type": "(Text) -> Number",
+        "line": 7,
+        "column": 1
+      },
+      {
+        "name": "checkpoint model slots:elements:",
+        "type": "(Text, Number) -> Number",
+        "line": 12,
+        "column": 1
+      },
+      {
+        "name": "checkpoint accepts config:",
+        "type": "({elements: Number, versions: Text}) -> Boolean",
+        "line": 18,
+        "column": 1
+      },
+      {
+        "name": "checkpoint config slots:",
+        "type": "({elements: Number, versions: Text}) -> Number",
+        "line": 22,
+        "column": 1
+      }
+    ],
+    "expressions": [
+      {
+        "kind": "expression",
+        "type": "[Text]",
+        "line": 2,
+        "column": 31,
+        "endLine": 2,
+        "endColumn": 58,
+        "anchor": {
+          "line": 2,
+          "column": 31,
+          "endLine": 2,
+          "endColumn": 32
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Text",
+        "line": 2,
+        "column": 32,
+        "endLine": 2,
+        "endColumn": 35,
+        "anchor": {
+          "line": 2,
+          "column": 32,
+          "endLine": 2,
+          "endColumn": 35
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Text",
+        "line": 2,
+        "column": 37,
+        "endLine": 2,
+        "endColumn": 41,
+        "anchor": {
+          "line": 2,
+          "column": 37,
+          "endLine": 2,
+          "endColumn": 41
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Text",
+        "line": 2,
+        "column": 43,
+        "endLine": 2,
+        "endColumn": 48,
+        "anchor": {
+          "line": 2,
+          "column": 43,
+          "endLine": 2,
+          "endColumn": 48
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Text",
+        "line": 2,
+        "column": 50,
+        "endLine": 2,
+        "endColumn": 57,
+        "anchor": {
+          "line": 2,
+          "column": 50,
+          "endLine": 2,
+          "endColumn": 57
+        }
+      },
+      {
+        "kind": "call-result",
+        "type": "Boolean",
+        "line": 5,
+        "column": 3,
+        "endLine": 5,
+        "endColumn": 62,
+        "anchor": {
+          "line": 5,
+          "column": 3,
+          "endLine": 5,
+          "endColumn": 6
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "[Text]",
+        "line": 5,
+        "column": 8,
+        "endLine": 5,
+        "endColumn": 26,
+        "anchor": {
+          "line": 5,
+          "column": 8,
+          "endLine": 5,
+          "endColumn": 18
+        }
+      },
+      {
+        "kind": "expression",
+        "type": "(Text) -> Boolean",
+        "line": 5,
+        "column": 39,
+        "endLine": 5,
+        "endColumn": 62,
+        "anchor": {
+          "line": 5,
+          "column": 39,
+          "endLine": 5,
+          "endColumn": 40
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "Text",
+        "line": 5,
+        "column": 47,
+        "endLine": 5,
+        "endColumn": 51,
+        "anchor": {
+          "line": 5,
+          "column": 47,
+          "endLine": 5,
+          "endColumn": 51
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 5,
+        "column": 47,
+        "endLine": 5,
+        "endColumn": 61,
+        "anchor": {
+          "line": 5,
+          "column": 52,
+          "endLine": 5,
+          "endColumn": 54
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "Text",
+        "line": 5,
+        "column": 55,
+        "endLine": 5,
+        "endColumn": 61,
+        "anchor": {
+          "line": 5,
+          "column": 55,
+          "endLine": 5,
+          "endColumn": 61
+        }
+      },
+      {
+        "kind": "expression",
+        "type": "Number",
+        "line": 8,
+        "column": 3,
+        "endLine": 10,
+        "endColumn": 55,
+        "anchor": {
+          "line": 8,
+          "column": 3,
+          "endLine": 8,
+          "endColumn": 5
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "Text",
+        "line": 8,
+        "column": 7,
+        "endLine": 8,
+        "endColumn": 13,
+        "anchor": {
+          "line": 8,
+          "column": 7,
+          "endLine": 8,
+          "endColumn": 13
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 8,
+        "column": 7,
+        "endLine": 8,
+        "endColumn": 20,
+        "anchor": {
+          "line": 8,
+          "column": 14,
+          "endLine": 8,
+          "endColumn": 16
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Text",
+        "line": 8,
+        "column": 17,
+        "endLine": 8,
+        "endColumn": 20,
+        "anchor": {
+          "line": 8,
+          "column": 17,
+          "endLine": 8,
+          "endColumn": 20
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 8,
+        "column": 27,
+        "endLine": 8,
+        "endColumn": 28,
+        "anchor": {
+          "line": 8,
+          "column": 27,
+          "endLine": 8,
+          "endColumn": 28
+        }
+      },
+      {
+        "kind": "expression",
+        "type": "Number",
+        "line": 9,
+        "column": 9,
+        "endLine": 10,
+        "endColumn": 54,
+        "anchor": {
+          "line": 9,
+          "column": 9,
+          "endLine": 9,
+          "endColumn": 11
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "Text",
+        "line": 9,
+        "column": 13,
+        "endLine": 9,
+        "endColumn": 19,
+        "anchor": {
+          "line": 9,
+          "column": 13,
+          "endLine": 9,
+          "endColumn": 19
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 9,
+        "column": 13,
+        "endLine": 9,
+        "endColumn": 27,
+        "anchor": {
+          "line": 9,
+          "column": 20,
+          "endLine": 9,
+          "endColumn": 22
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Text",
+        "line": 9,
+        "column": 23,
+        "endLine": 9,
+        "endColumn": 27,
+        "anchor": {
+          "line": 9,
+          "column": 23,
+          "endLine": 9,
+          "endColumn": 27
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 9,
+        "column": 34,
+        "endLine": 9,
+        "endColumn": 36,
+        "anchor": {
+          "line": 9,
+          "column": 34,
+          "endLine": 9,
+          "endColumn": 36
+        }
+      },
+      {
+        "kind": "expression",
+        "type": "Number",
+        "line": 10,
+        "column": 11,
+        "endLine": 10,
+        "endColumn": 53,
+        "anchor": {
+          "line": 10,
+          "column": 11,
+          "endLine": 10,
+          "endColumn": 13
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "Text",
+        "line": 10,
+        "column": 15,
+        "endLine": 10,
+        "endColumn": 21,
+        "anchor": {
+          "line": 10,
+          "column": 15,
+          "endLine": 10,
+          "endColumn": 21
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 10,
+        "column": 15,
+        "endLine": 10,
+        "endColumn": 32,
+        "anchor": {
+          "line": 10,
+          "column": 22,
+          "endLine": 10,
+          "endColumn": 24
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Text",
+        "line": 10,
+        "column": 25,
+        "endLine": 10,
+        "endColumn": 32,
+        "anchor": {
+          "line": 10,
+          "column": 25,
+          "endLine": 10,
+          "endColumn": 32
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 10,
+        "column": 39,
+        "endLine": 10,
+        "endColumn": 44,
+        "anchor": {
+          "line": 10,
+          "column": 39,
+          "endLine": 10,
+          "endColumn": 44
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 10,
+        "column": 50,
+        "endLine": 10,
+        "endColumn": 53,
+        "anchor": {
+          "line": 10,
+          "column": 50,
+          "endLine": 10,
+          "endColumn": 53
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "Number",
+        "line": 13,
+        "column": 3,
+        "endLine": 13,
+        "endColumn": 11,
+        "anchor": {
+          "line": 13,
+          "column": 3,
+          "endLine": 13,
+          "endColumn": 11
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Number",
+        "line": 13,
+        "column": 3,
+        "endLine": 13,
+        "endColumn": 46,
+        "anchor": {
+          "line": 13,
+          "column": 12,
+          "endLine": 13,
+          "endColumn": 13
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Number",
+        "line": 13,
+        "column": 3,
+        "endLine": 13,
+        "endColumn": 50,
+        "anchor": {
+          "line": 13,
+          "column": 47,
+          "endLine": 13,
+          "endColumn": 48
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Number",
+        "line": 13,
+        "column": 15,
+        "endLine": 13,
+        "endColumn": 45,
+        "anchor": {
+          "line": 13,
+          "column": 42,
+          "endLine": 13,
+          "endColumn": 43
+        }
+      },
+      {
+        "kind": "call-result",
+        "type": "Number",
+        "line": 13,
+        "column": 16,
+        "endLine": 13,
+        "endColumn": 40,
+        "anchor": {
+          "line": 13,
+          "column": 16,
+          "endLine": 13,
+          "endColumn": 26
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "Text",
+        "line": 13,
+        "column": 34,
+        "endLine": 13,
+        "endColumn": 40,
+        "anchor": {
+          "line": 13,
+          "column": 34,
+          "endLine": 13,
+          "endColumn": 40
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 13,
+        "column": 44,
+        "endLine": 13,
+        "endColumn": 45,
+        "anchor": {
+          "line": 13,
+          "column": 44,
+          "endLine": 13,
+          "endColumn": 45
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 13,
+        "column": 49,
+        "endLine": 13,
+        "endColumn": 50,
+        "anchor": {
+          "line": 13,
+          "column": 49,
+          "endLine": 13,
+          "endColumn": 50
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 19,
+        "column": 3,
+        "endLine": 19,
+        "endColumn": 65,
+        "anchor": {
+          "line": 19,
+          "column": 30,
+          "endLine": 19,
+          "endColumn": 33
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 19,
+        "column": 3,
+        "endLine": 20,
+        "endColumn": 35,
+        "anchor": {
+          "line": 19,
+          "column": 66,
+          "endLine": 19,
+          "endColumn": 69
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 19,
+        "column": 3,
+        "endLine": 20,
+        "endColumn": 81,
+        "anchor": {
+          "line": 20,
+          "column": 36,
+          "endLine": 20,
+          "endColumn": 39
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 19,
+        "column": 4,
+        "endLine": 19,
+        "endColumn": 28,
+        "anchor": {
+          "line": 19,
+          "column": 24,
+          "endLine": 19,
+          "endColumn": 26
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "{elements: Number, versions: Text}",
+        "line": 19,
+        "column": 5,
+        "endLine": 19,
+        "endColumn": 11,
+        "anchor": {
+          "line": 19,
+          "column": 5,
+          "endLine": 19,
+          "endColumn": 11
+        }
+      },
+      {
+        "kind": "field",
+        "type": "Number",
+        "line": 19,
+        "column": 5,
+        "endLine": 19,
+        "endColumn": 22,
+        "anchor": {
+          "line": 19,
+          "column": 14,
+          "endLine": 19,
+          "endColumn": 22
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 19,
+        "column": 27,
+        "endLine": 19,
+        "endColumn": 28,
+        "anchor": {
+          "line": 19,
+          "column": 27,
+          "endLine": 19,
+          "endColumn": 28
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 19,
+        "column": 35,
+        "endLine": 19,
+        "endColumn": 64,
+        "anchor": {
+          "line": 19,
+          "column": 55,
+          "endLine": 19,
+          "endColumn": 57
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "{elements: Number, versions: Text}",
+        "line": 19,
+        "column": 36,
+        "endLine": 19,
+        "endColumn": 42,
+        "anchor": {
+          "line": 19,
+          "column": 36,
+          "endLine": 19,
+          "endColumn": 42
+        }
+      },
+      {
+        "kind": "field",
+        "type": "Number",
+        "line": 19,
+        "column": 36,
+        "endLine": 19,
+        "endColumn": 53,
+        "anchor": {
+          "line": 19,
+          "column": 45,
+          "endLine": 19,
+          "endColumn": 53
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 19,
+        "column": 58,
+        "endLine": 19,
+        "endColumn": 64,
+        "anchor": {
+          "line": 19,
+          "column": 58,
+          "endLine": 19,
+          "endColumn": 64
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Boolean",
+        "line": 20,
+        "column": 4,
+        "endLine": 20,
+        "endColumn": 34,
+        "anchor": {
+          "line": 20,
+          "column": 30,
+          "endLine": 20,
+          "endColumn": 32
+        }
+      },
+      {
+        "kind": "binary-result",
+        "type": "Number",
+        "line": 20,
+        "column": 5,
+        "endLine": 20,
+        "endColumn": 28,
+        "anchor": {
+          "line": 20,
+          "column": 25,
+          "endLine": 20,
+          "endColumn": 26
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "{elements: Number, versions: Text}",
+        "line": 20,
+        "column": 6,
+        "endLine": 20,
+        "endColumn": 12,
+        "anchor": {
+          "line": 20,
+          "column": 6,
+          "endLine": 20,
+          "endColumn": 12
+        }
+      },
+      {
+        "kind": "field",
+        "type": "Number",
+        "line": 20,
+        "column": 6,
+        "endLine": 20,
+        "endColumn": 23,
+        "anchor": {
+          "line": 20,
+          "column": 15,
+          "endLine": 20,
+          "endColumn": 23
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 20,
+        "column": 27,
+        "endLine": 20,
+        "endColumn": 28,
+        "anchor": {
+          "line": 20,
+          "column": 27,
+          "endLine": 20,
+          "endColumn": 28
+        }
+      },
+      {
+        "kind": "literal",
+        "type": "Number",
+        "line": 20,
+        "column": 33,
+        "endLine": 20,
+        "endColumn": 34,
+        "anchor": {
+          "line": 20,
+          "column": 33,
+          "endLine": 20,
+          "endColumn": 34
+        }
+      },
+      {
+        "kind": "call-result",
+        "type": "Boolean",
+        "line": 20,
+        "column": 41,
+        "endLine": 20,
+        "endColumn": 80,
+        "anchor": {
+          "line": 20,
+          "column": 41,
+          "endLine": 20,
+          "endColumn": 51
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "{elements: Number, versions: Text}",
+        "line": 20,
+        "column": 62,
+        "endLine": 20,
+        "endColumn": 68,
+        "anchor": {
+          "line": 20,
+          "column": 62,
+          "endLine": 20,
+          "endColumn": 68
+        }
+      },
+      {
+        "kind": "field",
+        "type": "Text",
+        "line": 20,
+        "column": 62,
+        "endLine": 20,
+        "endColumn": 79,
+        "anchor": {
+          "line": 20,
+          "column": 71,
+          "endLine": 20,
+          "endColumn": 79
+        }
+      },
+      {
+        "kind": "call-result",
+        "type": "Number",
+        "line": 23,
+        "column": 3,
+        "endLine": 23,
+        "endColumn": 77,
+        "anchor": {
+          "line": 23,
+          "column": 3,
+          "endLine": 23,
+          "endColumn": 13
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "{elements: Number, versions: Text}",
+        "line": 23,
+        "column": 28,
+        "endLine": 23,
+        "endColumn": 34,
+        "anchor": {
+          "line": 23,
+          "column": 28,
+          "endLine": 23,
+          "endColumn": 34
+        }
+      },
+      {
+        "kind": "field",
+        "type": "Text",
+        "line": 23,
+        "column": 28,
+        "endLine": 23,
+        "endColumn": 45,
+        "anchor": {
+          "line": 23,
+          "column": 37,
+          "endLine": 23,
+          "endColumn": 45
+        }
+      },
+      {
+        "kind": "reference",
+        "type": "{elements: Number, versions: Text}",
+        "line": 23,
+        "column": 59,
+        "endLine": 23,
+        "endColumn": 65,
+        "anchor": {
+          "line": 23,
+          "column": 59,
+          "endLine": 23,
+          "endColumn": 65
+        }
+      },
+      {
+        "kind": "field",
+        "type": "Number",
+        "line": 23,
+        "column": 59,
+        "endLine": 23,
+        "endColumn": 76,
+        "anchor": {
+          "line": 23,
+          "column": 68,
+          "endLine": 23,
+          "endColumn": 76
+        }
+      }
+    ]
+  },
+  "ranges": [
+    {
+      "kind": "comment",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 71
+    },
+    {
+      "kind": "binding-global",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 11,
+      "symbol": "checkpoint choices",
+      "declaration": {
+        "file": null,
+        "line": 2,
+        "column": 1,
+        "endLine": 2,
+        "endColumn": 11
+      },
+      "usage": "declaration",
+      "bindingId": "[null,2,1]",
+      "inferredType": "[Text]",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "binding-global",
+      "line": 2,
+      "column": 12,
+      "endLine": 2,
+      "endColumn": 19,
+      "symbol": "checkpoint choices",
+      "declaration": {
+        "file": null,
+        "line": 2,
+        "column": 1,
+        "endLine": 2,
+        "endColumn": 11
+      },
+      "usage": "declaration",
+      "bindingId": "[null,2,1]",
+      "inferredType": "[Text]",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 20,
+      "endLine": 2,
+      "endColumn": 21
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 21,
+      "endLine": 2,
+      "endColumn": 22
+    },
+    {
+      "kind": "word",
+      "line": 2,
+      "column": 22,
+      "endLine": 2,
+      "endColumn": 26
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 26,
+      "endLine": 2,
+      "endColumn": 27
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 27,
+      "endLine": 2,
+      "endColumn": 28
+    },
+    {
+      "kind": "operator",
+      "line": 2,
+      "column": 29,
+      "endLine": 2,
+      "endColumn": 30
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 31,
+      "endLine": 2,
+      "endColumn": 32,
+      "inferredType": "[Text]",
+      "typeRole": "expression"
+    },
+    {
+      "kind": "string",
+      "line": 2,
+      "column": 32,
+      "endLine": 2,
+      "endColumn": 35,
+      "inferredType": "Text",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 35,
+      "endLine": 2,
+      "endColumn": 36
+    },
+    {
+      "kind": "string",
+      "line": 2,
+      "column": 37,
+      "endLine": 2,
+      "endColumn": 41,
+      "inferredType": "Text",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 41,
+      "endLine": 2,
+      "endColumn": 42
+    },
+    {
+      "kind": "string",
+      "line": 2,
+      "column": 43,
+      "endLine": 2,
+      "endColumn": 48,
+      "inferredType": "Text",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 48,
+      "endLine": 2,
+      "endColumn": 49
+    },
+    {
+      "kind": "string",
+      "line": 2,
+      "column": 50,
+      "endLine": 2,
+      "endColumn": 57,
+      "inferredType": "Text",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 57,
+      "endLine": 2,
+      "endColumn": 58
+    },
+    {
+      "kind": "punctuation",
+      "line": 2,
+      "column": 58,
+      "endLine": 2,
+      "endColumn": 59
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 4,
+      "column": 1,
+      "endLine": 4,
+      "endColumn": 11,
+      "symbol": "checkpoint accepts:",
+      "declaration": {
+        "file": null,
+        "line": 4,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Boolean",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 4,
+      "column": 12,
+      "endLine": 4,
+      "endColumn": 19,
+      "symbol": "checkpoint accepts:",
+      "declaration": {
+        "file": null,
+        "line": 4,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Boolean",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 4,
+      "column": 19,
+      "endLine": 4,
+      "endColumn": 20,
+      "symbol": "checkpoint accepts:",
+      "declaration": {
+        "file": null,
+        "line": 4,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Boolean",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 4,
+      "column": 21,
+      "endLine": 4,
+      "endColumn": 27,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 4,
+        "column": 21,
+        "endLine": 4,
+        "endColumn": 27
+      },
+      "usage": "declaration",
+      "bindingId": "[null,4,21]"
+    },
+    {
+      "kind": "punctuation",
+      "line": 4,
+      "column": 28,
+      "endLine": 4,
+      "endColumn": 29
+    },
+    {
+      "kind": "word",
+      "line": 4,
+      "column": 29,
+      "endLine": 4,
+      "endColumn": 33
+    },
+    {
+      "kind": "punctuation",
+      "line": 4,
+      "column": 33,
+      "endLine": 4,
+      "endColumn": 34
+    },
+    {
+      "kind": "operator",
+      "line": 4,
+      "column": 35,
+      "endLine": 4,
+      "endColumn": 37
+    },
+    {
+      "kind": "word",
+      "line": 4,
+      "column": 38,
+      "endLine": 4,
+      "endColumn": 45
+    },
+    {
+      "kind": "operator",
+      "line": 4,
+      "column": 46,
+      "endLine": 4,
+      "endColumn": 47
+    },
+    {
+      "kind": "selector-native",
+      "line": 5,
+      "column": 3,
+      "endLine": 5,
+      "endColumn": 6,
+      "symbol": "any:satisfies:",
+      "declaration": null,
+      "usage": "call",
+      "inferredType": "Boolean",
+      "typeRole": "call-result"
+    },
+    {
+      "kind": "selector-native",
+      "line": 5,
+      "column": 6,
+      "endLine": 5,
+      "endColumn": 7,
+      "symbol": "any:satisfies:",
+      "declaration": null,
+      "usage": "call"
+    },
+    {
+      "kind": "binding-global",
+      "line": 5,
+      "column": 8,
+      "endLine": 5,
+      "endColumn": 18,
+      "symbol": "checkpoint choices",
+      "declaration": {
+        "file": null,
+        "line": 2,
+        "column": 1,
+        "endLine": 2,
+        "endColumn": 11
+      },
+      "usage": "reference",
+      "bindingId": "[null,2,1]",
+      "inferredType": "[Text]",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "binding-global",
+      "line": 5,
+      "column": 19,
+      "endLine": 5,
+      "endColumn": 26,
+      "symbol": "checkpoint choices",
+      "declaration": {
+        "file": null,
+        "line": 2,
+        "column": 1,
+        "endLine": 2,
+        "endColumn": 11
+      },
+      "usage": "reference",
+      "bindingId": "[null,2,1]"
+    },
+    {
+      "kind": "punctuation",
+      "line": 5,
+      "column": 26,
+      "endLine": 5,
+      "endColumn": 27
+    },
+    {
+      "kind": "selector-native",
+      "line": 5,
+      "column": 28,
+      "endLine": 5,
+      "endColumn": 37,
+      "symbol": "any:satisfies:",
+      "declaration": null,
+      "usage": "call"
+    },
+    {
+      "kind": "selector-native",
+      "line": 5,
+      "column": 37,
+      "endLine": 5,
+      "endColumn": 38,
+      "symbol": "any:satisfies:",
+      "declaration": null,
+      "usage": "call"
+    },
+    {
+      "kind": "punctuation",
+      "line": 5,
+      "column": 39,
+      "endLine": 5,
+      "endColumn": 40,
+      "inferredType": "(Text) -> Boolean",
+      "typeRole": "expression"
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 5,
+      "column": 40,
+      "endLine": 5,
+      "endColumn": 44,
+      "symbol": "item",
+      "declaration": {
+        "file": null,
+        "line": 5,
+        "column": 40,
+        "endLine": 5,
+        "endColumn": 44
+      },
+      "usage": "declaration",
+      "bindingId": "[null,5,40]"
+    },
+    {
+      "kind": "operator",
+      "line": 5,
+      "column": 45,
+      "endLine": 5,
+      "endColumn": 46
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 5,
+      "column": 47,
+      "endLine": 5,
+      "endColumn": 51,
+      "symbol": "item",
+      "declaration": {
+        "file": null,
+        "line": 5,
+        "column": 40,
+        "endLine": 5,
+        "endColumn": 44
+      },
+      "usage": "reference",
+      "bindingId": "[null,5,40]",
+      "inferredType": "Text",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 5,
+      "column": 52,
+      "endLine": 5,
+      "endColumn": 54,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 5,
+      "column": 55,
+      "endLine": 5,
+      "endColumn": 61,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 4,
+        "column": 21,
+        "endLine": 4,
+        "endColumn": 27
+      },
+      "usage": "reference",
+      "bindingId": "[null,4,21]",
+      "inferredType": "Text",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "punctuation",
+      "line": 5,
+      "column": 61,
+      "endLine": 5,
+      "endColumn": 62
+    },
+    {
+      "kind": "punctuation",
+      "line": 5,
+      "column": 62,
+      "endLine": 5,
+      "endColumn": 63
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 7,
+      "column": 1,
+      "endLine": 7,
+      "endColumn": 11,
+      "symbol": "checkpoint count:",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 7,
+      "column": 12,
+      "endLine": 7,
+      "endColumn": 17,
+      "symbol": "checkpoint count:",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 7,
+      "column": 17,
+      "endLine": 7,
+      "endColumn": 18,
+      "symbol": "checkpoint count:",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 7,
+      "column": 19,
+      "endLine": 7,
+      "endColumn": 25,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 19,
+        "endLine": 7,
+        "endColumn": 25
+      },
+      "usage": "declaration",
+      "bindingId": "[null,7,19]"
+    },
+    {
+      "kind": "punctuation",
+      "line": 7,
+      "column": 26,
+      "endLine": 7,
+      "endColumn": 27
+    },
+    {
+      "kind": "word",
+      "line": 7,
+      "column": 27,
+      "endLine": 7,
+      "endColumn": 31
+    },
+    {
+      "kind": "punctuation",
+      "line": 7,
+      "column": 31,
+      "endLine": 7,
+      "endColumn": 32
+    },
+    {
+      "kind": "operator",
+      "line": 7,
+      "column": 33,
+      "endLine": 7,
+      "endColumn": 35
+    },
+    {
+      "kind": "word",
+      "line": 7,
+      "column": 36,
+      "endLine": 7,
+      "endColumn": 42
+    },
+    {
+      "kind": "operator",
+      "line": 7,
+      "column": 43,
+      "endLine": 7,
+      "endColumn": 44
+    },
+    {
+      "kind": "word",
+      "line": 8,
+      "column": 3,
+      "endLine": 8,
+      "endColumn": 5,
+      "inferredType": "Number",
+      "typeRole": "expression"
+    },
+    {
+      "kind": "punctuation",
+      "line": 8,
+      "column": 6,
+      "endLine": 8,
+      "endColumn": 7
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 8,
+      "column": 7,
+      "endLine": 8,
+      "endColumn": 13,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 19,
+        "endLine": 7,
+        "endColumn": 25
+      },
+      "usage": "reference",
+      "bindingId": "[null,7,19]",
+      "inferredType": "Text",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 8,
+      "column": 14,
+      "endLine": 8,
+      "endColumn": 16,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "string",
+      "line": 8,
+      "column": 17,
+      "endLine": 8,
+      "endColumn": 20,
+      "inferredType": "Text",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 8,
+      "column": 20,
+      "endLine": 8,
+      "endColumn": 21
+    },
+    {
+      "kind": "word",
+      "line": 8,
+      "column": 22,
+      "endLine": 8,
+      "endColumn": 26
+    },
+    {
+      "kind": "number",
+      "line": 8,
+      "column": 27,
+      "endLine": 8,
+      "endColumn": 28,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "word",
+      "line": 9,
+      "column": 3,
+      "endLine": 9,
+      "endColumn": 7
+    },
+    {
+      "kind": "punctuation",
+      "line": 9,
+      "column": 8,
+      "endLine": 9,
+      "endColumn": 9
+    },
+    {
+      "kind": "word",
+      "line": 9,
+      "column": 9,
+      "endLine": 9,
+      "endColumn": 11,
+      "inferredType": "Number",
+      "typeRole": "expression"
+    },
+    {
+      "kind": "punctuation",
+      "line": 9,
+      "column": 12,
+      "endLine": 9,
+      "endColumn": 13
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 9,
+      "column": 13,
+      "endLine": 9,
+      "endColumn": 19,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 19,
+        "endLine": 7,
+        "endColumn": 25
+      },
+      "usage": "reference",
+      "bindingId": "[null,7,19]",
+      "inferredType": "Text",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 9,
+      "column": 20,
+      "endLine": 9,
+      "endColumn": 22,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "string",
+      "line": 9,
+      "column": 23,
+      "endLine": 9,
+      "endColumn": 27,
+      "inferredType": "Text",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 9,
+      "column": 27,
+      "endLine": 9,
+      "endColumn": 28
+    },
+    {
+      "kind": "word",
+      "line": 9,
+      "column": 29,
+      "endLine": 9,
+      "endColumn": 33
+    },
+    {
+      "kind": "number",
+      "line": 9,
+      "column": 34,
+      "endLine": 9,
+      "endColumn": 36,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "word",
+      "line": 10,
+      "column": 5,
+      "endLine": 10,
+      "endColumn": 9
+    },
+    {
+      "kind": "punctuation",
+      "line": 10,
+      "column": 10,
+      "endLine": 10,
+      "endColumn": 11
+    },
+    {
+      "kind": "word",
+      "line": 10,
+      "column": 11,
+      "endLine": 10,
+      "endColumn": 13,
+      "inferredType": "Number",
+      "typeRole": "expression"
+    },
+    {
+      "kind": "punctuation",
+      "line": 10,
+      "column": 14,
+      "endLine": 10,
+      "endColumn": 15
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 10,
+      "column": 15,
+      "endLine": 10,
+      "endColumn": 21,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 19,
+        "endLine": 7,
+        "endColumn": 25
+      },
+      "usage": "reference",
+      "bindingId": "[null,7,19]",
+      "inferredType": "Text",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 10,
+      "column": 22,
+      "endLine": 10,
+      "endColumn": 24,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "string",
+      "line": 10,
+      "column": 25,
+      "endLine": 10,
+      "endColumn": 32,
+      "inferredType": "Text",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 10,
+      "column": 32,
+      "endLine": 10,
+      "endColumn": 33
+    },
+    {
+      "kind": "word",
+      "line": 10,
+      "column": 34,
+      "endLine": 10,
+      "endColumn": 38
+    },
+    {
+      "kind": "number",
+      "line": 10,
+      "column": 39,
+      "endLine": 10,
+      "endColumn": 44,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "word",
+      "line": 10,
+      "column": 45,
+      "endLine": 10,
+      "endColumn": 49
+    },
+    {
+      "kind": "number",
+      "line": 10,
+      "column": 50,
+      "endLine": 10,
+      "endColumn": 53,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 10,
+      "column": 53,
+      "endLine": 10,
+      "endColumn": 54
+    },
+    {
+      "kind": "punctuation",
+      "line": 10,
+      "column": 54,
+      "endLine": 10,
+      "endColumn": 55
+    },
+    {
+      "kind": "punctuation",
+      "line": 10,
+      "column": 55,
+      "endLine": 10,
+      "endColumn": 56
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 12,
+      "column": 1,
+      "endLine": 12,
+      "endColumn": 11,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text, Number) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 12,
+      "column": 12,
+      "endLine": 12,
+      "endColumn": 17,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text, Number) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 12,
+      "column": 18,
+      "endLine": 12,
+      "endColumn": 23,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text, Number) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 12,
+      "column": 23,
+      "endLine": 12,
+      "endColumn": 24,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text, Number) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 12,
+      "column": 25,
+      "endLine": 12,
+      "endColumn": 31,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 25,
+        "endLine": 12,
+        "endColumn": 31
+      },
+      "usage": "declaration",
+      "bindingId": "[null,12,25]"
+    },
+    {
+      "kind": "punctuation",
+      "line": 12,
+      "column": 32,
+      "endLine": 12,
+      "endColumn": 33
+    },
+    {
+      "kind": "word",
+      "line": 12,
+      "column": 33,
+      "endLine": 12,
+      "endColumn": 37
+    },
+    {
+      "kind": "punctuation",
+      "line": 12,
+      "column": 37,
+      "endLine": 12,
+      "endColumn": 38
+    },
+    {
+      "kind": "punctuation",
+      "line": 12,
+      "column": 38,
+      "endLine": 12,
+      "endColumn": 39
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 12,
+      "column": 40,
+      "endLine": 12,
+      "endColumn": 48,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text, Number) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 12,
+      "column": 48,
+      "endLine": 12,
+      "endColumn": 49,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "(Text, Number) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 12,
+      "column": 50,
+      "endLine": 12,
+      "endColumn": 58,
+      "symbol": "elements",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 50,
+        "endLine": 12,
+        "endColumn": 58
+      },
+      "usage": "declaration",
+      "bindingId": "[null,12,50]"
+    },
+    {
+      "kind": "punctuation",
+      "line": 12,
+      "column": 59,
+      "endLine": 12,
+      "endColumn": 60
+    },
+    {
+      "kind": "word",
+      "line": 12,
+      "column": 60,
+      "endLine": 12,
+      "endColumn": 66
+    },
+    {
+      "kind": "punctuation",
+      "line": 12,
+      "column": 66,
+      "endLine": 12,
+      "endColumn": 67
+    },
+    {
+      "kind": "operator",
+      "line": 12,
+      "column": 68,
+      "endLine": 12,
+      "endColumn": 70
+    },
+    {
+      "kind": "word",
+      "line": 12,
+      "column": 71,
+      "endLine": 12,
+      "endColumn": 77
+    },
+    {
+      "kind": "operator",
+      "line": 12,
+      "column": 78,
+      "endLine": 12,
+      "endColumn": 79
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 13,
+      "column": 3,
+      "endLine": 13,
+      "endColumn": 11,
+      "symbol": "elements",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 50,
+        "endLine": 12,
+        "endColumn": 58
+      },
+      "usage": "reference",
+      "bindingId": "[null,12,50]",
+      "inferredType": "Number",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 13,
+      "column": 12,
+      "endLine": 13,
+      "endColumn": 13,
+      "inferredType": "Number",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "punctuation",
+      "line": 13,
+      "column": 14,
+      "endLine": 13,
+      "endColumn": 15
+    },
+    {
+      "kind": "punctuation",
+      "line": 13,
+      "column": 15,
+      "endLine": 13,
+      "endColumn": 16
+    },
+    {
+      "kind": "selector-declared",
+      "line": 13,
+      "column": 16,
+      "endLine": 13,
+      "endColumn": 26,
+      "symbol": "checkpoint count:",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 1
+      },
+      "usage": "call",
+      "inferredType": "Number",
+      "typeRole": "call-result"
+    },
+    {
+      "kind": "selector-declared",
+      "line": 13,
+      "column": 27,
+      "endLine": 13,
+      "endColumn": 32,
+      "symbol": "checkpoint count:",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 1
+      },
+      "usage": "call"
+    },
+    {
+      "kind": "selector-declared",
+      "line": 13,
+      "column": 32,
+      "endLine": 13,
+      "endColumn": 33,
+      "symbol": "checkpoint count:",
+      "declaration": {
+        "file": null,
+        "line": 7,
+        "column": 1
+      },
+      "usage": "call"
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 13,
+      "column": 34,
+      "endLine": 13,
+      "endColumn": 40,
+      "symbol": "choice",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 25,
+        "endLine": 12,
+        "endColumn": 31
+      },
+      "usage": "reference",
+      "bindingId": "[null,12,25]",
+      "inferredType": "Text",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "punctuation",
+      "line": 13,
+      "column": 40,
+      "endLine": 13,
+      "endColumn": 41
+    },
+    {
+      "kind": "operator",
+      "line": 13,
+      "column": 42,
+      "endLine": 13,
+      "endColumn": 43,
+      "inferredType": "Number",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "number",
+      "line": 13,
+      "column": 44,
+      "endLine": 13,
+      "endColumn": 45,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 13,
+      "column": 45,
+      "endLine": 13,
+      "endColumn": 46
+    },
+    {
+      "kind": "operator",
+      "line": 13,
+      "column": 47,
+      "endLine": 13,
+      "endColumn": 48,
+      "inferredType": "Number",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "number",
+      "line": 13,
+      "column": 49,
+      "endLine": 13,
+      "endColumn": 50,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 13,
+      "column": 50,
+      "endLine": 13,
+      "endColumn": 51
+    },
+    {
+      "kind": "comment",
+      "line": 15,
+      "column": 1,
+      "endLine": 15,
+      "endColumn": 68
+    },
+    {
+      "kind": "word",
+      "line": 16,
+      "column": 1,
+      "endLine": 16,
+      "endColumn": 11
+    },
+    {
+      "kind": "word",
+      "line": 16,
+      "column": 12,
+      "endLine": 16,
+      "endColumn": 18
+    },
+    {
+      "kind": "operator",
+      "line": 16,
+      "column": 19,
+      "endLine": 16,
+      "endColumn": 21
+    },
+    {
+      "kind": "punctuation",
+      "line": 16,
+      "column": 22,
+      "endLine": 16,
+      "endColumn": 23
+    },
+    {
+      "kind": "word",
+      "line": 16,
+      "column": 23,
+      "endLine": 16,
+      "endColumn": 31
+    },
+    {
+      "kind": "punctuation",
+      "line": 16,
+      "column": 31,
+      "endLine": 16,
+      "endColumn": 32
+    },
+    {
+      "kind": "word",
+      "line": 16,
+      "column": 33,
+      "endLine": 16,
+      "endColumn": 39
+    },
+    {
+      "kind": "punctuation",
+      "line": 16,
+      "column": 39,
+      "endLine": 16,
+      "endColumn": 40
+    },
+    {
+      "kind": "word",
+      "line": 16,
+      "column": 41,
+      "endLine": 16,
+      "endColumn": 49
+    },
+    {
+      "kind": "punctuation",
+      "line": 16,
+      "column": 49,
+      "endLine": 16,
+      "endColumn": 50
+    },
+    {
+      "kind": "word",
+      "line": 16,
+      "column": 51,
+      "endLine": 16,
+      "endColumn": 55
+    },
+    {
+      "kind": "punctuation",
+      "line": 16,
+      "column": 55,
+      "endLine": 16,
+      "endColumn": 56
+    },
+    {
+      "kind": "punctuation",
+      "line": 16,
+      "column": 56,
+      "endLine": 16,
+      "endColumn": 57
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 18,
+      "column": 1,
+      "endLine": 18,
+      "endColumn": 11,
+      "symbol": "checkpoint accepts config:",
+      "declaration": {
+        "file": null,
+        "line": 18,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "({elements: Number, versions: Text}) -> Boolean",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 18,
+      "column": 12,
+      "endLine": 18,
+      "endColumn": 19,
+      "symbol": "checkpoint accepts config:",
+      "declaration": {
+        "file": null,
+        "line": 18,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "({elements: Number, versions: Text}) -> Boolean",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 18,
+      "column": 20,
+      "endLine": 18,
+      "endColumn": 26,
+      "symbol": "checkpoint accepts config:",
+      "declaration": {
+        "file": null,
+        "line": 18,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "({elements: Number, versions: Text}) -> Boolean",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 18,
+      "column": 26,
+      "endLine": 18,
+      "endColumn": 27,
+      "symbol": "checkpoint accepts config:",
+      "declaration": {
+        "file": null,
+        "line": 18,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "({elements: Number, versions: Text}) -> Boolean",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 18,
+      "column": 28,
+      "endLine": 18,
+      "endColumn": 34,
+      "symbol": "config",
+      "declaration": {
+        "file": null,
+        "line": 18,
+        "column": 28,
+        "endLine": 18,
+        "endColumn": 34
+      },
+      "usage": "declaration",
+      "bindingId": "[null,18,28]"
+    },
+    {
+      "kind": "punctuation",
+      "line": 18,
+      "column": 35,
+      "endLine": 18,
+      "endColumn": 36
+    },
+    {
+      "kind": "word",
+      "line": 18,
+      "column": 36,
+      "endLine": 18,
+      "endColumn": 46
+    },
+    {
+      "kind": "word",
+      "line": 18,
+      "column": 47,
+      "endLine": 18,
+      "endColumn": 53
+    },
+    {
+      "kind": "punctuation",
+      "line": 18,
+      "column": 53,
+      "endLine": 18,
+      "endColumn": 54
+    },
+    {
+      "kind": "operator",
+      "line": 18,
+      "column": 55,
+      "endLine": 18,
+      "endColumn": 57
+    },
+    {
+      "kind": "word",
+      "line": 18,
+      "column": 58,
+      "endLine": 18,
+      "endColumn": 65
+    },
+    {
+      "kind": "operator",
+      "line": 18,
+      "column": 66,
+      "endLine": 18,
+      "endColumn": 67
+    },
+    {
+      "kind": "punctuation",
+      "line": 19,
+      "column": 3,
+      "endLine": 19,
+      "endColumn": 4
+    },
+    {
+      "kind": "punctuation",
+      "line": 19,
+      "column": 4,
+      "endLine": 19,
+      "endColumn": 5
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 19,
+      "column": 5,
+      "endLine": 19,
+      "endColumn": 11,
+      "symbol": "config",
+      "declaration": {
+        "file": null,
+        "line": 18,
+        "column": 28,
+        "endLine": 18,
+        "endColumn": 34
+      },
+      "usage": "reference",
+      "bindingId": "[null,18,28]",
+      "inferredType": "{elements: Number, versions: Text}",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 19,
+      "column": 12,
+      "endLine": 19,
+      "endColumn": 13
+    },
+    {
+      "kind": "word",
+      "line": 19,
+      "column": 14,
+      "endLine": 19,
+      "endColumn": 22,
+      "inferredType": "Number",
+      "typeRole": "field"
+    },
+    {
+      "kind": "punctuation",
+      "line": 19,
+      "column": 22,
+      "endLine": 19,
+      "endColumn": 23
+    },
+    {
+      "kind": "operator",
+      "line": 19,
+      "column": 24,
+      "endLine": 19,
+      "endColumn": 26,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "number",
+      "line": 19,
+      "column": 27,
+      "endLine": 19,
+      "endColumn": 28,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 19,
+      "column": 28,
+      "endLine": 19,
+      "endColumn": 29
+    },
+    {
+      "kind": "operator",
+      "line": 19,
+      "column": 30,
+      "endLine": 19,
+      "endColumn": 33,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "punctuation",
+      "line": 19,
+      "column": 34,
+      "endLine": 19,
+      "endColumn": 35
+    },
+    {
+      "kind": "punctuation",
+      "line": 19,
+      "column": 35,
+      "endLine": 19,
+      "endColumn": 36
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 19,
+      "column": 36,
+      "endLine": 19,
+      "endColumn": 42,
+      "symbol": "config",
+      "declaration": {
+        "file": null,
+        "line": 18,
+        "column": 28,
+        "endLine": 18,
+        "endColumn": 34
+      },
+      "usage": "reference",
+      "bindingId": "[null,18,28]",
+      "inferredType": "{elements: Number, versions: Text}",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 19,
+      "column": 43,
+      "endLine": 19,
+      "endColumn": 44
+    },
+    {
+      "kind": "word",
+      "line": 19,
+      "column": 45,
+      "endLine": 19,
+      "endColumn": 53,
+      "inferredType": "Number",
+      "typeRole": "field"
+    },
+    {
+      "kind": "punctuation",
+      "line": 19,
+      "column": 53,
+      "endLine": 19,
+      "endColumn": 54
+    },
+    {
+      "kind": "operator",
+      "line": 19,
+      "column": 55,
+      "endLine": 19,
+      "endColumn": 57,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "number",
+      "line": 19,
+      "column": 58,
+      "endLine": 19,
+      "endColumn": 64,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 19,
+      "column": 64,
+      "endLine": 19,
+      "endColumn": 65
+    },
+    {
+      "kind": "operator",
+      "line": 19,
+      "column": 66,
+      "endLine": 19,
+      "endColumn": 69,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 3,
+      "endLine": 20,
+      "endColumn": 4
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 4,
+      "endLine": 20,
+      "endColumn": 5
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 5,
+      "endLine": 20,
+      "endColumn": 6
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 20,
+      "column": 6,
+      "endLine": 20,
+      "endColumn": 12,
+      "symbol": "config",
+      "declaration": {
+        "file": null,
+        "line": 18,
+        "column": 28,
+        "endLine": 18,
+        "endColumn": 34
+      },
+      "usage": "reference",
+      "bindingId": "[null,18,28]",
+      "inferredType": "{elements: Number, versions: Text}",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 20,
+      "column": 13,
+      "endLine": 20,
+      "endColumn": 14
+    },
+    {
+      "kind": "word",
+      "line": 20,
+      "column": 15,
+      "endLine": 20,
+      "endColumn": 23,
+      "inferredType": "Number",
+      "typeRole": "field"
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 23,
+      "endLine": 20,
+      "endColumn": 24
+    },
+    {
+      "kind": "operator",
+      "line": 20,
+      "column": 25,
+      "endLine": 20,
+      "endColumn": 26,
+      "inferredType": "Number",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "number",
+      "line": 20,
+      "column": 27,
+      "endLine": 20,
+      "endColumn": 28,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 28,
+      "endLine": 20,
+      "endColumn": 29
+    },
+    {
+      "kind": "operator",
+      "line": 20,
+      "column": 30,
+      "endLine": 20,
+      "endColumn": 32,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "number",
+      "line": 20,
+      "column": 33,
+      "endLine": 20,
+      "endColumn": 34,
+      "inferredType": "Number",
+      "typeRole": "literal"
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 34,
+      "endLine": 20,
+      "endColumn": 35
+    },
+    {
+      "kind": "operator",
+      "line": 20,
+      "column": 36,
+      "endLine": 20,
+      "endColumn": 39,
+      "inferredType": "Boolean",
+      "typeRole": "binary-result"
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 40,
+      "endLine": 20,
+      "endColumn": 41
+    },
+    {
+      "kind": "selector-declared",
+      "line": 20,
+      "column": 41,
+      "endLine": 20,
+      "endColumn": 51,
+      "symbol": "checkpoint accepts:",
+      "declaration": {
+        "file": null,
+        "line": 4,
+        "column": 1
+      },
+      "usage": "call",
+      "inferredType": "Boolean",
+      "typeRole": "call-result"
+    },
+    {
+      "kind": "selector-declared",
+      "line": 20,
+      "column": 52,
+      "endLine": 20,
+      "endColumn": 59,
+      "symbol": "checkpoint accepts:",
+      "declaration": {
+        "file": null,
+        "line": 4,
+        "column": 1
+      },
+      "usage": "call"
+    },
+    {
+      "kind": "selector-declared",
+      "line": 20,
+      "column": 59,
+      "endLine": 20,
+      "endColumn": 60,
+      "symbol": "checkpoint accepts:",
+      "declaration": {
+        "file": null,
+        "line": 4,
+        "column": 1
+      },
+      "usage": "call"
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 61,
+      "endLine": 20,
+      "endColumn": 62
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 20,
+      "column": 62,
+      "endLine": 20,
+      "endColumn": 68,
+      "symbol": "config",
+      "declaration": {
+        "file": null,
+        "line": 18,
+        "column": 28,
+        "endLine": 18,
+        "endColumn": 34
+      },
+      "usage": "reference",
+      "bindingId": "[null,18,28]",
+      "inferredType": "{elements: Number, versions: Text}",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 20,
+      "column": 69,
+      "endLine": 20,
+      "endColumn": 70
+    },
+    {
+      "kind": "word",
+      "line": 20,
+      "column": 71,
+      "endLine": 20,
+      "endColumn": 79,
+      "inferredType": "Text",
+      "typeRole": "field"
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 79,
+      "endLine": 20,
+      "endColumn": 80
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 80,
+      "endLine": 20,
+      "endColumn": 81
+    },
+    {
+      "kind": "punctuation",
+      "line": 20,
+      "column": 81,
+      "endLine": 20,
+      "endColumn": 82
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 22,
+      "column": 1,
+      "endLine": 22,
+      "endColumn": 11,
+      "symbol": "checkpoint config slots:",
+      "declaration": {
+        "file": null,
+        "line": 22,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "({elements: Number, versions: Text}) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 22,
+      "column": 12,
+      "endLine": 22,
+      "endColumn": 18,
+      "symbol": "checkpoint config slots:",
+      "declaration": {
+        "file": null,
+        "line": 22,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "({elements: Number, versions: Text}) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 22,
+      "column": 19,
+      "endLine": 22,
+      "endColumn": 24,
+      "symbol": "checkpoint config slots:",
+      "declaration": {
+        "file": null,
+        "line": 22,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "({elements: Number, versions: Text}) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "selector-declaration",
+      "line": 22,
+      "column": 24,
+      "endLine": 22,
+      "endColumn": 25,
+      "symbol": "checkpoint config slots:",
+      "declaration": {
+        "file": null,
+        "line": 22,
+        "column": 1
+      },
+      "usage": "declaration",
+      "inferredType": "({elements: Number, versions: Text}) -> Number",
+      "typeRole": "declaration"
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 22,
+      "column": 26,
+      "endLine": 22,
+      "endColumn": 32,
+      "symbol": "config",
+      "declaration": {
+        "file": null,
+        "line": 22,
+        "column": 26,
+        "endLine": 22,
+        "endColumn": 32
+      },
+      "usage": "declaration",
+      "bindingId": "[null,22,26]"
+    },
+    {
+      "kind": "punctuation",
+      "line": 22,
+      "column": 33,
+      "endLine": 22,
+      "endColumn": 34
+    },
+    {
+      "kind": "word",
+      "line": 22,
+      "column": 34,
+      "endLine": 22,
+      "endColumn": 44
+    },
+    {
+      "kind": "word",
+      "line": 22,
+      "column": 45,
+      "endLine": 22,
+      "endColumn": 51
+    },
+    {
+      "kind": "punctuation",
+      "line": 22,
+      "column": 51,
+      "endLine": 22,
+      "endColumn": 52
+    },
+    {
+      "kind": "operator",
+      "line": 22,
+      "column": 53,
+      "endLine": 22,
+      "endColumn": 55
+    },
+    {
+      "kind": "word",
+      "line": 22,
+      "column": 56,
+      "endLine": 22,
+      "endColumn": 62
+    },
+    {
+      "kind": "operator",
+      "line": 22,
+      "column": 63,
+      "endLine": 22,
+      "endColumn": 64
+    },
+    {
+      "kind": "selector-declared",
+      "line": 23,
+      "column": 3,
+      "endLine": 23,
+      "endColumn": 13,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "call",
+      "inferredType": "Number",
+      "typeRole": "call-result"
+    },
+    {
+      "kind": "selector-declared",
+      "line": 23,
+      "column": 14,
+      "endLine": 23,
+      "endColumn": 19,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "call"
+    },
+    {
+      "kind": "selector-declared",
+      "line": 23,
+      "column": 20,
+      "endLine": 23,
+      "endColumn": 25,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "call"
+    },
+    {
+      "kind": "selector-declared",
+      "line": 23,
+      "column": 25,
+      "endLine": 23,
+      "endColumn": 26,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "call"
+    },
+    {
+      "kind": "punctuation",
+      "line": 23,
+      "column": 27,
+      "endLine": 23,
+      "endColumn": 28
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 23,
+      "column": 28,
+      "endLine": 23,
+      "endColumn": 34,
+      "symbol": "config",
+      "declaration": {
+        "file": null,
+        "line": 22,
+        "column": 26,
+        "endLine": 22,
+        "endColumn": 32
+      },
+      "usage": "reference",
+      "bindingId": "[null,22,26]",
+      "inferredType": "{elements: Number, versions: Text}",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 23,
+      "column": 35,
+      "endLine": 23,
+      "endColumn": 36
+    },
+    {
+      "kind": "word",
+      "line": 23,
+      "column": 37,
+      "endLine": 23,
+      "endColumn": 45,
+      "inferredType": "Text",
+      "typeRole": "field"
+    },
+    {
+      "kind": "punctuation",
+      "line": 23,
+      "column": 45,
+      "endLine": 23,
+      "endColumn": 46
+    },
+    {
+      "kind": "punctuation",
+      "line": 23,
+      "column": 46,
+      "endLine": 23,
+      "endColumn": 47
+    },
+    {
+      "kind": "selector-declared",
+      "line": 23,
+      "column": 48,
+      "endLine": 23,
+      "endColumn": 56,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "call"
+    },
+    {
+      "kind": "selector-declared",
+      "line": 23,
+      "column": 56,
+      "endLine": 23,
+      "endColumn": 57,
+      "symbol": "checkpoint model slots:elements:",
+      "declaration": {
+        "file": null,
+        "line": 12,
+        "column": 1
+      },
+      "usage": "call"
+    },
+    {
+      "kind": "punctuation",
+      "line": 23,
+      "column": 58,
+      "endLine": 23,
+      "endColumn": 59
+    },
+    {
+      "kind": "binding-parameter",
+      "line": 23,
+      "column": 59,
+      "endLine": 23,
+      "endColumn": 65,
+      "symbol": "config",
+      "declaration": {
+        "file": null,
+        "line": 22,
+        "column": 26,
+        "endLine": 22,
+        "endColumn": 32
+      },
+      "usage": "reference",
+      "bindingId": "[null,22,26]",
+      "inferredType": "{elements: Number, versions: Text}",
+      "typeRole": "reference"
+    },
+    {
+      "kind": "operator",
+      "line": 23,
+      "column": 66,
+      "endLine": 23,
+      "endColumn": 67
+    },
+    {
+      "kind": "word",
+      "line": 23,
+      "column": 68,
+      "endLine": 23,
+      "endColumn": 76,
+      "inferredType": "Number",
+      "typeRole": "field"
+    },
+    {
+      "kind": "punctuation",
+      "line": 23,
+      "column": 76,
+      "endLine": 23,
+      "endColumn": 77
+    },
+    {
+      "kind": "punctuation",
+      "line": 23,
+      "column": 77,
+      "endLine": 23,
+      "endColumn": 78
+    }
+  ]
+}
