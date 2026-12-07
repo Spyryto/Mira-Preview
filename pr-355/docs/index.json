@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "lingua": "it",
+  "titolo": "Mira · Documentazione centrale",
+  "sezioni": [
+    {
+      "id": "applications",
+      "titolo": "Costruire una applicazione full-stack",
+      "url": "applications/",
+      "dati": "applications/data.json",
+      "descrizione": "Guida progressiva con sette sorgenti reali, GUI checked, RPC, SQLite, transazioni e laboratorio locale."
+    },
+    {
+      "id": "externs",
+      "titolo": "Native extern — interoperabilità statica",
+      "url": "externs/",
+      "dati": "externs/data.json",
+      "descrizione": "Firme Mira, espressioni e corpi nativi; confine di fiducia esplicito."
+    },
+    {
+      "id": "soil",
+      "titolo": "Mira Soil — libreria fondamentale",
+      "url": "soil/",
+      "dati": "soil/data.json",
+      "descrizione": "Architettura, Text, Storage, migrazioni e misure dei sorgenti."
+    },
+    {
+      "id": "knowledge",
+      "titolo": "Knowledge Graph — esplora le relazioni",
+      "url": "knowledge/",
+      "dati": "knowledge/graph.json",
+      "descrizione": "Grafo tipizzato in Mira: versioni, PR, questioni, ere, diramazioni, roadmap, percorsi, passi, file, simboli, occorrenze e feature."
+    },
+    {
+      "id": "usage",
+      "titolo": "Usage Index — utilizzi reali",
+      "url": "usage/",
+      "dati": "usage/data.json",
+      "descrizione": "Riferimenti risolti dal compilatore nel catalogo e nei programmi reali, con posizioni e contesto sorgente."
+    },
+    {
+      "id": "evolution",
+      "titolo": "Atlante dell’evoluzione",
+      "url": "evolution/",
+      "dati": "evolution/data.json",
+      "grafo": "evolution/tree.json",
+      "descrizione": "Versioni, diramazioni, decisioni e roadmap dal primo commit."
+    },
+    {
+      "id": "journeys",
+      "titolo": "Percorsi di sviluppo",
+      "url": "journeys/",
+      "dati": "journeys/data.json",
+      "descrizione": "Storia progettuale a corsie: PR reali, passi ipotizzati senza data e ritorni al tronco."
+    }
+  ]
+}
