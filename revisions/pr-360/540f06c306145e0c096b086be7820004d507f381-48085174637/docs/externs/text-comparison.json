@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "scope": "Checked Text contract; same Mira app for host and extern, handwritten equivalent native reference; bytes exclude external adapters; mixed Text call (8 operations), no timing gates",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "revision": "3ceea974f50a0510690b57ab7c9b17d74a4782ed",
+    "runId": "48085174637",
+    "php": "8.3.37"
+  },
+  "warmups": 2,
+  "samples": 7,
+  "iterations": 10000,
+  "compositionComparison": {
+    "status": "measured",
+    "ref": "89b654b8c3ac4ac5b009a8f797a757dbfad4acd3"
+  },
+  "nativeInlineComparison": {
+    "status": "measured",
+    "ref": "6b10a575a7c9375f58e2038cb5823464818242d9"
+  },
+  "builtinComparison": {
+    "status": "measured",
+    "ref": "461b160a0646e8a40930a277c281a64da71c3945"
+  },
+  "legacyAdapterBytes": {
+    "js": 1470,
+    "php": 1856
+  },
+  "targets": {
+    "js": {
+      "legacy": {
+        "bytes": 1378,
+        "medianNs": 1328,
+        "samplesNs": [
+          1583.9802,
+          1338.6473,
+          1328.1698,
+          1290.4248,
+          1339.3734,
+          1299.8768,
+          1240.663
+        ],
+        "totalBytes": 2848,
+        "relativeToNative": 0.9977460555972952,
+        "callsPerSecond": 753012
+      },
+      "extern": {
+        "bytes": 5500,
+        "medianNs": 1310,
+        "samplesNs": [
+          1513.1962,
+          1323.3116,
+          1310.2723,
+          1268.6155,
+          1328.1397,
+          1282.6673,
+          1260.5054
+        ],
+        "totalBytes": 5500,
+        "relativeToNative": 0.9842223891810669,
+        "callsPerSecond": 763359,
+        "timeSavedPercent": 1.3554216867469826,
+        "speedup": 1.0137404580152671,
+        "builtinWrappers": [
+          "raw contains",
+          "raw starts",
+          "raw ends",
+          "raw characters"
+        ],
+        "rawBytesWrapper": true,
+        "compositionWrappers": []
+      },
+      "native": {
+        "bytes": 1111,
+        "medianNs": 1331,
+        "samplesNs": [
+          1372.14,
+          1368.7169,
+          1334.1366,
+          1331.1312,
+          1270.1988,
+          1256.0859,
+          1286.8345
+        ],
+        "totalBytes": 1111,
+        "relativeToNative": 1,
+        "callsPerSecond": 751315
+      },
+      "externBeforeComposition": {
+        "bytes": 5968,
+        "medianNs": 1354,
+        "samplesNs": [
+          1360.9374,
+          1353.935,
+          1386.299,
+          1387.4467,
+          1334.1857,
+          1265.2404,
+          1338.7525
+        ],
+        "totalBytes": 5968,
+        "relativeToNative": 1.0172802404207364,
+        "callsPerSecond": 738552,
+        "compositionWrappers": [
+          "code points",
+          "characters of",
+          "utf8 bytes"
+        ]
+      },
+      "externBeforeNative": {
+        "bytes": 5500,
+        "medianNs": 1376,
+        "samplesNs": [
+          1378.1309,
+          1384.4252,
+          1387.0471,
+          1362.001,
+          1376.4254,
+          1341.843,
+          1367.394
+        ],
+        "totalBytes": 5500,
+        "relativeToNative": 1.033809166040571,
+        "callsPerSecond": 726744,
+        "rawBytesWrapper": true
+      },
+      "externBeforeBuiltins": {
+        "bytes": 5500,
+        "medianNs": 1366,
+        "samplesNs": [
+          1549.5341,
+          1411.4633,
+          1410.2966,
+          1292.8114,
+          1361.8298,
+          1366.4476,
+          1314.6958
+        ],
+        "totalBytes": 5500,
+        "relativeToNative": 1.0262960180315552,
+        "callsPerSecond": 732064,
+        "builtinWrappers": [
+          "raw contains",
+          "raw starts",
+          "raw ends",
+          "raw characters"
+        ]
+      }
+    },
+    "php": {
+      "legacy": {
+        "bytes": 1571,
+        "medianNs": 17439,
+        "samplesNs": [
+          17436.6311,
+          17319.8088,
+          17887.3969,
+          17662.0808,
+          17757.4493,
+          17324.5402,
+          17438.7512
+        ],
+        "totalBytes": 3427,
+        "relativeToNative": 1.4746321664129882,
+        "callsPerSecond": 57343
+      },
+      "extern": {
+        "bytes": 4495,
+        "medianNs": 10537,
+        "samplesNs": [
+          10695.918,
+          10601.3357,
+          10446.5758,
+          10938.4092,
+          10489.3622,
+          10458.8871,
+          10537.4459
+        ],
+        "totalBytes": 4495,
+        "relativeToNative": 0.8910028750211398,
+        "callsPerSecond": 94904,
+        "timeSavedPercent": 39.57795745168874,
+        "speedup": 1.6550251494732846,
+        "builtinWrappers": [],
+        "rawBytesWrapper": false,
+        "compositionWrappers": []
+      },
+      "native": {
+        "bytes": 1492,
+        "medianNs": 11826,
+        "samplesNs": [
+          11909.1914,
+          11708.8713,
+          11684.1857,
+          12051.9937,
+          11826.4172,
+          11573.1896,
+          12024.7689
+        ],
+        "totalBytes": 1492,
+        "relativeToNative": 1,
+        "callsPerSecond": 84559
+      },
+      "externBeforeComposition": {
+        "bytes": 6257,
+        "medianNs": 12372,
+        "samplesNs": [
+          12314.4064,
+          12598.2213,
+          12341.7609,
+          12507.96,
+          12371.9563,
+          12340.9736,
+          12564.7615
+        ],
+        "totalBytes": 6257,
+        "relativeToNative": 1.0461694571283613,
+        "callsPerSecond": 80828,
+        "compositionWrappers": [
+          "code points",
+          "characters of",
+          "utf8 bytes"
+        ]
+      },
+      "externBeforeNative": {
+        "bytes": 5783,
+        "medianNs": 11843,
+        "samplesNs": [
+          11447.2462,
+          11848.7528,
+          11842.6237,
+          11550.7223,
+          12106.3313,
+          11901.392,
+          11574.8359
+        ],
+        "totalBytes": 5783,
+        "relativeToNative": 1.0014375105699307,
+        "callsPerSecond": 84438,
+        "rawBytesWrapper": true
+      },
+      "externBeforeBuiltins": {
+        "bytes": 5414,
+        "medianNs": 11335,
+        "samplesNs": [
+          11147.015,
+          11368.2892,
+          11208.9384,
+          11335.0975,
+          11378.8585,
+          11475.1462,
+          11181.4015
+        ],
+        "totalBytes": 5414,
+        "relativeToNative": 0.9584813123625909,
+        "callsPerSecond": 88222,
+        "builtinWrappers": [
+          "raw contains",
+          "raw starts",
+          "raw ends",
+          "raw characters"
+        ]
+      }
+    }
+  }
+}
