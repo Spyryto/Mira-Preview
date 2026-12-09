@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "status": "measured",
+  "scope": "Validation only; same compiler-derived schema and in-memory values, no parsing, serialization, wire conversion or I/O in timed region; no timing gates",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "revision": "61edc8dd4aec69f6a4aa42d5bcc17efb03e59e6f",
+    "runId": "48275822495",
+    "php": "8.3.37"
+  },
+  "warmups": 2,
+  "samples": 7,
+  "schema": {
+    "kind": "Record",
+    "fields": [
+      {
+        "name": "hours",
+        "type": {
+          "kind": "Number"
+        }
+      },
+      {
+        "name": "name",
+        "type": {
+          "kind": "Text"
+        }
+      },
+      {
+        "name": "paid",
+        "type": {
+          "kind": "Boolean"
+        }
+      },
+      {
+        "name": "tags",
+        "type": {
+          "kind": "List",
+          "item": {
+            "kind": "Text"
+          }
+        }
+      }
+    ],
+    "tail": null
+  },
+  "generated": {
+    "jsBytes": 943,
+    "phpBytes": 1048,
+    "nodes": 5
+  },
+  "workloads": [
+    {
+      "id": "small",
+      "label": "Lezione valida",
+      "iterations": 20000,
+      "expected": true
+    },
+    {
+      "id": "invalid",
+      "label": "Lezione non valida (hours Text)",
+      "iterations": 20000,
+      "expected": false
+    },
+    {
+      "id": "large",
+      "label": "Lezione con 256 tag",
+      "iterations": 1500,
+      "expected": true
+    }
+  ],
+  "targets": {
+    "js": {
+      "small": {
+        "interpreted": {
+          "medianNs": 326,
+          "samplesNs": [
+            522.45785,
+            325.2422,
+            324.9908,
+            326.22915,
+            325.71445,
+            326.2417,
+            322.4224
+          ]
+        },
+        "specialized": {
+          "medianNs": 161,
+          "samplesNs": [
+            325.9077,
+            207.8818,
+            161.2543,
+            160.76655,
+            158.79555,
+            157.8081,
+            157.2462
+          ]
+        }
+      },
+      "invalid": {
+        "interpreted": {
+          "medianNs": 87,
+          "samplesNs": [
+            98.66115,
+            84.55585,
+            84.91535,
+            82.9274,
+            92.2184,
+            87.21585,
+            88.1638
+          ]
+        },
+        "specialized": {
+          "medianNs": 39,
+          "samplesNs": [
+            41.013,
+            37.5167,
+            37.74355,
+            39.9123,
+            40.8843,
+            38.9644,
+            37.7035
+          ]
+        }
+      },
+      "large": {
+        "interpreted": {
+          "medianNs": 7379,
+          "samplesNs": [
+            7328.292666666666,
+            7379.656666666667,
+            7368.973333333333,
+            7395.213333333333,
+            7367.998666666666,
+            7463.4293333333335,
+            7379.022
+          ]
+        },
+        "specialized": {
+          "medianNs": 5449,
+          "samplesNs": [
+            5426.0633333333335,
+            5459.053333333333,
+            5459.6466666666665,
+            5459.28,
+            5410.6866666666665,
+            5448.517333333333,
+            5442.768
+          ]
+        }
+      }
+    },
+    "php": {
+      "small": {
+        "interpreted": {
+          "medianNs": 6844,
+          "samplesNs": [
+            6832.4181,
+            6774.57425,
+            6755.31215,
+            6844.0001,
+            6867.6748,
+            6941.2079,
+            6889.9538
+          ]
+        },
+        "specialized": {
+          "medianNs": 3202,
+          "samplesNs": [
+            3162.5187,
+            3163.5257,
+            3205.7515,
+            3185.74025,
+            3234.61705,
+            3202.28275,
+            3226.63525
+          ]
+        }
+      },
+      "invalid": {
+        "interpreted": {
+          "medianNs": 2110,
+          "samplesNs": [
+            2098.715,
+            2090.5797,
+            2096.95335,
+            2119.72175,
+            2123.17195,
+            2111.7487,
+            2110.38965
+          ]
+        },
+        "specialized": {
+          "medianNs": 793,
+          "samplesNs": [
+            791.59995,
+            792.976,
+            804.30665,
+            796.57945,
+            808.2536,
+            791.10715,
+            775.3238
+          ]
+        }
+      },
+      "large": {
+        "interpreted": {
+          "medianNs": 151695,
+          "samplesNs": [
+            148935.46866666665,
+            151695.1,
+            150199.99266666666,
+            151748.60733333332,
+            155896.56333333332,
+            150702.84,
+            152529.80733333333
+          ]
+        },
+        "specialized": {
+          "medianNs": 120675,
+          "samplesNs": [
+            120674.688,
+            120812.764,
+            120025.46066666667,
+            120101.59533333333,
+            135840.30933333334,
+            120547.102,
+            125780.512
+          ]
+        }
+      }
+    }
+  },
+  "codecComparison": {
+    "scope": "Fallible host codec calls, parsing and serialization included, no Mira dispatch or I/O; same binding, optional generated validator only",
+    "workloads": [
+      {
+        "id": "roundtripSmall",
+        "label": "Roundtrip lezione",
+        "iterations": 5000,
+        "mode": "roundtrip",
+        "success": true
+      },
+      {
+        "id": "roundtripLarge",
+        "label": "Roundtrip 256 tag",
+        "iterations": 400,
+        "mode": "roundtrip",
+        "success": true
+      },
+      {
+        "id": "invalidDecode",
+        "label": "Decodifica non valida",
+        "iterations": 5000,
+        "mode": "decode",
+        "success": false
+      },
+      {
+        "id": "invalidEncode",
+        "label": "Codifica non valida",
+        "iterations": 5000,
+        "mode": "encode",
+        "success": false
+      }
+    ],
+    "targets": {
+      "js": {
+        "roundtripSmall": {
+          "interpreted": {
+            "medianNs": 3713,
+            "samplesNs": [
+              3756.0824,
+              3819.985,
+              3713.434,
+              3670.2928,
+              3718.682,
+              3628.5416,
+              3563.5472
+            ]
+          },
+          "specialized": {
+            "medianNs": 3157,
+            "samplesNs": [
+              3141.0788,
+              3273.9516,
+              3151.7728,
+              3156.9848,
+              3288.3934,
+              3223.5414,
+              3125.421
+            ]
+          }
+        },
+        "roundtripLarge": {
+          "interpreted": {
+            "medianNs": 42584,
+            "samplesNs": [
+              42105.68,
+              42376.865,
+              43237.065,
+              41860.3325,
+              42724.265,
+              42675.24,
+              42584.28
+            ]
+          },
+          "specialized": {
+            "medianNs": 38919,
+            "samplesNs": [
+              38979.955,
+              38833.31,
+              40941.9975,
+              40247.9975,
+              38919.1875,
+              38564.9275,
+              38872.6175
+            ]
+          }
+        },
+        "invalidDecode": {
+          "interpreted": {
+            "medianNs": 6740,
+            "samplesNs": [
+              6843.48,
+              6724.5222,
+              7004.3932,
+              6878.1884,
+              6730.7736,
+              6715.7148,
+              6740.4462
+            ]
+          },
+          "specialized": {
+            "medianNs": 6744,
+            "samplesNs": [
+              6753.2656,
+              6647.68,
+              6885.167,
+              6744.0658,
+              6634.0012,
+              6670.7748,
+              6761.3818
+            ]
+          }
+        },
+        "invalidEncode": {
+          "interpreted": {
+            "medianNs": 4180,
+            "samplesNs": [
+              5363.138,
+              5581.8466,
+              6401.1652,
+              4052.102,
+              4043.6072,
+              4179.875,
+              4134.1358
+            ]
+          },
+          "specialized": {
+            "medianNs": 4160,
+            "samplesNs": [
+              5378.2108,
+              5472.333,
+              5565.0152,
+              4137.0824,
+              3903.8378,
+              4020.402,
+              4159.6304
+            ]
+          }
+        }
+      },
+      "php": {
+        "roundtripSmall": {
+          "interpreted": {
+            "medianNs": 28321,
+            "samplesNs": [
+              28013.053,
+              34823.122,
+              28018.187,
+              28011.8432,
+              29141.9934,
+              28454.1998,
+              28320.8502
+            ]
+          },
+          "specialized": {
+            "medianNs": 21095,
+            "samplesNs": [
+              20468.7786,
+              23434.5552,
+              20602.8854,
+              21094.7708,
+              21245.8732,
+              21116.688,
+              20920.88
+            ]
+          }
+        },
+        "roundtripLarge": {
+          "interpreted": {
+            "medianNs": 608941,
+            "samplesNs": [
+              608940.8275,
+              606662.025,
+              605275.355,
+              604319.9125,
+              609015.3275,
+              613006.205,
+              610169.7725
+            ]
+          },
+          "specialized": {
+            "medianNs": 540382,
+            "samplesNs": [
+              540381.6475,
+              539315.1875,
+              539141.2025,
+              538001.93,
+              542048.3925,
+              547207.26,
+              542036.9775
+            ]
+          }
+        },
+        "invalidDecode": {
+          "interpreted": {
+            "medianNs": 8728,
+            "samplesNs": [
+              8725.818,
+              8727.907,
+              8712.2114,
+              8725.3734,
+              10785.3264,
+              8809.6946,
+              8743.8672
+            ]
+          },
+          "specialized": {
+            "medianNs": 7560,
+            "samplesNs": [
+              7559.843,
+              7560.1236,
+              7561.4074,
+              7541.6316,
+              7483.3716,
+              7587.9254,
+              7812.2304
+            ]
+          }
+        },
+        "invalidEncode": {
+          "interpreted": {
+            "medianNs": 3574,
+            "samplesNs": [
+              3592.3394,
+              3573.9054,
+              3671.615,
+              3527.6194,
+              3515.9738,
+              3649.7158,
+              3570.7688
+            ]
+          },
+          "specialized": {
+            "medianNs": 2438,
+            "samplesNs": [
+              2431.3678,
+              2395.8784,
+              2437.6032,
+              2432.76,
+              2453.5514,
+              2496.8088,
+              2664.7122
+            ]
+          }
+        }
+      }
+    },
+    "bundleBytes": {
+      "js": 1205,
+      "php": 2040
+    }
+  }
+}
