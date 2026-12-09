@@ -1,0 +1,1707 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "scripts/build-studio.mjs",
+      "title": "build-studio.mjs",
+      "path": "scripts/build-studio.mjs",
+      "group": "Tooling",
+      "language": "JavaScript",
+      "lines": 376,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/scripts/build-studio.mjs"
+    },
+    {
+      "id": "scripts/generate-atlas.mjs",
+      "title": "generate-atlas.mjs",
+      "path": "scripts/generate-atlas.mjs",
+      "group": "Tooling",
+      "language": "JavaScript",
+      "lines": 140,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/scripts/generate-atlas.mjs"
+    },
+    {
+      "id": "scripts/generate-documentation-origin.mjs",
+      "title": "generate-documentation-origin.mjs",
+      "path": "scripts/generate-documentation-origin.mjs",
+      "group": "Tooling",
+      "language": "JavaScript",
+      "lines": 195,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/scripts/generate-documentation-origin.mjs"
+    },
+    {
+      "id": "scripts/generate-reference.mjs",
+      "title": "generate-reference.mjs",
+      "path": "scripts/generate-reference.mjs",
+      "group": "Tooling",
+      "language": "JavaScript",
+      "lines": 341,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/scripts/generate-reference.mjs"
+    },
+    {
+      "id": "mira.Benchmark",
+      "title": "Benchmark.hx",
+      "path": "src/mira/Benchmark.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 64,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/Benchmark.hx"
+    },
+    {
+      "id": "mira.CompileProfile",
+      "title": "CompileProfile.hx",
+      "path": "src/mira/CompileProfile.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 29,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/CompileProfile.hx"
+    },
+    {
+      "id": "mira.Compiler",
+      "title": "Compiler.hx",
+      "path": "src/mira/Compiler.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 188,
+      "imports": [
+        "mira.emit.JsEmitter",
+        "mira.emit.PhpEmitter",
+        "mira.emit.SourceLocations",
+        "mira.lex.Lexer",
+        "mira.lex.Token",
+        "mira.resolve.Symbols",
+        "mira.syntax.Definition",
+        "mira.syntax.ExpressionOrigins",
+        "mira.syntax.ExpressionParser"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/Compiler.hx"
+    },
+    {
+      "id": "mira.HostEnvironment",
+      "title": "HostEnvironment.hx",
+      "path": "src/mira/HostEnvironment.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 147,
+      "imports": [
+        "mira.MiraError",
+        "mira.types.HostTypeCodec",
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/HostEnvironment.hx"
+    },
+    {
+      "id": "mira.Main",
+      "title": "Main.hx",
+      "path": "src/mira/Main.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 254,
+      "imports": [
+        "mira.emit.SourceLocations"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/Main.hx"
+    },
+    {
+      "id": "mira.MiraError",
+      "title": "MiraError.hx",
+      "path": "src/mira/MiraError.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 31,
+      "imports": [
+        "mira.lex.Token"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/MiraError.hx"
+    },
+    {
+      "id": "mira.Modules",
+      "title": "Modules.hx",
+      "path": "src/mira/Modules.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 465,
+      "imports": [
+        "mira.lex.Lexer",
+        "mira.lex.Token",
+        "mira.resolve.ImportBinding",
+        "mira.resolve.ModuleIdentity",
+        "mira.resolve.ProviderBindings",
+        "mira.syntax.AliasTemplate",
+        "mira.syntax.ContractModule",
+        "mira.syntax.Definition",
+        "mira.syntax.DefinitionParser",
+        "mira.syntax.ModuleImport",
+        "mira.syntax.ModulePath",
+        "mira.syntax.ModuleSections",
+        "mira.syntax.PublicSignature",
+        "mira.types.Type",
+        "mira.types.TypeVisibility"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/Modules.hx"
+    },
+    {
+      "id": "mira.Target",
+      "title": "Target.hx",
+      "path": "src/mira/Target.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 8,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/Target.hx"
+    },
+    {
+      "id": "mira.emit.JsEmitter",
+      "title": "JsEmitter.hx",
+      "path": "src/mira/emit/JsEmitter.hx",
+      "group": "Emitter",
+      "language": "Haxe",
+      "lines": 59,
+      "imports": [
+        "mira.MiraError",
+        "mira.Target",
+        "mira.emit.SourceLocations",
+        "mira.resolve.Mangle",
+        "mira.resolve.Symbols",
+        "mira.syntax.Definition"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/JsEmitter.hx"
+    },
+    {
+      "id": "mira.emit.PhpEmitter",
+      "title": "PhpEmitter.hx",
+      "path": "src/mira/emit/PhpEmitter.hx",
+      "group": "Emitter",
+      "language": "Haxe",
+      "lines": 64,
+      "imports": [
+        "mira.MiraError",
+        "mira.Target",
+        "mira.emit.SourceLocations",
+        "mira.resolve.Mangle",
+        "mira.resolve.Symbols",
+        "mira.syntax.Definition"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/PhpEmitter.hx"
+    },
+    {
+      "id": "mira.emit.SourceEmitter",
+      "title": "SourceEmitter.hx",
+      "path": "src/mira/emit/SourceEmitter.hx",
+      "group": "Emitter",
+      "language": "Haxe",
+      "lines": 812,
+      "imports": [
+        "mira.MiraError",
+        "mira.Target",
+        "mira.resolve.Mangle",
+        "mira.resolve.Symbols",
+        "mira.syntax.Expr",
+        "mira.types.NativeVariants",
+        "mira.types.NumericGuard",
+        "mira.types.ScalarComparison"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceEmitter.hx"
+    },
+    {
+      "id": "mira.emit.SourceLocations",
+      "title": "SourceLocations.hx",
+      "path": "src/mira/emit/SourceLocations.hx",
+      "group": "Emitter",
+      "language": "Haxe",
+      "lines": 38,
+      "imports": [
+        "mira.syntax.Definition"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/emit/SourceLocations.hx"
+    },
+    {
+      "id": "mira.grammar.GrammarCompiler",
+      "title": "GrammarCompiler.hx",
+      "path": "src/mira/grammar/GrammarCompiler.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 159,
+      "imports": [
+        "mira.MiraError",
+        "mira.types.ConstantData"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/grammar/GrammarCompiler.hx"
+    },
+    {
+      "id": "mira.grammar.GrammarMachine",
+      "title": "GrammarMachine.hx",
+      "path": "src/mira/grammar/GrammarMachine.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 91,
+      "imports": [
+        "mira.MiraError"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/grammar/GrammarMachine.hx"
+    },
+    {
+      "id": "mira.lex.Lexer",
+      "title": "Lexer.hx",
+      "path": "src/mira/lex/Lexer.hx",
+      "group": "Lexer",
+      "language": "Haxe",
+      "lines": 173,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/lex/Lexer.hx"
+    },
+    {
+      "id": "mira.lex.Token",
+      "title": "Token.hx",
+      "path": "src/mira/lex/Token.hx",
+      "group": "Lexer",
+      "language": "Haxe",
+      "lines": 44,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/lex/Token.hx"
+    },
+    {
+      "id": "mira.optimize.Forwarders",
+      "title": "Forwarders.hx",
+      "path": "src/mira/optimize/Forwarders.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 217,
+      "imports": [
+        "mira.resolve.Symbols",
+        "mira.syntax.Definition",
+        "mira.syntax.Expr",
+        "mira.types.NativeVariants",
+        "mira.types.NumericGuard",
+        "mira.types.ScalarComparison"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/Forwarders.hx"
+    },
+    {
+      "id": "mira.optimize.TreeShaker",
+      "title": "TreeShaker.hx",
+      "path": "src/mira/optimize/TreeShaker.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 50,
+      "imports": [
+        "mira.syntax.Definition",
+        "mira.syntax.Expr",
+        "mira.types.Dependencies",
+        "mira.types.NumericGuard"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/optimize/TreeShaker.hx"
+    },
+    {
+      "id": "mira.resolve.ImportBinding",
+      "title": "ImportBinding.hx",
+      "path": "src/mira/resolve/ImportBinding.hx",
+      "group": "Resolver",
+      "language": "Haxe",
+      "lines": 21,
+      "imports": [
+        "mira.lex.Token",
+        "mira.syntax.Definition"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/resolve/ImportBinding.hx"
+    },
+    {
+      "id": "mira.resolve.Mangle",
+      "title": "Mangle.hx",
+      "path": "src/mira/resolve/Mangle.hx",
+      "group": "Resolver",
+      "language": "Haxe",
+      "lines": 48,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/resolve/Mangle.hx"
+    },
+    {
+      "id": "mira.resolve.ModuleIdentity",
+      "title": "ModuleIdentity.hx",
+      "path": "src/mira/resolve/ModuleIdentity.hx",
+      "group": "Resolver",
+      "language": "Haxe",
+      "lines": 24,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/resolve/ModuleIdentity.hx"
+    },
+    {
+      "id": "mira.resolve.ProviderBindings",
+      "title": "ProviderBindings.hx",
+      "path": "src/mira/resolve/ProviderBindings.hx",
+      "group": "Resolver",
+      "language": "Haxe",
+      "lines": 48,
+      "imports": [
+        "mira.MiraError",
+        "mira.syntax.PublicSignature",
+        "mira.types.ContractVerifier"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/resolve/ProviderBindings.hx"
+    },
+    {
+      "id": "mira.resolve.SelectorResolver",
+      "title": "SelectorResolver.hx",
+      "path": "src/mira/resolve/SelectorResolver.hx",
+      "group": "Resolver",
+      "language": "Haxe",
+      "lines": 130,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token",
+        "mira.syntax.Definition"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/resolve/SelectorResolver.hx"
+    },
+    {
+      "id": "mira.resolve.Symbols",
+      "title": "Symbols.hx",
+      "path": "src/mira/resolve/Symbols.hx",
+      "group": "Resolver",
+      "language": "Haxe",
+      "lines": 212,
+      "imports": [
+        "mira.HostEnvironment",
+        "mira.MiraError",
+        "mira.lex.Token",
+        "mira.syntax.Definition"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/resolve/Symbols.hx"
+    },
+    {
+      "id": "mira.studio.Bridge",
+      "title": "Bridge.hx",
+      "path": "src/mira/studio/Bridge.hx",
+      "group": "Studio",
+      "language": "Haxe",
+      "lines": 516,
+      "imports": [
+        "mira.Compiler",
+        "mira.HostEnvironment",
+        "mira.MiraError",
+        "mira.Target",
+        "mira.emit.SourceLocations",
+        "mira.resolve.Symbols",
+        "mira.syntax.Definition",
+        "mira.syntax.Expr",
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/studio/Bridge.hx"
+    },
+    {
+      "id": "mira.syntax.AliasTemplate",
+      "title": "AliasTemplate.hx",
+      "path": "src/mira/syntax/AliasTemplate.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 10,
+      "imports": [
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/AliasTemplate.hx"
+    },
+    {
+      "id": "mira.syntax.ContractModule",
+      "title": "ContractModule.hx",
+      "path": "src/mira/syntax/ContractModule.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 148,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Lexer",
+        "mira.lex.Token",
+        "mira.resolve.ModuleIdentity",
+        "mira.types.Type",
+        "mira.types.TypeVisibility"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ContractModule.hx"
+    },
+    {
+      "id": "mira.syntax.Definition",
+      "title": "Definition.hx",
+      "path": "src/mira/syntax/Definition.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 95,
+      "imports": [
+        "mira.lex.Token",
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Definition.hx"
+    },
+    {
+      "id": "mira.syntax.DefinitionParser",
+      "title": "DefinitionParser.hx",
+      "path": "src/mira/syntax/DefinitionParser.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 443,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token",
+        "mira.types.NativeVariants",
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/DefinitionParser.hx"
+    },
+    {
+      "id": "mira.syntax.Expr",
+      "title": "Expr.hx",
+      "path": "src/mira/syntax/Expr.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 34,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/Expr.hx"
+    },
+    {
+      "id": "mira.syntax.ExpressionOrigins",
+      "title": "ExpressionOrigins.hx",
+      "path": "src/mira/syntax/ExpressionOrigins.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 79,
+      "imports": [
+        "mira.lex.Token",
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionOrigins.hx"
+    },
+    {
+      "id": "mira.syntax.ExpressionParser",
+      "title": "ExpressionParser.hx",
+      "path": "src/mira/syntax/ExpressionParser.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 809,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token",
+        "mira.resolve.Mangle",
+        "mira.resolve.SelectorResolver",
+        "mira.resolve.Symbols",
+        "mira.syntax.ExpressionOrigins",
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ExpressionParser.hx"
+    },
+    {
+      "id": "mira.syntax.ModuleImport",
+      "title": "ModuleImport.hx",
+      "path": "src/mira/syntax/ModuleImport.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 87,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ModuleImport.hx"
+    },
+    {
+      "id": "mira.syntax.ModulePath",
+      "title": "ModulePath.hx",
+      "path": "src/mira/syntax/ModulePath.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 27,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ModulePath.hx"
+    },
+    {
+      "id": "mira.syntax.ModuleSections",
+      "title": "ModuleSections.hx",
+      "path": "src/mira/syntax/ModuleSections.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 99,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/ModuleSections.hx"
+    },
+    {
+      "id": "mira.syntax.PublicSignature",
+      "title": "PublicSignature.hx",
+      "path": "src/mira/syntax/PublicSignature.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 129,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token",
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/PublicSignature.hx"
+    },
+    {
+      "id": "mira.syntax.SemanticTokens",
+      "title": "SemanticTokens.hx",
+      "path": "src/mira/syntax/SemanticTokens.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 157,
+      "imports": [
+        "mira.Compiler",
+        "mira.HostEnvironment",
+        "mira.MiraError",
+        "mira.lex.Lexer",
+        "mira.lex.Token",
+        "mira.resolve.ProviderBindings"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/SemanticTokens.hx"
+    },
+    {
+      "id": "mira.syntax.TypeParser",
+      "title": "TypeParser.hx",
+      "path": "src/mira/syntax/TypeParser.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 261,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token",
+        "mira.types.NumericRange",
+        "mira.types.TextChoices",
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/TypeParser.hx"
+    },
+    {
+      "id": "mira.syntax.UsageReport",
+      "title": "UsageReport.hx",
+      "path": "src/mira/syntax/UsageReport.hx",
+      "group": "Parser",
+      "language": "Haxe",
+      "lines": 78,
+      "imports": [
+        "mira.lex.Token",
+        "mira.resolve.Symbols"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/syntax/UsageReport.hx"
+    },
+    {
+      "id": "mira.types.ConstantData",
+      "title": "ConstantData.hx",
+      "path": "src/mira/types/ConstantData.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 128,
+      "imports": [
+        "mira.Compiler",
+        "mira.HostEnvironment",
+        "mira.MiraError",
+        "mira.syntax.Definition",
+        "mira.syntax.Expr",
+        "mira.syntax.ExpressionOrigins"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/ConstantData.hx"
+    },
+    {
+      "id": "mira.types.ContractVerifier",
+      "title": "ContractVerifier.hx",
+      "path": "src/mira/types/ContractVerifier.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 61,
+      "imports": [
+        "mira.Compiler",
+        "mira.HostEnvironment",
+        "mira.MiraError",
+        "mira.lex.Lexer",
+        "mira.resolve.ModuleIdentity",
+        "mira.syntax.Definition",
+        "mira.syntax.ExpressionOrigins",
+        "mira.syntax.ModuleSections",
+        "mira.syntax.PublicSignature"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/ContractVerifier.hx"
+    },
+    {
+      "id": "mira.types.Dependencies",
+      "title": "Dependencies.hx",
+      "path": "src/mira/types/Dependencies.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 205,
+      "imports": [
+        "mira.syntax.Definition",
+        "mira.syntax.Expr"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/Dependencies.hx"
+    },
+    {
+      "id": "mira.types.GuiStyleRules",
+      "title": "GuiStyleRules.hx",
+      "path": "src/mira/types/GuiStyleRules.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 44,
+      "imports": [
+        "mira.MiraError",
+        "mira.Modules",
+        "mira.types.ScalarRules"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/GuiStyleRules.hx"
+    },
+    {
+      "id": "mira.types.GuiTypes",
+      "title": "GuiTypes.hx",
+      "path": "src/mira/types/GuiTypes.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 88,
+      "imports": [
+        "mira.types.Type"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/GuiTypes.hx"
+    },
+    {
+      "id": "mira.types.HostTypeCodec",
+      "title": "HostTypeCodec.hx",
+      "path": "src/mira/types/HostTypeCodec.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 94,
+      "imports": [
+        "mira.MiraError"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/HostTypeCodec.hx"
+    },
+    {
+      "id": "mira.types.InterfaceReport",
+      "title": "InterfaceReport.hx",
+      "path": "src/mira/types/InterfaceReport.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 78,
+      "imports": [
+        "mira.MiraError",
+        "mira.resolve.ProviderBindings"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/InterfaceReport.hx"
+    },
+    {
+      "id": "mira.types.ListLengths",
+      "title": "ListLengths.hx",
+      "path": "src/mira/types/ListLengths.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 16,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/ListLengths.hx"
+    },
+    {
+      "id": "mira.types.NativeVariants",
+      "title": "NativeVariants.hx",
+      "path": "src/mira/types/NativeVariants.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 22,
+      "imports": [
+        "mira.syntax.Expr"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NativeVariants.hx"
+    },
+    {
+      "id": "mira.types.NumericGuard",
+      "title": "NumericGuard.hx",
+      "path": "src/mira/types/NumericGuard.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 13,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericGuard.hx"
+    },
+    {
+      "id": "mira.types.NumericProof",
+      "title": "NumericProof.hx",
+      "path": "src/mira/types/NumericProof.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 9,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericProof.hx"
+    },
+    {
+      "id": "mira.types.NumericRange",
+      "title": "NumericRange.hx",
+      "path": "src/mira/types/NumericRange.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 142,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx"
+    },
+    {
+      "id": "mira.types.ScalarComparison",
+      "title": "ScalarComparison.hx",
+      "path": "src/mira/types/ScalarComparison.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 9,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/ScalarComparison.hx"
+    },
+    {
+      "id": "mira.types.ScalarRules",
+      "title": "ScalarRules.hx",
+      "path": "src/mira/types/ScalarRules.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 73,
+      "imports": [
+        "mira.MiraError",
+        "mira.grammar.GrammarMachine",
+        "mira.syntax.Definition",
+        "mira.syntax.Expr"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/ScalarRules.hx"
+    },
+    {
+      "id": "mira.types.TextChoices",
+      "title": "TextChoices.hx",
+      "path": "src/mira/types/TextChoices.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 50,
+      "imports": [
+        "mira.types.NumericProof"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TextChoices.hx"
+    },
+    {
+      "id": "mira.types.Type",
+      "title": "Type.hx",
+      "path": "src/mira/types/Type.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 28,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/Type.hx"
+    },
+    {
+      "id": "mira.types.TypeChecker",
+      "title": "TypeChecker.hx",
+      "path": "src/mira/types/TypeChecker.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 1697,
+      "imports": [
+        "mira.HostEnvironment",
+        "mira.MiraError",
+        "mira.lex.Token",
+        "mira.syntax.Definition",
+        "mira.syntax.Expr",
+        "mira.syntax.ExpressionOrigins",
+        "mira.types.NativeVariants"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx"
+    },
+    {
+      "id": "mira.types.TypeTemplates",
+      "title": "TypeTemplates.hx",
+      "path": "src/mira/types/TypeTemplates.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 63,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeTemplates.hx"
+    },
+    {
+      "id": "mira.types.TypeVisibility",
+      "title": "TypeVisibility.hx",
+      "path": "src/mira/types/TypeVisibility.hx",
+      "group": "Core",
+      "language": "Haxe",
+      "lines": 134,
+      "imports": [
+        "mira.MiraError",
+        "mira.lex.Token",
+        "mira.resolve.ModuleIdentity"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeVisibility.hx"
+    },
+    {
+      "id": "studio/app.js",
+      "title": "app.js",
+      "path": "studio/app.js",
+      "group": "Studio",
+      "language": "JavaScript",
+      "lines": 637,
+      "imports": [
+        "studio/ast-inspector.js",
+        "studio/atlas-ui.js",
+        "studio/reference-ui.js"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/studio/app.js"
+    },
+    {
+      "id": "studio/ast-inspector.js",
+      "title": "ast-inspector.js",
+      "path": "studio/ast-inspector.js",
+      "group": "Studio",
+      "language": "JavaScript",
+      "lines": 260,
+      "imports": [
+        "studio/inspector-host.js"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/studio/ast-inspector.js"
+    },
+    {
+      "id": "studio/atlas-ui.js",
+      "title": "atlas-ui.js",
+      "path": "studio/atlas-ui.js",
+      "group": "Studio",
+      "language": "JavaScript",
+      "lines": 439,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/studio/atlas-ui.js"
+    },
+    {
+      "id": "studio/collection-host.js",
+      "title": "collection-host.js",
+      "path": "studio/collection-host.js",
+      "group": "Studio",
+      "language": "JavaScript",
+      "lines": 47,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/studio/collection-host.js"
+    },
+    {
+      "id": "studio/inspector-host.js",
+      "title": "inspector-host.js",
+      "path": "studio/inspector-host.js",
+      "group": "Studio",
+      "language": "JavaScript",
+      "lines": 137,
+      "imports": [
+        "studio/collection-host.js"
+      ],
+      "url": "https://github.com/Spyryto/Mira/blob/main/studio/inspector-host.js"
+    },
+    {
+      "id": "studio/reference-ui.js",
+      "title": "reference-ui.js",
+      "path": "studio/reference-ui.js",
+      "group": "Studio",
+      "language": "JavaScript",
+      "lines": 444,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/studio/reference-ui.js"
+    },
+    {
+      "id": "studio/ui-host.js",
+      "title": "ui-host.js",
+      "path": "studio/ui-host.js",
+      "group": "Studio",
+      "language": "JavaScript",
+      "lines": 681,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/studio/ui-host.js"
+    },
+    {
+      "id": "studio/ui-preview.js",
+      "title": "ui-preview.js",
+      "path": "studio/ui-preview.js",
+      "group": "Studio",
+      "language": "JavaScript",
+      "lines": 88,
+      "imports": [],
+      "url": "https://github.com/Spyryto/Mira/blob/main/studio/ui-preview.js"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mira.Compiler",
+      "to": "mira.emit.JsEmitter"
+    },
+    {
+      "from": "mira.Compiler",
+      "to": "mira.emit.PhpEmitter"
+    },
+    {
+      "from": "mira.Compiler",
+      "to": "mira.emit.SourceLocations"
+    },
+    {
+      "from": "mira.Compiler",
+      "to": "mira.lex.Lexer"
+    },
+    {
+      "from": "mira.Compiler",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.Compiler",
+      "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.Compiler",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.Compiler",
+      "to": "mira.syntax.ExpressionOrigins"
+    },
+    {
+      "from": "mira.Compiler",
+      "to": "mira.syntax.ExpressionParser"
+    },
+    {
+      "from": "mira.emit.JsEmitter",
+      "to": "mira.emit.SourceLocations"
+    },
+    {
+      "from": "mira.emit.JsEmitter",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.emit.JsEmitter",
+      "to": "mira.resolve.Mangle"
+    },
+    {
+      "from": "mira.emit.JsEmitter",
+      "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.emit.JsEmitter",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.emit.JsEmitter",
+      "to": "mira.Target"
+    },
+    {
+      "from": "mira.emit.PhpEmitter",
+      "to": "mira.emit.SourceLocations"
+    },
+    {
+      "from": "mira.emit.PhpEmitter",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.emit.PhpEmitter",
+      "to": "mira.resolve.Mangle"
+    },
+    {
+      "from": "mira.emit.PhpEmitter",
+      "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.emit.PhpEmitter",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.emit.PhpEmitter",
+      "to": "mira.Target"
+    },
+    {
+      "from": "mira.emit.SourceEmitter",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.emit.SourceEmitter",
+      "to": "mira.resolve.Mangle"
+    },
+    {
+      "from": "mira.emit.SourceEmitter",
+      "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.emit.SourceEmitter",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.emit.SourceEmitter",
+      "to": "mira.Target"
+    },
+    {
+      "from": "mira.emit.SourceEmitter",
+      "to": "mira.types.NativeVariants"
+    },
+    {
+      "from": "mira.emit.SourceEmitter",
+      "to": "mira.types.NumericGuard"
+    },
+    {
+      "from": "mira.emit.SourceEmitter",
+      "to": "mira.types.ScalarComparison"
+    },
+    {
+      "from": "mira.emit.SourceLocations",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.grammar.GrammarCompiler",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.grammar.GrammarCompiler",
+      "to": "mira.types.ConstantData"
+    },
+    {
+      "from": "mira.grammar.GrammarMachine",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.HostEnvironment",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.HostEnvironment",
+      "to": "mira.types.HostTypeCodec"
+    },
+    {
+      "from": "mira.HostEnvironment",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.lex.Lexer",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.lex.Lexer",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.Main",
+      "to": "mira.emit.SourceLocations"
+    },
+    {
+      "from": "mira.MiraError",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.lex.Lexer"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.resolve.ImportBinding"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.resolve.ModuleIdentity"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.resolve.ProviderBindings"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.syntax.AliasTemplate"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.syntax.ContractModule"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.syntax.DefinitionParser"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.syntax.ModuleImport"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.syntax.ModulePath"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.syntax.ModuleSections"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.syntax.PublicSignature"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.Modules",
+      "to": "mira.types.TypeVisibility"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.types.NativeVariants"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.types.NumericGuard"
+    },
+    {
+      "from": "mira.optimize.Forwarders",
+      "to": "mira.types.ScalarComparison"
+    },
+    {
+      "from": "mira.optimize.TreeShaker",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.optimize.TreeShaker",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.optimize.TreeShaker",
+      "to": "mira.types.Dependencies"
+    },
+    {
+      "from": "mira.optimize.TreeShaker",
+      "to": "mira.types.NumericGuard"
+    },
+    {
+      "from": "mira.resolve.ImportBinding",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.resolve.ImportBinding",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.resolve.ProviderBindings",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.resolve.ProviderBindings",
+      "to": "mira.syntax.PublicSignature"
+    },
+    {
+      "from": "mira.resolve.ProviderBindings",
+      "to": "mira.types.ContractVerifier"
+    },
+    {
+      "from": "mira.resolve.SelectorResolver",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.resolve.SelectorResolver",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.resolve.SelectorResolver",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.resolve.Symbols",
+      "to": "mira.HostEnvironment"
+    },
+    {
+      "from": "mira.resolve.Symbols",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.resolve.Symbols",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.resolve.Symbols",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.studio.Bridge",
+      "to": "mira.Compiler"
+    },
+    {
+      "from": "mira.studio.Bridge",
+      "to": "mira.emit.SourceLocations"
+    },
+    {
+      "from": "mira.studio.Bridge",
+      "to": "mira.HostEnvironment"
+    },
+    {
+      "from": "mira.studio.Bridge",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.studio.Bridge",
+      "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.studio.Bridge",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.studio.Bridge",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.studio.Bridge",
+      "to": "mira.Target"
+    },
+    {
+      "from": "mira.studio.Bridge",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.AliasTemplate",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.ContractModule",
+      "to": "mira.lex.Lexer"
+    },
+    {
+      "from": "mira.syntax.ContractModule",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.ContractModule",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.ContractModule",
+      "to": "mira.resolve.ModuleIdentity"
+    },
+    {
+      "from": "mira.syntax.ContractModule",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.ContractModule",
+      "to": "mira.types.TypeVisibility"
+    },
+    {
+      "from": "mira.syntax.Definition",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.Definition",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.DefinitionParser",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.DefinitionParser",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.DefinitionParser",
+      "to": "mira.types.NativeVariants"
+    },
+    {
+      "from": "mira.syntax.DefinitionParser",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.ExpressionOrigins",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.ExpressionOrigins",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.ExpressionParser",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.ExpressionParser",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.ExpressionParser",
+      "to": "mira.resolve.Mangle"
+    },
+    {
+      "from": "mira.syntax.ExpressionParser",
+      "to": "mira.resolve.SelectorResolver"
+    },
+    {
+      "from": "mira.syntax.ExpressionParser",
+      "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.syntax.ExpressionParser",
+      "to": "mira.syntax.ExpressionOrigins"
+    },
+    {
+      "from": "mira.syntax.ExpressionParser",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.ModuleImport",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.ModuleImport",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.ModulePath",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.ModulePath",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.ModuleSections",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.ModuleSections",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.PublicSignature",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.PublicSignature",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.PublicSignature",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.Compiler"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.HostEnvironment"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.lex.Lexer"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.SemanticTokens",
+      "to": "mira.resolve.ProviderBindings"
+    },
+    {
+      "from": "mira.syntax.TypeParser",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.TypeParser",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.syntax.TypeParser",
+      "to": "mira.types.NumericRange"
+    },
+    {
+      "from": "mira.syntax.TypeParser",
+      "to": "mira.types.TextChoices"
+    },
+    {
+      "from": "mira.syntax.TypeParser",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.syntax.UsageReport",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.syntax.UsageReport",
+      "to": "mira.resolve.Symbols"
+    },
+    {
+      "from": "mira.types.ConstantData",
+      "to": "mira.Compiler"
+    },
+    {
+      "from": "mira.types.ConstantData",
+      "to": "mira.HostEnvironment"
+    },
+    {
+      "from": "mira.types.ConstantData",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.types.ConstantData",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.types.ConstantData",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.types.ConstantData",
+      "to": "mira.syntax.ExpressionOrigins"
+    },
+    {
+      "from": "mira.types.ContractVerifier",
+      "to": "mira.Compiler"
+    },
+    {
+      "from": "mira.types.ContractVerifier",
+      "to": "mira.HostEnvironment"
+    },
+    {
+      "from": "mira.types.ContractVerifier",
+      "to": "mira.lex.Lexer"
+    },
+    {
+      "from": "mira.types.ContractVerifier",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.types.ContractVerifier",
+      "to": "mira.resolve.ModuleIdentity"
+    },
+    {
+      "from": "mira.types.ContractVerifier",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.types.ContractVerifier",
+      "to": "mira.syntax.ExpressionOrigins"
+    },
+    {
+      "from": "mira.types.ContractVerifier",
+      "to": "mira.syntax.ModuleSections"
+    },
+    {
+      "from": "mira.types.ContractVerifier",
+      "to": "mira.syntax.PublicSignature"
+    },
+    {
+      "from": "mira.types.Dependencies",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.types.Dependencies",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.types.GuiStyleRules",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.types.GuiStyleRules",
+      "to": "mira.Modules"
+    },
+    {
+      "from": "mira.types.GuiStyleRules",
+      "to": "mira.types.ScalarRules"
+    },
+    {
+      "from": "mira.types.GuiTypes",
+      "to": "mira.types.Type"
+    },
+    {
+      "from": "mira.types.HostTypeCodec",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.types.InterfaceReport",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.types.InterfaceReport",
+      "to": "mira.resolve.ProviderBindings"
+    },
+    {
+      "from": "mira.types.NativeVariants",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.types.ScalarRules",
+      "to": "mira.grammar.GrammarMachine"
+    },
+    {
+      "from": "mira.types.ScalarRules",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.types.ScalarRules",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.types.ScalarRules",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.types.TextChoices",
+      "to": "mira.types.NumericProof"
+    },
+    {
+      "from": "mira.types.TypeChecker",
+      "to": "mira.HostEnvironment"
+    },
+    {
+      "from": "mira.types.TypeChecker",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.types.TypeChecker",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.types.TypeChecker",
+      "to": "mira.syntax.Definition"
+    },
+    {
+      "from": "mira.types.TypeChecker",
+      "to": "mira.syntax.Expr"
+    },
+    {
+      "from": "mira.types.TypeChecker",
+      "to": "mira.syntax.ExpressionOrigins"
+    },
+    {
+      "from": "mira.types.TypeChecker",
+      "to": "mira.types.NativeVariants"
+    },
+    {
+      "from": "mira.types.TypeVisibility",
+      "to": "mira.lex.Token"
+    },
+    {
+      "from": "mira.types.TypeVisibility",
+      "to": "mira.MiraError"
+    },
+    {
+      "from": "mira.types.TypeVisibility",
+      "to": "mira.resolve.ModuleIdentity"
+    },
+    {
+      "from": "studio/app.js",
+      "to": "studio/ast-inspector.js"
+    },
+    {
+      "from": "studio/app.js",
+      "to": "studio/atlas-ui.js"
+    },
+    {
+      "from": "studio/app.js",
+      "to": "studio/reference-ui.js"
+    },
+    {
+      "from": "studio/ast-inspector.js",
+      "to": "studio/inspector-host.js"
+    },
+    {
+      "from": "studio/inspector-host.js",
+      "to": "studio/collection-host.js"
+    }
+  ],
+  "phases": [
+    {
+      "id": "source",
+      "title": "Sorgente",
+      "purpose": "Il programma Mira modificato nell'editor. Non è ancora un AST.",
+      "produces": "Testo originale, con righe e caratteri.",
+      "sourceFiles": [
+        "studio/app.js"
+      ]
+    },
+    {
+      "id": "tokens",
+      "title": "Lexer / tokenizzazione",
+      "purpose": "Lexer.tokenize percorre i caratteri e produce TokenKind, valore e posizione. Non esiste un tokenizer separato dal lexer in questa versione.",
+      "produces": "Sequenza di token con kind, value, line, column.",
+      "sourceFiles": [
+        "src/mira/lex/Lexer.hx",
+        "src/mira/lex/Token.hx"
+      ]
+    },
+    {
+      "id": "declarations",
+      "title": "Parser delle definizioni",
+      "purpose": "DefinitionParser raggruppa i token fino ai terminatori e interpreta intestazioni, parametri e corpi non ancora risolti.",
+      "produces": "Definizioni con bodyTokens originali; nessuna risoluzione delle espressioni.",
+      "sourceFiles": [
+        "src/mira/syntax/DefinitionParser.hx",
+        "src/mira/syntax/Definition.hx"
+      ]
+    },
+    {
+      "id": "symbols",
+      "title": "Tabella dei simboli",
+      "purpose": "Symbols raccoglie i nomi, le firme dei selettori e le capability dell'host. Il resolver userà queste firme per interpretare le chiamate.",
+      "produces": "Elenco di nomi, selettori, parametri e riferimenti host.",
+      "sourceFiles": [
+        "src/mira/resolve/Symbols.hx",
+        "src/mira/resolve/SelectorResolver.hx"
+      ]
+    },
+    {
+      "id": "ast",
+      "title": "AST risolto",
+      "purpose": "ExpressionParser costruisce le espressioni canoniche dopo aver consultato Symbols e SelectorResolver. Il bridge serializza l'AST in JSON.",
+      "produces": "Program con definizioni e alberi di espressioni.",
+      "sourceFiles": [
+        "src/mira/syntax/ExpressionParser.hx",
+        "src/mira/syntax/Expr.hx",
+        "src/mira/studio/Bridge.hx"
+      ]
+    },
+    {
+      "id": "js",
+      "title": "Emissione JavaScript",
+      "purpose": "JsEmitter e SourceEmitter generano funzioni e valori JavaScript dall'AST canonico.",
+      "produces": "Codice JavaScript eseguibile dall'host appropriato.",
+      "sourceFiles": [
+        "src/mira/emit/JsEmitter.hx",
+        "src/mira/emit/SourceEmitter.hx"
+      ]
+    },
+    {
+      "id": "php",
+      "title": "Emissione PHP",
+      "purpose": "PhpEmitter e SourceEmitter emettono il corrispondente sorgente PHP. La sua esecuzione richiede un host PHP.",
+      "produces": "Codice sorgente PHP; non eseguito nella PWA.",
+      "sourceFiles": [
+        "src/mira/emit/PhpEmitter.hx",
+        "src/mira/emit/SourceEmitter.hx"
+      ]
+    }
+  ],
+  "provenance": {
+    "phases": "studio/atlas/phases.json (editorial descriptions, verified file paths)",
+    "graph": "Source imports extracted by scripts/generate-atlas.mjs",
+    "mira": "studio/atlas/atlas.mira (view models and summaries)",
+    "runtime": "src/mira/studio/Bridge.hx (lexer, declarations, symbols, AST, emitters)"
+  }
+}

@@ -1,0 +1,160 @@
+<!doctype html><html lang="it"><head><script src="../../preview-context.js?v=ea56026408ace82c8e0c0de22630555b2c1dbb13"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Costruire una applicazione full-stack</title><link rel="stylesheet" href="../style.css?doc-build=d4126e3eb8dc"><meta name="mira-doc-build" content="d4126e3eb8dc"></head><body><header><nav aria-label="Navigazione principale"><a href="../">Documentazione</a> <a href="../soil/">Mira Soil</a> <a href="../../">Mira Studio</a></nav></header><main><p class="eyebrow">MIRA / DOCUMENTAZIONE / APPLICAZIONI</p><h1>Costruire una applicazione full-stack</h1><h2>Laboratorio inventario</h2><nav class="mira-doc-toc" aria-label="Indice del documento"><p><strong>Indice del documento</strong></p><ol><li><a href="#mira-doc-goal">1. Obiettivo e prerequisiti</a></li><li><a href="#mira-doc-architecture">2. Come si collegano i pezzi</a></li><li><a href="#mira-doc-schema">3. schema.sql — il modello persistente</a></li><li><a href="#mira-doc-statements">4. Statements.mira — il confine SQL</a></li><li><a href="#mira-doc-server">5. App.mira — comporre operazioni checked</a></li><li><a href="#mira-doc-protocol">6. Protocol.mira e services.mira — il contratto</a></li><li><a href="#mira-doc-client">7. Client.mira — GUI, stato e rete</a></li><li><a href="#mira-doc-project">8. Project.mira — assemblare e avviare</a></li><li><a href="#mira-doc-exercise">9. Laboratorio locale — verificare il comportamento</a></li><li><a href="#mira-doc-limits">10. Diagnostica e limiti</a></li></ol></nav><section class="mira-doc-section" id="mira-doc-goal"><h3>1. Obiettivo e prerequisiti</h3><p>Costruire un inventario locale: registrare articoli, caricare e scaricare quantità, consultare giacenze e movimenti. Il registro relazionale e l&#39;inventario hanno superato la CI delle PR #349 e #350, rispettivamente. Questo percorso usa il profilo sqlite-rpc-table: non è un framework universale.</p><p>Occorrono il repository Mira alla revisione di questa guida, Haxe 4.3.7, Node 22 o successivo, PHP 8.3 con PDO SQLite e SQLite 3.37 o successivo per STRICT. Il comando php -m deve elencare pdo_sqlite. Eseguire i comandi dalla root del repository; usare dati di prova e soltanto loopback.</p><pre><code>haxe --version
+node --version
+php --version
+php -m
+npm run build:studio</code></pre><p>Creare una directory vuota, ad esempio examples/my-inventory. Creare al suo interno i sette file dei capitoli successivi, con i nomi indicati. Tutti gli esempi completi sono ricavati dai sorgenti reali di examples/inventory durante la build; i link in fondo alla pagina consentono di salvarli senza ricopiare il testo. Non occorrono file PHP, JS, JSON o HTML specifici.</p></section><section class="mira-doc-section" id="mira-doc-architecture"><h3>2. Come si collegano i pezzi</h3><figure class="mira-doc-flow"><h4>Dal click alla persistenza</h4><ol class="flow" role="list"><li><strong>Client.mira (JavaScript)</strong><small>View e Model; callback, Message e transizione producono un Effect.</small></li><li><strong>SDK browser</strong><small>Renderer, scheduler, bootstrap e validazione RPC condivisi.</small></li><li><strong>HTTP / RPC</strong><small>stock.command con action e arguments; contratto pubblico derivato.</small></li><li><strong>SDK server (PHP)</strong><small>Allowlist privata, validazione, PDO e transazione.</small></li><li><strong>App.mira (PHP)</strong><small>Funzioni applicative checked, Result e Services / Database.</small></li><li><strong>SQLite</strong><small>Statement parametrizzati, tabelle STRICT, chiavi esterne e CHECK.</small></li></ol><figcaption>La risposta percorre il cammino inverso; il client aggiorna la vista. Il database non è accessibile direttamente dal browser. <small>examples/inventory; SDK e runtime esistenti, PR #350.</small></figcaption></figure><div class="table-wrap"><table><caption>I sette sorgenti</caption><thead><tr><th scope="col">File</th><th scope="col">Responsabilità</th></tr></thead><tbody><tr><td>schema.sql</td><td>Struttura e vincoli dei dati</td></tr><tr><td>Statements.mira</td><td>Catalogo SQL fidato</td></tr><tr><td>App.mira</td><td>Operazioni applicative server</td></tr><tr><td>Protocol.mira</td><td>Contratto condiviso delle azioni</td></tr><tr><td>services.mira</td><td>Nome del servizio RPC</td></tr><tr><td>Client.mira</td><td>Stato, eventi, GUI ed effetti</td></tr><tr><td>Project.mira</td><td>Configurazione di assemblaggio</td></tr></tbody></table></div><figure class="mira-doc-chart"><h4>Sorgenti dell&#39;inventario</h4><div aria-hidden="true"><p>schema.sql · 13 righe</p><svg viewBox="0 0 300 16" aria-hidden="true" focusable="false"><rect x="0" y="0" width="91" height="16" fill="var(--blue)"/></svg><p>Statements.mira · 12 righe</p><svg viewBox="0 0 300 16" aria-hidden="true" focusable="false"><rect x="0" y="0" width="84" height="16" fill="var(--blue)"/></svg><p>App.mira · 23 righe</p><svg viewBox="0 0 300 16" aria-hidden="true" focusable="false"><rect x="0" y="0" width="160" height="16" fill="var(--blue)"/></svg><p>Protocol.mira · 13 righe</p><svg viewBox="0 0 300 16" aria-hidden="true" focusable="false"><rect x="0" y="0" width="91" height="16" fill="var(--blue)"/></svg><p>services.mira · 3 righe</p><svg viewBox="0 0 300 16" aria-hidden="true" focusable="false"><rect x="0" y="0" width="21" height="16" fill="var(--blue)"/></svg><p>Client.mira · 43 righe</p><svg viewBox="0 0 300 16" aria-hidden="true" focusable="false"><rect x="0" y="0" width="300" height="16" fill="var(--blue)"/></svg><p>Project.mira · 11 righe</p><svg viewBox="0 0 300 16" aria-hidden="true" focusable="false"><rect x="0" y="0" width="77" height="16" fill="var(--blue)"/></svg></div><div class="table-wrap"><table><caption>Sorgenti dell&#39;inventario</caption><thead><tr><th scope="col">Categoria</th><th scope="col">righe</th></tr></thead><tbody><tr><td>schema.sql</td><td>13</td></tr><tr><td>Statements.mira</td><td>12</td></tr><tr><td>App.mira</td><td>23</td></tr><tr><td>Protocol.mira</td><td>13</td></tr><tr><td>services.mira</td><td>3</td></tr><tr><td>Client.mira</td><td>43</td></tr><tr><td>Project.mira</td><td>11</td></tr></tbody></table></div><figcaption>Righe fisiche dei sette file, calcolate durante la build; esclusi test, SDK, runtime e output generato. Non è una misura prestazionale. <small>examples/inventory alla revisione della build.</small></figcaption></figure></section><section class="mira-doc-section" id="mira-doc-schema"><h3>3. schema.sql — il modello persistente</h3><p>items contiene codice, nome e stock. movements contiene un identificativo unico, una chiave esterna e un delta intero con segno. La giacenza è limitata a 0–1000000. Il CHECK è l&#39;ultima difesa contro uno scarico eccessivo; il vincolo STRICT impedisce di salvare un valore frazionario in una colonna INTEGER. Lo schema è idempotente, non un sistema di migrazioni.</p><pre><code>CREATE TABLE IF NOT EXISTS items (
+    code TEXT PRIMARY KEY NOT NULL CHECK(length(trim(code)) BETWEEN 1 AND 64),
+    name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 120),
+    stock INTEGER NOT NULL DEFAULT 0 CHECK(stock BETWEEN 0 AND 1000000)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS movements (
+    code TEXT PRIMARY KEY NOT NULL CHECK(length(trim(code)) BETWEEN 1 AND 64),
+    item_code TEXT NOT NULL REFERENCES items(code) ON DELETE RESTRICT,
+    delta INTEGER NOT NULL CHECK(delta BETWEEN -1000000 AND 1000000 AND delta &lt;&gt; 0)
+) STRICT;
+
+CREATE INDEX IF NOT EXISTS movement_item ON movements(item_code);
+</code></pre><p>Esercizio: prevedere cosa succede se un movimento usa un articolo inesistente oppure un delta uguale a zero. La chiave esterna e il CHECK devono rifiutare l&#39;operazione.</p></section><section class="mira-doc-section" id="mira-doc-statements"><h3>4. Statements.mira — il confine SQL</h3><p>Registrare un nome per ogni operazione, dichiarare mode e arity e scrivere SQL con placeholder. L&#39;host prepara lo statement e associa ciascun Text mediante PDO. Le proiezioni numeriche diventano Text soltanto in uscita; SQLite conserva gli interi. ?1 riusa il primo parametro in apply_movement. SQL è sorgente fidata, non arriva dal browser.</p><pre><code>statements = [
+  {name: &quot;register_item&quot;, mode: &quot;execute&quot;, arity: 2,
+    sql: &quot;INSERT INTO items(code,name) VALUES (?,?)&quot;},
+  {name: &quot;record_movement&quot;, mode: &quot;execute&quot;, arity: 3,
+    sql: &quot;INSERT INTO movements(code,item_code,delta) VALUES (?,?,?)&quot;},
+  {name: &quot;apply_movement&quot;, mode: &quot;execute&quot;, arity: 1,
+    sql: &quot;UPDATE items SET stock=stock+(SELECT delta FROM movements WHERE code=?1) WHERE code=(SELECT item_code FROM movements WHERE code=?1)&quot;},
+  {name: &quot;items&quot;, mode: &quot;query&quot;, arity: 0,
+    sql: &quot;SELECT code,name,CAST(stock AS TEXT) FROM items ORDER BY code&quot;},
+  {name: &quot;movements&quot;, mode: &quot;query&quot;, arity: 0,
+    sql: &quot;SELECT m.code,m.item_code,i.name,CAST(m.delta AS TEXT) FROM movements m JOIN items i ON i.code=m.item_code ORDER BY m.code&quot;}
+];
+</code></pre><p>Il compilatore verifica la forma del catalogo, non la correttezza semantica delle query SQL. Non concatenare input utente alle query. I nomi registrati sono capability limitate, non autorizzazioni per utenti.</p></section><section class="mira-doc-section" id="mira-doc-server"><h3>5. App.mira — comporre operazioni checked</h3><p>Il modulo App esporta result, un record di funzioni. Services / Database offre Result di righe testuali o conteggi. move stock: item: delta: inserisce il movimento e soltanto dopo il successo aggiorna la giacenza. L&#39;Err del primo passo viene propagato. La transazione non deve essere gestita da ciascuna funzione.</p><pre><code>module App;
+interface
+result;
+import Services / Database { query rows: with: ; execute statement: with: ; };
+import Data / Database Outcome { database error code: ; };
+implementation
+import Data / Outcome { Err: ; };
+
+# Both statements run inside one SDK-owned transaction.
+# The strict movement row validates the integer before applying it.
+move stock: movement, item: item, delta: delta =
+  match: (execute statement: &quot;record_movement&quot;, with: [movement, item, delta]) {
+    ok: {count | execute statement: &quot;apply_movement&quot;, with: [movement]},
+    err: {issue | Err: issue}
+  };
+
+result = {
+  registerItem: {code, name | execute statement: &quot;register_item&quot;, with: [code, name]},
+  moveStock: {movement, item, delta | move stock: movement, item: item, delta: delta},
+  items: {| query rows: &quot;items&quot;, with: []},
+  movements: {| query rows: &quot;movements&quot;, with: []},
+  errorCode: (database error code: _)
+};
+</code></pre><figure class="mira-doc-flow"><h4>Una mutazione, due statement, una transazione</h4><ol class="flow" role="list"><li><strong>BEGIN IMMEDIATE</strong><small>Il runtime apre la transazione per una mutazione dichiarata.</small></li><li><strong>record_movement</strong><small>Verifica identificativi, riferimento all&#39;articolo e delta.</small></li><li><strong>apply_movement</strong><small>Aggiorna stock: il CHECK vieta una giacenza negativa.</small></li><li><strong>Result</strong><small>Ok validato: COMMIT. Err o eccezione: ROLLBACK anche del primo inserimento.</small></li></ol><figcaption>La lettura dichiarata usa query_only dopo l&#39;inizializzazione dello schema. Non è una prova statica di purezza. <small>App.mira; runtime/php/SQLiteTable.php; RpcTable.php.</small></figcaption></figure></section><section class="mira-doc-section" id="mira-doc-protocol"><h3>6. Protocol.mira e services.mira — il contratto</h3><p>Il contratto indica azioni pubbliche, campi handler del record result, arità, numero di colonne, errori ammessi e lettura iniziale. columns: 0 indica una scrittura che restituisce il conteggio Number; da 1 a 6 indica righe [[Text]]. Il checker confronta le firme reali: parametri Text, arità, Result nominale e tipo di esito. Larghezza delle righe, chiavi uniche e conteggi interi non negativi vengono verificati a runtime.</p><pre><code>protocol = {
+  title: &quot;Inventario&quot;,
+  capability: &quot;stock&quot;,
+  initial: &quot;items&quot;,
+  commands: [
+    {action: &quot;items&quot;, handler: &quot;items&quot;, arity: 0, columns: 3},
+    {action: &quot;movements&quot;, handler: &quot;movements&quot;, arity: 0, columns: 4},
+    {action: &quot;register&quot;, handler: &quot;registerItem&quot;, arity: 2, columns: 0},
+    {action: &quot;move&quot;, handler: &quot;moveStock&quot;, arity: 3, columns: 0}
+  ],
+  errors: [&quot;invalid_statement&quot;, &quot;invalid_parameters&quot;, &quot;invalid_result&quot;, &quot;database_failure&quot;],
+  maxRows: 100
+};
+</code></pre><p>services.mira associa la capability stock al metodo stock.command e al callable del SDK miraTableRpc. Il profilo generato supporta un solo servizio table. Il nome PHP è una dichiarazione di collegamento, non codice PHP scritto dall&#39;applicazione.</p><pre><code>services = [
+  {capability: &quot;stock&quot;, method: &quot;stock.command&quot;, kind: &quot;host&quot;, handler: &quot;miraTableRpc&quot;}
+];
+</code></pre><div class="table-wrap"><table><caption>Esiti al confine HTTP</caption><thead><tr><th scope="col">Esito</th><th scope="col">Comportamento</th></tr></thead><tbody><tr><td>Ok</td><td>HTTP 200, operazione riuscita</td></tr><tr><td>Err</td><td>HTTP 200, errore applicativo dopo rollback per le scritture</td></tr><tr><td>Richiesta o arità errata</td><td>HTTP 400</td></tr><tr><td>Metodo sconosciuto</td><td>HTTP 404</td></tr><tr><td>Guasto inatteso</td><td>HTTP 500; niente dettagli SQL al client</td></tr></tbody></table></div></section><section class="mira-doc-section" id="mira-doc-client"><h3>7. Client.mira — GUI, stato e rete</h3><p>Model contiene campi del form, vista corrente, righe e stato della richiesta. View (Model) è il contratto checked della GUI. I callback degli input aggiornano lo stato; i pulsanti inviano un comando con action e arguments. transition produce un Change con il prossimo modello e una lista di Effect.</p><p>La transizione accetta una sola richiesta in corso e riconosce le risposte tramite serial. Dopo una mutazione riuscita ricarica la vista attiva; dopo un errore di trasporto blocca le mutazioni finché una lettura riesce. Un errore applicativo non richiede una nuova lettura. Non si ripetono automaticamente le scritture: una disconnessione non dimostra che il server abbia annullato il commit.</p><pre><code>import &quot;lib/gui.mira&quot;;
+import &quot;sdk/rpc-table-transition.mira&quot;;
+import &quot;sdk/rpc-table-protocol.mira&quot;;
+import &quot;sdk/rpc-table-commands.mira&quot;;
+
+Display Row := {key: Text, cells: [Text]};
+Model := {item: Text, name: Text, movement: Text, delta: Text, screen: Text, pending: Text, rows: [Display Row], serial: Number, busy: Boolean, ready: Boolean, status: Text, notice: Text};
+Message := {type: Text, action: Text, arguments: [Text], id: Number, ok: Boolean, transport: Boolean, rows: [Display Row], status: Text};
+Effect := {service: Text, id: Number, reply: Text, payload: {action: Text, arguments: [Text]}};
+Change := {model: Model, effects: [Effect]};
+
+transition: model (Model), message: msg (Message) -&gt; Change =
+  rpc table transition: model, message: msg, service: rpc table capability, read with: (rpc table is read: _);
+
+display row: item (Display Row) -&gt; View (Model) =
+  row: (collect: (item ~ cells), with: {cell | text: cell});
+
+view: model (Model) -&gt; View (Model) = () &gt;&gt; {|
+  idle = if (model ~ busy) then false else true;
+  editable = idle AND (model ~ ready);
+  column: [
+    title: &quot;Inventario&quot;,
+    text: (model ~ status),
+    text: (model ~ notice),
+    row: [
+      button: &quot;Articoli&quot;, enabled: idle, on click: {| send (rpc command items)},
+      button: &quot;Movimenti&quot;, enabled: idle, on click: {| send (rpc command movements)}
+    ],
+    title: (if (model ~ screen == &quot;items&quot;) then &quot;Codice · Nome · Giacenza&quot; else &quot;Movimento · Articolo · Nome · Variazione&quot;),
+    column: (each: (model ~ rows), identified by: (_ ~ key), view: (display row: _)),
+    title: &quot;Nuovo articolo&quot;,
+    text input: &quot;Codice articolo&quot;, value: (model ~ item), update: {old, entered | update: old, with: {item: entered}},
+    text input: &quot;Nome articolo&quot;, value: (model ~ name), update: {old, entered | update: old, with: {name: entered}},
+    button: &quot;Registra articolo&quot;, enabled: editable, on click: {| send (rpc command register: (model ~ item), with: (model ~ name))},
+    title: &quot;Carico e scarico&quot;,
+    text: &quot;Quantità positiva per il carico, negativa per lo scarico.&quot;,
+    text input: &quot;Codice movimento&quot;, value: (model ~ movement), update: {old, entered | update: old, with: {movement: entered}},
+    text input: &quot;Variazione&quot;, value: (model ~ delta), update: {old, entered | update: old, with: {delta: entered}},
+    button: &quot;Registra movimento&quot;, enabled: editable, on click: {| send (rpc command move: (model ~ movement), with: (model ~ item), argument3: (model ~ delta))}
+  ]
+};
+initial (Model) = {item: &quot;&quot;, name: &quot;&quot;, movement: &quot;&quot;, delta: &quot;1&quot;, screen: rpc table initial, pending: &quot;&quot;, rows: [], serial: 0, busy: false, ready: false, status: &quot;Pronto&quot;, notice: &quot;&quot;};
+start ({initial: initial, view: (view: _), update: (transition: _, message: _)});
+</code></pre><p>each:identified by:view: conserva l&#39;identità delle righe. Le colonne sono definite nell&#39;ordine della query e la prima è una chiave unica. Il limite visibile è 100 righe, non paginazione. La transizione comune è importata esplicitamente da sdk/rpc-table-transition.mira, fornito dal profilo durante la build. Il Model e la View restano specifici dell&#39;applicazione. L&#39;import esplicito sdk/rpc-table-protocol.mira riceve dalla build il nome del servizio, la schermata iniziale e il predicato di lettura derivati dalla proiezione validata di Protocol.mira. Sono normali definizioni Mira, verificate dal checker; non richiedono un registro dinamico o una nuova capability host. Le etichette dei pulsanti restano specifiche della GUI. Con il contratto condiviso, il modulo generato sdk/rpc-table-commands.mira espone un valore per ogni azione senza argomenti e una funzione con argomenti Text per ogni azione parametrizzata. Per esempio send (rpc command register: code, with: name) costruisce lo stesso record action/arguments di prima; il checker verifica nome, arità e tipi. Dal terzo argomento si usano le etichette argument3, argument4, ecc. I trattini seguiti da una lettera diventano spazi; underscore e altri trattini sono codificati con _u e _h. Le azioni e le firme sono ricavate dal protocollo, non da convenzioni sugli handler. Il percorso strutturale send con record esplicito rimane disponibile; non è una garanzia che ogni invio sia staticamente validato. I contratti legacy senza arità non generano questi costruttori. Non è un framework MVU universale. Il refresh automatico dopo una scrittura usa arguments: []; tutte le letture devono quindi avere arità zero. Per un contratto condiviso con letture parametrizzate, la build rifiuta l&#39;import della transizione comune e indica le azioni incompatibili; resta possibile usare una transizione propria e il modulo dei metadati generati. Nel profilo legacy senza arità dichiarate il rispetto del vincolo rimane responsabilità del chiamante.</p><pre><code># Shared checked RPC-table transition; no host calls or new runtime.
+# Open record inference preserves application-specific fields.
+# Refresh after a write sends []; all reads must be parameterless.
+# The assembler exposes this module only when known arities satisfy that contract.
+# Legacy protocols omit arities: the caller remains responsible for this invariant.
+rpc table unchanged: model = {model: model, effects: []};
+rpc table request: model, action: action, arguments: args, service: service = {
+  model: (update: model, with: {busy: true, serial: (model ~ serial + 1), pending: action, status: &quot;Attesa server…&quot;}),
+  effects: [{service: service, id: (model ~ serial + 1), reply: &quot;reply&quot;, payload: {action: action, arguments: args}}]
+};
+
+rpc table transition: model, message: msg, service: service, read with: predicate =
+  if (msg ~ type == &quot;reply&quot;) then (
+    if ((model ~ busy) AND (msg ~ id == model ~ serial)) then (
+      if (msg ~ ok) then (
+        if ((model ~ pending) &gt;&gt; predicate) then (
+          rpc table unchanged: (update: model, with: {busy: false, ready: true, screen: (model ~ pending), rows: (msg ~ rows), status: &quot;Sincronizzato&quot;})
+        ) else (
+          rpc table request: (update: model, with: {notice: (msg ~ status)}), action: (model ~ screen), arguments: [], service: service
+        )
+      ) else (
+        rpc table unchanged: (update: model, with: {busy: false, ready: (if (msg ~ transport) then false else (model ~ ready)), status: (msg ~ status), notice: &quot;&quot;})
+      )
+    ) else (rpc table unchanged: model)
+  ) else (
+    if (model ~ busy) then (rpc table unchanged: model) else (
+      if ((model ~ ready) OR ((msg ~ action) &gt;&gt; predicate)) then (
+        rpc table request: (update: model, with: {notice: &quot;&quot;}), action: (msg ~ action), arguments: (msg ~ arguments), service: service
+      ) else (rpc table unchanged: model)
+    )
+  );
+</code></pre></section><section class="mira-doc-section" id="mira-doc-project"><h3>8. Project.mira — assemblare e avviare</h3><p>La configurazione letterale seleziona il profilo, le sorgenti, lo schema, il catalogo e il nome del database privato. La build legge l&#39;AST senza eseguirlo, seleziona provider e manifest host, compila il client checked in JS e il server checked in PHP, verifica i contratti e prepara il bundle.</p><pre><code>project = {
+  format: 1,
+  profile: &quot;sqlite-rpc-table&quot;,
+  client: &quot;Client.mira&quot;,
+  server: &quot;App.mira&quot;,
+  protocol: &quot;Protocol.mira&quot;,
+  services: &quot;services.mira&quot;,
+  schema: &quot;schema.sql&quot;,
+  statements: &quot;Statements.mira&quot;,
+  database: &quot;inventory.sqlite&quot;
+};
+</code></pre><pre><code>node scripts/build-rpc-project.mjs examples/my-inventory/Project.mira dist/my-inventory
+php -S 127.0.0.1:8080 -t dist/my-inventory/public</code></pre><p>Aprire http://127.0.0.1:8080/. La directory di output non deve esistere. In caso di porta occupata, scegliere una porta libera. public contiene il client e il solo ingresso RPC; private contiene il programma server, lo schema, i contratti, gli statement, il runner CLI e il database creato durante l&#39;uso. Non servire private e non cancellare l&#39;archivio per ricompilare. Un percorso aggiornato deve mantenere esplicitamente il database privato.</p></section><section class="mira-doc-section" id="mira-doc-exercise"><h3>9. Laboratorio locale — verificare il comportamento</h3><p>Dal form registrare guitar con nome Chitarra. Registrare m1 con delta 10, m2 con delta -3. Tentare m3 con delta -8: database_failure e giacenza invariata. Riutilizzare m3 con delta -2. Passare alla vista Movimenti e ricaricare il browser: i dati persistono. Eseguire in alternativa i comandi CLI su un archivio appena creato, non duplicare gli stessi ID sul DB già popolato via GUI.</p><pre><code>php dist/my-inventory/private/run.php dist/my-inventory/private/inventory.sqlite register guitar Chitarra
+php dist/my-inventory/private/run.php dist/my-inventory/private/inventory.sqlite move m1 guitar 10
+php dist/my-inventory/private/run.php dist/my-inventory/private/inventory.sqlite move m2 guitar -3
+php dist/my-inventory/private/run.php dist/my-inventory/private/inventory.sqlite move m3 guitar -8
+php dist/my-inventory/private/run.php dist/my-inventory/private/inventory.sqlite move m3 guitar -2
+php dist/my-inventory/private/run.php dist/my-inventory/private/inventory.sqlite items</code></pre><div class="table-wrap"><table><caption>Risultati attesi della sequenza</caption><thead><tr><th scope="col">Passo</th><th scope="col">Esito</th><th scope="col">Giacenza</th></tr></thead><tbody><tr><td>Registrazione</td><td>Ok</td><td>0</td></tr><tr><td>m1 +10</td><td>Ok</td><td>10</td></tr><tr><td>m2 -3</td><td>Ok</td><td>7</td></tr><tr><td>m3 -8</td><td>Err; movimento non salvato</td><td>7</td></tr><tr><td>m3 -2</td><td>Ok</td><td>5</td></tr></tbody></table></div><pre><code>{&quot;tag&quot;:&quot;Ok&quot;,&quot;value&quot;:[[&quot;guitar&quot;,&quot;Chitarra&quot;,&quot;5&quot;]]}</code></pre><p>Provare anche delta 1.5, 0, un articolo mancante e un codice movimento duplicato. Nessuno deve alterare la giacenza. Il test full-stack esegue questi scenari con Chromium, PHP e SQLite e confronta la lettura CLI con RPC. Questa pagina è consultabile offline: non ospita PHP né un database live; gli esercizi si eseguono sul proprio computer.</p></section><section class="mira-doc-section" id="mira-doc-limits"><h3>10. Diagnostica e limiti</h3><div class="table-wrap"><table><caption>Dove cercare un errore</caption><thead><tr><th scope="col">Sintomo</th><th scope="col">Controllo</th></tr></thead><tbody><tr><td>Errore checked alla build</td><td>Firma handler, arità e tipi; leggere il messaggio del compilatore</td></tr><tr><td>Output già esistente</td><td>Scegliere una nuova directory, preservare il DB</td></tr><tr><td>could not find driver</td><td>Verificare PDO SQLite in php -m</td></tr><tr><td>database_failure</td><td>Controllare vincoli, ID, quantità e statement; non è una diagnosi SQL specifica</td></tr><tr><td>Errore di rete</td><td>Avviare il server locale e ripetere una lettura; non ritentare alla cieca una scrittura</td></tr></tbody></table></div><p>Il percorso è verificato per questo profilo, non per qualsiasi app. Mancano autenticazione, autorizzazioni multiutente, deployment produttivo, backup, migrazioni automatiche e paginazione. Il wire table usa Text e conteggi, non tipi SQL generali. Non pubblicare il server di esempio su Internet.</p><p><a href="https://github.com/Spyryto/Mira/pull/350">Test e sorgenti dell&#39;inventario verificato (#350)</a> · <a href="https://github.com/Spyryto/Mira/actions/runs/47879640577">CI della #350</a></p></section><h2>Sorgenti completi da salvare</h2><ul><li><a href="source/schema.sql">schema.sql</a> · 13 righe</li><li><a href="source/Statements.mira">Statements.mira</a> · 12 righe</li><li><a href="source/App.mira">App.mira</a> · 23 righe</li><li><a href="source/Protocol.mira">Protocol.mira</a> · 13 righe</li><li><a href="source/services.mira">services.mira</a> · 3 righe</li><li><a href="source/Client.mira">Client.mira</a> · 43 righe</li><li><a href="source/Project.mira">Project.mira</a> · 11 righe</li></ul><p><a href="application-guide.mira">Sorgente Mira Doc</a> · <a href="application-sources.mira">Dati Mira della build</a> · <a href="data.json">Indice JSON</a></p></main><footer><small>Mira · Documentazione centrale · Contenuto versionato nel repository</small></footer><script src="../offline.js?doc-build=d4126e3eb8dc" defer></script></body></html>
