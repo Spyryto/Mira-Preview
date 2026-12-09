@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="it"><head><script src="../../preview-context.js?v=1a0acee48bd3ed09b7a88b8f95ab36142d3c9d6d"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira · Projection Lab</title><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./projection-lab.css"><link rel="stylesheet" href="./cozy-labs.css"></head>
+<body><main class="projection-shell">
+<a href="./index.html">← Mira Studio</a>
+<header><p class="eyebrow">ESPERIMENTO · EDITING STRUTTURALE</p><h1>Projection Lab</h1><p>Seleziona un nodo e modifica la struttura, non la punteggiatura. Il programma viene verificato dal compilatore reale.</p></header>
+<section class="projection-panel" aria-label="Preferenze di visualizzazione">
+<label for="projection-style">Proiezione</label><select id="projection-style"><option value="mira">Mira</option><option value="php">PHP-like (solo visuale)</option><option value="math">Matematica</option></select>
+<label><input type="checkbox" id="projection-semicolon" checked> Mostra ;</label>
+</section>
+<section class="projection-panel">
+<h2>Programma</h2><label for="projection-sample">Esempio</label><select id="projection-sample"><option value="arithmetic">Aritmetica</option><option value="match">Match esaustivo</option><option value="composition">Composizione Integer / Text</option></select><div id="projection-code" class="projection-code" aria-label="Programma strutturale"></div>
+<p class="projection-note">Tocca un numero o un riferimento per modificarlo sul posto. Invio conferma e passa al prossimo buco; Tab e Maiusc+Tab navigano tra i buchi, Esc annulla. Frecce ← → tra nodi, ↑ padre, ↓ figlio. Digita + − * / per avvolgere. Nell’esempio Match digita mat sul risultato.</p>
+<div class="projection-actions" aria-label="Navigazione"><button data-nav="previous">←</button><button data-nav="parent">↑</button><button data-nav="child">↓</button><button data-nav="next">→</button><button id="projection-undo">Annulla</button><button id="projection-redo">Ripeti</button></div>
+</section>
+<section class="projection-panel" aria-label="Modifica selezione">
+<h2 id="projection-selection">Selezione</h2>
+<div class="projection-actions" aria-label="Composizione"><button data-wrap="+">+ </button><button data-wrap="-">−</button><button data-wrap="*">×</button><button data-wrap="/">÷</button><button id="projection-edit">Modifica</button><button id="projection-remove">Svuota</button></div>
+<p id="projection-message" role="status" aria-live="polite"></p>
+</section>
+<section class="projection-panel"><h2>Sorgente Mira</h2><p id="projection-check" role="status"></p><pre id="projection-export" data-code-language="mira"></pre><button id="projection-copy" disabled>Copia sorgente verificato</button></section>
+<details><summary>Limiti di questo incremento</summary><p>Sottoinsieme numerico e match generati da tipi somma noti al checker. Buchi Number, Integer e Text contestuali nel sottoinsieme; percorsi di massimo due funzioni unarie primitive. L’esempio di composizione usa il contratto host native code points (Text → Number) e validazione esplicita a Integer. Nessun salvataggio, import generale o benchmark UX. La tabella dei nodi è in memoria; non è un formato persistente.</p></details>
+</main><script src="./compiler.js"></script><script type="module" src="./projection-lab.js"></script><script type="module" src="./lab-highlight.js"></script></body></html>
