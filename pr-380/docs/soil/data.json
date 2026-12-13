@@ -23,7 +23,7 @@
       "lines": 91
     }
   ],
-  "performance": "measured",
+  "performance": "not-measured",
   "lessonImport": {
     "schemaVersion": 1,
     "scope": "Lesson Import, checked + tree shaking, emitted program UTF-8 bytes only",
