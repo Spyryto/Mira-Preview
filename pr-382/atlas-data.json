@@ -7,7 +7,7 @@
       "path": "scripts/build-studio.mjs",
       "group": "Tooling",
       "language": "JavaScript",
-      "lines": 376,
+      "lines": 380,
       "imports": [],
       "url": "https://github.com/Spyryto/Mira/blob/main/scripts/build-studio.mjs"
     },
