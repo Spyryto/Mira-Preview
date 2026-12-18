@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "status": "not-measured",
+  "reason": "Use the dedicated Mira Soil performance workflow (MIRA_MEASURE_DOCS=true).",
+  "revision": "39294f5517fb7caff7d63f53e92abbb6d9df9312",
+  "schema": {
+    "kind": "Record",
+    "fields": [
+      {
+        "name": "hours",
+        "type": {
+          "kind": "Number"
+        }
+      },
+      {
+        "name": "name",
+        "type": {
+          "kind": "Text"
+        }
+      },
+      {
+        "name": "paid",
+        "type": {
+          "kind": "Boolean"
+        }
+      },
+      {
+        "name": "tags",
+        "type": {
+          "kind": "List",
+          "item": {
+            "kind": "Text"
+          }
+        }
+      }
+    ],
+    "tail": null
+  },
+  "generated": {
+    "jsBytes": 943,
+    "phpBytes": 1048,
+    "nodes": 5
+  }
+}
