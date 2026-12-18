@@ -1,0 +1,13 @@
+lesson legacy js = 22351;
+lesson soil js = 27630;
+lesson legacy php = 30499;
+lesson soil php = 40385;
+storage benchmark rows = [["Non misurato","n.d.","n.d.","n.d.","n.d."]];
+storage compiler rows = [["Non misurato","n.d.","n.d.","n.d.","n.d.","n.d.","n.d."]];
+storage emitted rows = [["Non misurato","n.d.","n.d.","n.d.","n.d."]];
+storage representation rows = [["Non misurato","n.d.","n.d.","n.d."]];
+storage provider rows = [["Non misurato","n.d.","n.d.","n.d."]];
+json validation rows = [["Non misurato","n.d.","n.d.","n.d.","n.d."]];
+json validator sizes = [["JS","943"],["PHP","1048"]];
+json codec rows = [["Non misurato","n.d.","n.d.","n.d.","n.d."]];
+storage compiler status = "Non misurato in questa build.";

@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "status": "not-measured",
+  "reason": "Run scripts/benchmark-doc-islands.mjs after building Studio."
+}
