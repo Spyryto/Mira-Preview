@@ -3921,7 +3921,7 @@
           ]
         }
       },
-      "ideChecked": true
+      "ideChecked": false
     },
     {
       "id": "gui-keyed-descriptors",
@@ -7599,8 +7599,8 @@
       "signature": "public static function arithmetic(op:String,a:NumericRange,b:NumericRange):Null<NumericRange>",
       "description": "Membro pubblico di mira.types.NumericRange.",
       "path": "src/mira/types/NumericRange.hx",
-      "line": 111,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L111",
+      "line": 135,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L135",
       "parent": "mira.types.NumericRange"
     },
     {
@@ -7609,8 +7609,8 @@
       "signature": "public static function arithmeticBounds(op:String,a:NumericRange,b:NumericRange):Null<NumericRange>",
       "description": "Membro pubblico di mira.types.NumericRange.",
       "path": "src/mira/types/NumericRange.hx",
-      "line": 87,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L87",
+      "line": 104,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L104",
       "parent": "mira.types.NumericRange"
     },
     {
@@ -7639,8 +7639,8 @@
       "signature": "public function equal(other:NumericRange):Bool return implies(other) && other.implies(this); public static function ofType(type:Type):Null<NumericRange>",
       "description": "Membro pubblico di mira.types.NumericRange.",
       "path": "src/mira/types/NumericRange.hx",
-      "line": 116,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L116",
+      "line": 140,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L140",
       "parent": "mira.types.NumericRange"
     },
     {
@@ -7674,6 +7674,16 @@
       "parent": "mira.types.NumericRange"
     },
     {
+      "id": "mira.types.NumericRange.integralLiteral",
+      "kind": "method",
+      "signature": "public static function integralLiteral(text:String):Bool return ~/^(0|[1-9][0-9]*)(\\.0+)?$/.match(text); // Inputs must already be proved integral. public static function integralArithmetic(op:String,a:Null<NumericRange>,b:Null<NumericRange>,result:NumericRange):Bool",
+      "description": "Membro pubblico di mira.types.NumericRange.",
+      "path": "src/mira/types/NumericRange.hx",
+      "line": 83,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L83",
+      "parent": "mira.types.NumericRange"
+    },
+    {
       "id": "mira.types.NumericRange.intersect",
       "kind": "method",
       "signature": "public function intersect(other:NumericRange):NumericRange",
@@ -7689,8 +7699,8 @@
       "signature": "public static function literal(text:String):Null<NumericRange>",
       "description": "Membro pubblico di mira.types.NumericRange.",
       "path": "src/mira/types/NumericRange.hx",
-      "line": 82,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L82",
+      "line": 99,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L99",
       "parent": "mira.types.NumericRange"
     },
     {
@@ -7739,8 +7749,8 @@
       "signature": "public function predicate():String",
       "description": "Membro pubblico di mira.types.NumericRange.",
       "path": "src/mira/types/NumericRange.hx",
-      "line": 130,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L130",
+      "line": 154,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L154",
       "parent": "mira.types.NumericRange"
     },
     {
@@ -7749,8 +7759,8 @@
       "signature": "public function schema():Dynamic return",
       "description": "Membro pubblico di mira.types.NumericRange.",
       "path": "src/mira/types/NumericRange.hx",
-      "line": 137,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L137",
+      "line": 161,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx#L161",
       "parent": "mira.types.NumericRange"
     },
     {
@@ -8154,8 +8164,8 @@
       "signature": "class TypeChecker",
       "description": "Tipo dichiarato nel compilatore Haxe.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 20,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L20"
+      "line": 32,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L32"
     },
     {
       "id": "mira.types.TypeChecker.check",
@@ -8163,8 +8173,8 @@
       "signature": "public function check(program:Array<Definition>):Array<Dynamic>",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 104,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L104",
+      "line": 117,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L117",
       "parent": "mira.types.TypeChecker"
     },
     {
@@ -8173,8 +8183,8 @@
       "signature": "public function inspectSourceTypes(program:Array<Definition>):Dynamic",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 138,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L138",
+      "line": 151,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L151",
       "parent": "mira.types.TypeChecker"
     },
     {
@@ -8183,8 +8193,8 @@
       "signature": "public function new(origins:ExpressionOrigins,host:HostEnvironment,?guards:haxe.ds.ObjectMap<Dynamic,NumericGuard>,?visibility:TypeVisibility,?comparisons:haxe.ds.ObjectMap<Dynamic,ScalarComparison>,?scalarMatches:haxe.ds.ObjectMap<Dynamic,Array<NativeCase>>,?provenPresence:haxe.ds.ObjectMap<Dynamic,Bool>)",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 69,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L69",
+      "line": 82,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L82",
       "parent": "mira.types.TypeChecker"
     },
     {
@@ -8193,8 +8203,8 @@
       "signature": "public function publicSchema(type:Type):Dynamic return describe(visibility.view(type,null,prune)); // Preserve declared slot order, including unused or reordered parameters. public function publicAliasSchema(alias:mira.syntax.AliasTemplate):Dynamic",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 1554,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L1554",
+      "line": 2012,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L2012",
       "parent": "mira.types.TypeChecker"
     },
     {
@@ -8203,8 +8213,8 @@
       "signature": "public function scopeAt(program:Array<Definition>,line:Int,column:Int):Dynamic",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 169,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L169",
+      "line": 182,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L182",
       "parent": "mira.types.TypeChecker"
     },
     {
@@ -8213,8 +8223,8 @@
       "signature": "public function specialize(program:Array<Definition>,name:String,args:Array<Type>):Dynamic",
       "description": "Membro pubblico di mira.types.TypeChecker.",
       "path": "src/mira/types/TypeChecker.hx",
-      "line": 185,
-      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L185",
+      "line": 198,
+      "sourceUrl": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/TypeChecker.hx#L198",
       "parent": "mira.types.TypeChecker"
     },
     {

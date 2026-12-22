@@ -191,6 +191,9 @@ class haxe_IMap {
 }
 haxe_IMap.__name__ = true;
 haxe_IMap.__isInterface__ = true;
+Object.assign(haxe_IMap.prototype, {
+	__class__: haxe_IMap
+});
 class haxe_Exception extends Error {
 	constructor(message,previous,native) {
 		super(message);
@@ -612,6 +615,9 @@ class haxe_ds_IntMap {
 	constructor() {
 		this.h = { };
 	}
+	get(key) {
+		return this.h[key];
+	}
 	remove(key) {
 		if(!this.h.hasOwnProperty(key)) {
 			return false;
@@ -642,6 +648,18 @@ class haxe_ds_ObjectMap {
 		this.h[id] = value;
 		this.h.__keys__[id] = key;
 	}
+	get(key) {
+		return this.h[key.__id__];
+	}
+	keys() {
+		let a = [];
+		for( var key in this.h.__keys__ ) {
+		if(this.h.hasOwnProperty(key)) {
+			a.push(this.h.__keys__[key]);
+		}
+		}
+		return new haxe_iterators_ArrayIterator(a);
+	}
 }
 haxe_ds_ObjectMap.__name__ = true;
 haxe_ds_ObjectMap.__interfaces__ = [haxe_IMap];
@@ -651,6 +669,12 @@ Object.assign(haxe_ds_ObjectMap.prototype, {
 class haxe_ds_StringMap {
 	constructor() {
 		this.h = Object.create(null);
+	}
+	get(key) {
+		return this.h[key];
+	}
+	keys() {
+		return new haxe_ds__$StringMap_StringMapKeyIterator(this.h);
 	}
 	iterator() {
 		return new haxe_ds__$StringMap_StringMapValueIterator(this.h);
@@ -665,6 +689,24 @@ haxe_ds_StringMap.__name__ = true;
 haxe_ds_StringMap.__interfaces__ = [haxe_IMap];
 Object.assign(haxe_ds_StringMap.prototype, {
 	__class__: haxe_ds_StringMap
+});
+class haxe_ds__$StringMap_StringMapKeyIterator {
+	constructor(h) {
+		this.h = h;
+		this.keys = Object.keys(h);
+		this.length = this.keys.length;
+		this.current = 0;
+	}
+	hasNext() {
+		return this.current < this.length;
+	}
+	next() {
+		return this.keys[this.current++];
+	}
+}
+haxe_ds__$StringMap_StringMapKeyIterator.__name__ = true;
+Object.assign(haxe_ds__$StringMap_StringMapKeyIterator.prototype, {
+	__class__: haxe_ds__$StringMap_StringMapKeyIterator
 });
 class haxe_ds__$StringMap_StringMapValueIterator {
 	constructor(h) {
@@ -11796,6 +11838,42 @@ class mira_types_NumericRange {
 			return null;
 		}
 	}
+	static integralLiteral(text) {
+		return new EReg("^(0|[1-9][0-9]*)(\\.0+)?$","").match(text);
+	}
+	static integralArithmetic(op,a,b,result) {
+		if(a == null || b == null || !result.portable()) {
+			return false;
+		}
+		switch(op) {
+		case "%":
+			if(a.low == a.high && b.low == b.high) {
+				return b.low != 0;
+			} else {
+				return false;
+			}
+			break;
+		case "*":case "+":case "-":
+			return true;
+		case "/":
+			if(b.low == b.high && b.low != 0) {
+				if(Math.abs(b.low) != 1) {
+					if(a.low == a.high) {
+						return a.low % b.low == 0;
+					} else {
+						return false;
+					}
+				} else {
+					return true;
+				}
+			} else {
+				return false;
+			}
+			break;
+		default:
+			return false;
+		}
+	}
 	static literal(text) {
 		let result = mira_types_NumericRange.literalBounds(text);
 		if(result != null && result.portable()) {
@@ -11808,8 +11886,19 @@ class mira_types_NumericRange {
 		if(!a.portable() || !b.portable()) {
 			return null;
 		}
-		if(op == "/" && b.low <= 0 && b.high >= 0) {
+		if((op == "/" || op == "%") && b.low <= 0 && b.high >= 0) {
 			return null;
+		}
+		if(op == "%") {
+			if(a.low != a.high || b.low != b.high) {
+				return null;
+			}
+			let value = a.low % b.low;
+			if(isFinite(value)) {
+				return new mira_types_NumericRange(value,value,true,true);
+			} else {
+				return null;
+			}
 		}
 		let low = Infinity;
 		let high = -Infinity;
@@ -12253,6 +12342,7 @@ class mira_types_TypeChecker {
 		this.scalarEncodings = new haxe_ds_StringMap();
 		this.wideObservations = new haxe_ds_ObjectMap();
 		this.integers = new haxe_ds_ObjectMap();
+		this.globalIntegerRanges = new haxe_ds_StringMap();
 		this.globalLengths = new haxe_ds_StringMap();
 		this.lengthFacts = new haxe_ds_ObjectMap();
 		this.globalTextFacts = new haxe_ds_StringMap();
@@ -13178,6 +13268,694 @@ class mira_types_TypeChecker {
 			}
 		}
 	}
+	peek(type) {
+		let current = type;
+		while(true) if(current._hx_index == 13) {
+			let id = current.id;
+			if(this.bindings.h.hasOwnProperty(id)) {
+				current = this.bindings.h[id];
+			} else {
+				return current;
+			}
+		} else {
+			return current;
+		}
+	}
+	numericCommon(types,onWiden) {
+		if(types.length == 0) {
+			return null;
+		}
+		let number = false;
+		let integer = false;
+		let _g = 0;
+		while(_g < types.length) {
+			let type = types[_g];
+			++_g;
+			switch(this.peek(type)._hx_index) {
+			case 9:
+				number = true;
+				break;
+			case 10:
+				integer = true;
+				break;
+			default:
+				return null;
+			}
+		}
+		if(onWiden != null && number && integer) {
+			onWiden();
+		}
+		if(number) {
+			return mira_types_Type.NumberType;
+		} else {
+			return mira_types_Type.IntegerType;
+		}
+	}
+	joinShape(types,seed,leaf,onWiden) {
+		let numeric = this.numericCommon(types,onWiden);
+		if(numeric != null) {
+			return numeric;
+		}
+		if(types.length > 1) {
+			let _g = this.peek(types[0]);
+			switch(_g._hx_index) {
+			case 14:
+				let _g1 = _g.item;
+				let elements = [];
+				let _g2 = 0;
+				while(_g2 < types.length) {
+					let type = types[_g2];
+					++_g2;
+					let _g = this.peek(type);
+					if(_g._hx_index == 14) {
+						let item = _g.item;
+						elements.push(item);
+					} else {
+						return leaf(types,seed);
+					}
+				}
+				return mira_types_Type.ListType(this.joinShape(elements,elements[0],leaf,onWiden));
+			case 17:
+				let _g3 = _g.fields;
+				let _g4 = _g.tail;
+				let shapes = [];
+				let _g5 = 0;
+				while(_g5 < types.length) {
+					let type = types[_g5];
+					++_g5;
+					let _g = this.peek(type);
+					if(_g._hx_index == 17) {
+						let _g1 = _g.fields;
+						let _g2 = _g.tail;
+						let shape = this.row(type,true);
+						if(shape.tail != null) {
+							return leaf(types,seed);
+						}
+						shapes.push(shape.fields);
+					} else {
+						return leaf(types,seed);
+					}
+				}
+				let _g6 = [];
+				let h = shapes[0].h;
+				let key_h = h;
+				let key_keys = Object.keys(h);
+				let key_length = key_keys.length;
+				let key_current = 0;
+				while(key_current < key_length) {
+					let key = key_keys[key_current++];
+					_g6.push(key);
+				}
+				let keys = _g6;
+				keys.sort(Reflect.compare);
+				let _g7 = 0;
+				while(_g7 < shapes.length) {
+					let shape = shapes[_g7];
+					++_g7;
+					if(Lambda.count(shape) != keys.length) {
+						return leaf(types,seed);
+					}
+					let _g = 0;
+					while(_g < keys.length) {
+						let key = keys[_g];
+						++_g;
+						if(!Object.prototype.hasOwnProperty.call(shape.h,key)) {
+							return leaf(types,seed);
+						}
+					}
+				}
+				let fields = new haxe_ds_StringMap();
+				let _g8 = 0;
+				while(_g8 < keys.length) {
+					let key = keys[_g8];
+					++_g8;
+					let _g = [];
+					let _g1 = 0;
+					while(_g1 < shapes.length) {
+						let shape = shapes[_g1];
+						++_g1;
+						_g.push(shape.h[key]);
+					}
+					let alternatives = _g;
+					let value = this.joinShape(alternatives,alternatives[0],leaf,onWiden);
+					fields.h[key] = value;
+				}
+				return mira_types_Type.RecordType(fields,null);
+			default:
+			}
+		}
+		return leaf(types,seed);
+	}
+	joinResults(types,expressions,seed) {
+		let _gthis = this;
+		return this.joinShape(types,seed,function(alternatives,initial) {
+			let _g = 0;
+			let _g1 = alternatives.length;
+			while(_g < _g1) {
+				let i = _g++;
+				if(expressions == null) {
+					_gthis.unify(initial,alternatives[i]);
+				} else {
+					_gthis.unifyAt(initial,alternatives[i],expressions[i]);
+				}
+			}
+			return initial;
+		});
+	}
+	sameConcrete(a,b) {
+		let _gthis = this;
+		let sameArguments = function(xs,ys) {
+			if(xs.length != ys.length) {
+				return false;
+			}
+			let _g = 0;
+			let _g1 = xs.length;
+			while(_g < _g1) {
+				let i = _g++;
+				if(!_gthis.sameConcrete(xs[i],ys[i])) {
+					return false;
+				}
+			}
+			return true;
+		};
+		let sameFields = function(xs,ys) {
+			if(Lambda.count(xs) != Lambda.count(ys)) {
+				return false;
+			}
+			let h = xs.h;
+			let _g_h = h;
+			let _g_keys = Object.keys(h);
+			let _g_length = _g_keys.length;
+			let _g_current = 0;
+			while(_g_current < _g_length) {
+				let key = _g_keys[_g_current++];
+				let _g_key = key;
+				let _g_value = _g_h[key];
+				let key1 = _g_key;
+				let value = _g_value;
+				if(!Object.prototype.hasOwnProperty.call(ys.h,key1) || !_gthis.sameConcrete(value,ys.h[key1])) {
+					return false;
+				}
+			}
+			return true;
+		};
+		let _g = this.peek(a);
+		let _g1 = this.peek(b);
+		switch(_g._hx_index) {
+		case 0:
+			let _g2 = _g.base;
+			if(_g1._hx_index == 0) {
+				let _g2 = _g1.base;
+				let y = _g1.name;
+				let x = _g.name;
+				return x == y;
+			} else {
+				return false;
+			}
+			break;
+		case 1:
+			if(_g1._hx_index == 1) {
+				let y = _g1.name;
+				let ys = _g1.$arguments;
+				let xs = _g.$arguments;
+				let x = _g.name;
+				if(x == y) {
+					return sameArguments(xs,ys);
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+			break;
+		case 2:
+			let _g3 = _g.base;
+			if(_g1._hx_index == 2) {
+				let _g2 = _g1.base;
+				let y = _g1.name;
+				let ys = _g1.$arguments;
+				let xs = _g.$arguments;
+				let x = _g.name;
+				if(x == y) {
+					return sameArguments(xs,ys);
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+			break;
+		case 3:
+			let _g4 = _g.name;
+			let _g5 = _g.alternatives;
+			let _g6 = _g.$arguments;
+			switch(_g1._hx_index) {
+			case 3:
+				let _g7 = _g1.alternatives;
+				let y = _g1.name;
+				let ys = _g1.$arguments;
+				let xs = _g6;
+				let x = _g4;
+				if(x == y) {
+					return sameArguments(xs,ys);
+				} else {
+					return false;
+				}
+				break;
+			case 4:
+				let _g8 = _g1.template;
+				let y1 = _g1.name;
+				let ys1 = _g1.$arguments;
+				let xs1 = _g6;
+				let x1 = _g4;
+				if(x1 == y1) {
+					return sameArguments(xs1,ys1);
+				} else {
+					return false;
+				}
+				break;
+			default:
+				return false;
+			}
+			break;
+		case 4:
+			let _g9 = _g.name;
+			let _g10 = _g.template;
+			let _g11 = _g.$arguments;
+			switch(_g1._hx_index) {
+			case 3:
+				let _g12 = _g1.alternatives;
+				let y2 = _g1.name;
+				let ys2 = _g1.$arguments;
+				let xs2 = _g11;
+				let x2 = _g9;
+				if(x2 == y2) {
+					return sameArguments(xs2,ys2);
+				} else {
+					return false;
+				}
+				break;
+			case 4:
+				let _g13 = _g1.template;
+				let y3 = _g1.name;
+				let ys3 = _g1.$arguments;
+				let xs3 = _g11;
+				let x3 = _g9;
+				if(x3 == y3) {
+					return sameArguments(xs3,ys3);
+				} else {
+					return false;
+				}
+				break;
+			default:
+				return false;
+			}
+			break;
+		case 5:
+			if(_g1._hx_index == 5) {
+				let y = _g1.base;
+				let s = _g1.range;
+				let r = _g.range;
+				let x = _g.base;
+				if(r.equal(s)) {
+					return this.sameConcrete(x,y);
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+			break;
+		case 6:
+			if(_g1._hx_index == 6) {
+				let y = _g1.base;
+				let s = _g1.choices;
+				let r = _g.choices;
+				let x = _g.base;
+				if(r.equal(s)) {
+					return this.sameConcrete(x,y);
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+			break;
+		case 7:
+			let _g14 = _g.name;
+			if(_g1._hx_index == 7) {
+				let _g2 = _g1.name;
+				let y = _g1.machine;
+				let x = _g.machine;
+				return x.equal(y);
+			} else {
+				return false;
+			}
+			break;
+		case 9:
+			if(_g1._hx_index == 9) {
+				return true;
+			} else {
+				return false;
+			}
+			break;
+		case 10:
+			if(_g1._hx_index == 10) {
+				return true;
+			} else {
+				return false;
+			}
+			break;
+		case 11:
+			if(_g1._hx_index == 11) {
+				return true;
+			} else {
+				return false;
+			}
+			break;
+		case 12:
+			if(_g1._hx_index == 12) {
+				return true;
+			} else {
+				return false;
+			}
+			break;
+		case 14:
+			if(_g1._hx_index == 14) {
+				let y = _g1.item;
+				let x = _g.item;
+				return this.sameConcrete(x,y);
+			} else {
+				return false;
+			}
+			break;
+		case 15:
+			if(_g1._hx_index == 15) {
+				let y = _g1.base;
+				let s = _g1.length;
+				let r = _g.length;
+				let x = _g.base;
+				if(r.equal(s)) {
+					return this.sameConcrete(x,y);
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+			break;
+		case 16:
+			if(_g1._hx_index == 16) {
+				let ys = _g1.parameters;
+				let y = _g1.result;
+				let x = _g.result;
+				let xs = _g.parameters;
+				if(sameArguments(xs,ys)) {
+					return this.sameConcrete(x,y);
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+			break;
+		case 17:
+			let _g15 = _g.fields;
+			let _g16 = _g.tail;
+			if(_g1._hx_index == 17) {
+				let _g = _g1.fields;
+				let _g2 = _g1.tail;
+				let x = this.row(a,true);
+				let y = this.row(b,true);
+				if(x.tail == null && y.tail == null) {
+					return sameFields(x.fields,y.fields);
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+			break;
+		case 18:
+			if(_g1._hx_index == 18) {
+				let br = _g1.required;
+				let bo = _g1.optional;
+				let ao = _g.optional;
+				let ar = _g.required;
+				if(sameFields(ar,br)) {
+					return sameFields(ao,bo);
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+			break;
+		default:
+			return false;
+		}
+	}
+	covariantJoinCandidate(types,root) {
+		let widened = false;
+		let established = true;
+		let evidence = null;
+		let _gthis = this;
+		let flexible = function(id) {
+			if(id != root && !_gthis.rigid.h.hasOwnProperty(id) && !_gthis.lacks.h.hasOwnProperty(id) && !_gthis.scalarEq.h.hasOwnProperty(id)) {
+				return !_gthis.guiState.h.hasOwnProperty(id);
+			} else {
+				return false;
+			}
+		};
+		let component = function(id) {
+			if(evidence == null) {
+				evidence = new haxe_ds_IntMap();
+			}
+			let item = evidence.h[id];
+			if(item == null) {
+				item = { parent : id, upper : null, mixedNumeric : false};
+				evidence.h[id] = item;
+			}
+			while(item.parent != id) {
+				id = item.parent;
+				item = evidence.h[id];
+			}
+			return item;
+		};
+		let addUpper = function(item,bound) {
+			if(!_gthis.sameConcrete(bound,bound)) {
+				return false;
+			}
+			if(item.upper == null) {
+				item.upper = bound;
+				return true;
+			}
+			let _g = item.upper;
+			if(_g == null) {
+				return _gthis.sameConcrete(item.upper,bound);
+			} else {
+				switch(_g._hx_index) {
+				case 9:
+					if(bound._hx_index == 10) {
+						item.upper = mira_types_Type.IntegerType;
+						item.mixedNumeric = true;
+						widened = true;
+						return true;
+					} else {
+						return _gthis.sameConcrete(item.upper,bound);
+					}
+					break;
+				case 10:
+					if(bound._hx_index == 9) {
+						item.upper = mira_types_Type.IntegerType;
+						item.mixedNumeric = true;
+						widened = true;
+						return true;
+					} else {
+						return _gthis.sameConcrete(item.upper,bound);
+					}
+					break;
+				default:
+					return _gthis.sameConcrete(item.upper,bound);
+				}
+			}
+		};
+		let relate = function(a,b) {
+			let x = _gthis.peek(a);
+			let y = _gthis.peek(b);
+			if(x._hx_index == 13) {
+				let _g = x.id;
+				if(y._hx_index == 13) {
+					let _g1 = y.id;
+					let j = _g1;
+					let i = _g;
+					if(flexible(i) && flexible(j)) {
+						let left = component(i);
+						let right = component(j);
+						if(left.parent == right.parent) {
+							return true;
+						} else {
+							let keep = left.parent < right.parent ? left : right;
+							let drop = left.parent < right.parent ? right : left;
+							if(drop.upper != null && !addUpper(keep,drop.upper)) {
+								return false;
+							} else {
+								keep.mixedNumeric = keep.mixedNumeric || drop.mixedNumeric;
+								drop.parent = keep.parent;
+								return true;
+							}
+						}
+					} else {
+						let i = _g;
+						if(flexible(i)) {
+							return addUpper(component(i),y);
+						} else {
+							let j = _g1;
+							if(flexible(j)) {
+								return addUpper(component(j),x);
+							} else {
+								return _gthis.sameConcrete(x,y);
+							}
+						}
+					}
+				} else {
+					let i = _g;
+					if(flexible(i)) {
+						return addUpper(component(i),y);
+					} else {
+						return _gthis.sameConcrete(x,y);
+					}
+				}
+			} else if(y._hx_index == 13) {
+				let j = y.id;
+				if(flexible(j)) {
+					return addUpper(component(j),x);
+				} else {
+					return _gthis.sameConcrete(x,y);
+				}
+			} else {
+				return _gthis.sameConcrete(x,y);
+			}
+		};
+		let noteWiden = function() {
+			widened = true;
+		};
+		let leaf = null;
+		leaf = function(alternatives,seed) {
+			if(!established) {
+				return seed;
+			}
+			let unknown = [];
+			let known = [];
+			let _g = 0;
+			while(_g < alternatives.length) {
+				let type = alternatives[_g];
+				++_g;
+				let _g1 = _gthis.peek(type);
+				if(_g1._hx_index == 13) {
+					let id = _g1.id;
+					if(flexible(id)) {
+						unknown.push(_gthis.peek(type));
+					} else {
+						known.push(type);
+					}
+				} else {
+					known.push(type);
+				}
+			}
+			if(unknown.length == 0) {
+				let _g = 0;
+				while(_g < alternatives.length) {
+					let type = alternatives[_g];
+					++_g;
+					if(!_gthis.sameConcrete(seed,type)) {
+						established = false;
+					}
+				}
+				return seed;
+			}
+			let anchor = known.length == 0 ? unknown[0] : known.length == 1 ? known[0] : _gthis.joinShape(known,known[0],leaf,noteWiden);
+			let _g1 = 0;
+			while(_g1 < unknown.length) {
+				let type = unknown[_g1];
+				++_g1;
+				if(!relate(type,anchor)) {
+					established = false;
+				}
+			}
+			return anchor;
+		};
+		let materialize = null;
+		materialize = function(type) {
+			let value = _gthis.peek(type);
+			switch(value._hx_index) {
+			case 13:
+				let id = value.id;
+				if(evidence != null && evidence.h.hasOwnProperty(id)) {
+					let item = component(id);
+					if(item.upper == null) {
+						return mira_types_Type.Variable(item.parent);
+					} else {
+						return item.upper;
+					}
+				} else {
+					return value;
+				}
+				break;
+			case 14:
+				let item = value.item;
+				return mira_types_Type.ListType(materialize(item));
+			case 17:
+				if(value.tail == null) {
+					let fields = value.fields;
+					let _g = new haxe_ds_StringMap();
+					let h = fields.h;
+					let _g_h = h;
+					let _g_keys = Object.keys(h);
+					let _g_length = _g_keys.length;
+					let _g_current = 0;
+					while(_g_current < _g_length) {
+						let key = _g_keys[_g_current++];
+						let _g_key = key;
+						let _g_value = _g_h[key];
+						let key1 = _g_key;
+						let field = _g_value;
+						let value = materialize(field);
+						_g.h[key1] = value;
+					}
+					return mira_types_Type.RecordType(_g,null);
+				} else {
+					return value;
+				}
+				break;
+			default:
+				return value;
+			}
+		};
+		let candidate = this.joinShape(types,types[0],leaf,noteWiden);
+		if(!widened || !established) {
+			return null;
+		}
+		let narrow = null;
+		if(evidence != null) {
+			let id = evidence.keys();
+			while(id.hasNext()) {
+				let id1 = id.next();
+				if(component(id1).mixedNumeric) {
+					if(narrow == null) {
+						narrow = [];
+					}
+					narrow.push(id1);
+				}
+			}
+		}
+		if(narrow != null) {
+			narrow.sort(function(a,b) {
+				return a - b;
+			});
+		}
+		return { type : evidence == null ? candidate : materialize(candidate), narrow : narrow};
+	}
 	representation(type) {
 		let visible = this.visibility.reveal(this.prune(type),this.moduleOwner);
 		switch(visible._hx_index) {
@@ -13208,6 +13986,59 @@ class mira_types_TypeChecker {
 			return this.representation(base4);
 		default:
 			return visible;
+		}
+	}
+	acceptNumericShape(expected,actual) {
+		let wanted = this.prune(expected);
+		let given = this.prune(actual);
+		switch(wanted._hx_index) {
+		case 9:
+			if(given._hx_index != 10) {
+				this.unify(wanted,given);
+			}
+			break;
+		case 14:
+			if(given._hx_index == 14) {
+				let y = given.item;
+				let x = wanted.item;
+				this.acceptNumericShape(x,y);
+			} else {
+				this.unify(wanted,given);
+			}
+			break;
+		case 16:
+			if(given._hx_index == 16) {
+				let ys = given.parameters;
+				let y = given.result;
+				let x = wanted.result;
+				let xs = wanted.parameters;
+				if(xs.length != ys.length) {
+					this.fail("function arity mismatch");
+				}
+				let _g = 0;
+				let _g1 = xs.length;
+				while(_g < _g1) {
+					let i = _g++;
+					this.acceptNumericShape(ys[i],xs[i]);
+				}
+				this.acceptNumericShape(x,y);
+			} else {
+				this.unify(wanted,given);
+			}
+			break;
+		case 17:
+			let _g = wanted.fields;
+			let _g1 = wanted.tail;
+			if(given._hx_index == 17) {
+				let _g = given.fields;
+				let _g1 = given.tail;
+				this.unifyRecords(wanted,given,true);
+			} else {
+				this.unify(wanted,given);
+			}
+			break;
+		default:
+			this.unify(wanted,given);
 		}
 	}
 	accept(expected,actual) {
@@ -13694,99 +14525,195 @@ class mira_types_TypeChecker {
 				this.proveLength(length6,given,null);
 			}
 			break;
-		case 18:
-			let _g120 = wanted.required;
-			let _g121 = wanted.optional;
+		case 16:
+			let _g120 = wanted.parameters;
+			let _g121 = wanted.result;
 			switch(given._hx_index) {
 			case 0:
 				let _g122 = given.name;
-				let _g123 = given.base;
-				let optional = _g121;
-				let required = _g120;
-				this.acceptOptionalRecord(required,optional,given);
+				let base40 = given.base;
+				this.accept(wanted,base40);
 				break;
 			case 2:
-				let _g124 = given.name;
-				let _g125 = given.base;
-				let _g126 = given.$arguments;
-				let optional1 = _g121;
-				let required1 = _g120;
-				this.acceptOptionalRecord(required1,optional1,given);
+				let _g123 = given.name;
+				let _g124 = given.$arguments;
+				let base41 = given.base;
+				this.accept(wanted,base41);
 				break;
 			case 5:
-				let _g127 = given.base;
-				let _g128 = given.range;
-				let optional2 = _g121;
-				let required2 = _g120;
-				this.acceptOptionalRecord(required2,optional2,given);
+				let _g125 = given.range;
+				let base42 = given.base;
+				this.accept(wanted,base42);
 				break;
 			case 6:
-				let _g129 = given.base;
-				let _g130 = given.choices;
-				let optional3 = _g121;
-				let required3 = _g120;
-				this.acceptOptionalRecord(required3,optional3,given);
+				let _g126 = given.choices;
+				let base43 = given.base;
+				this.accept(wanted,base43);
 				break;
 			case 7:
-				let _g131 = given.name;
-				let _g132 = given.machine;
-				let optional4 = _g121;
-				let required4 = _g120;
-				this.acceptOptionalRecord(required4,optional4,given);
+				let _g127 = given.name;
+				let _g128 = given.machine;
+				this.accept(wanted,mira_types_Type.TextType);
 				break;
 			case 13:
-				let _g133 = given.id;
+				let _g129 = given.id;
 				this.unify(wanted,given);
 				break;
 			case 15:
-				let _g134 = given.base;
-				let _g135 = given.length;
-				let optional5 = _g121;
-				let required5 = _g120;
+				let _g130 = given.length;
+				let base44 = given.base;
+				this.accept(wanted,base44);
+				break;
+			case 16:
+				let _g131 = given.parameters;
+				let _g132 = given.result;
+				this.acceptNumericShape(wanted,given);
+				break;
+			default:
+				this.unify(wanted,given);
+			}
+			break;
+		case 17:
+			let _g133 = wanted.fields;
+			let _g134 = wanted.tail;
+			switch(given._hx_index) {
+			case 0:
+				let _g135 = given.name;
+				let base45 = given.base;
+				this.accept(wanted,base45);
+				break;
+			case 2:
+				let _g136 = given.name;
+				let _g137 = given.$arguments;
+				let base46 = given.base;
+				this.accept(wanted,base46);
+				break;
+			case 5:
+				let _g138 = given.range;
+				let base47 = given.base;
+				this.accept(wanted,base47);
+				break;
+			case 6:
+				let _g139 = given.choices;
+				let base48 = given.base;
+				this.accept(wanted,base48);
+				break;
+			case 7:
+				let _g140 = given.name;
+				let _g141 = given.machine;
+				this.accept(wanted,mira_types_Type.TextType);
+				break;
+			case 13:
+				let _g142 = given.id;
+				this.unify(wanted,given);
+				break;
+			case 15:
+				let _g143 = given.length;
+				let base49 = given.base;
+				this.accept(wanted,base49);
+				break;
+			case 17:
+				let _g144 = given.fields;
+				let _g145 = given.tail;
+				this.unifyRecords(wanted,given,true);
+				break;
+			default:
+				this.unify(wanted,given);
+			}
+			break;
+		case 18:
+			let _g146 = wanted.required;
+			let _g147 = wanted.optional;
+			switch(given._hx_index) {
+			case 0:
+				let _g148 = given.name;
+				let _g149 = given.base;
+				let optional = _g147;
+				let required = _g146;
+				this.acceptOptionalRecord(required,optional,given);
+				break;
+			case 2:
+				let _g150 = given.name;
+				let _g151 = given.base;
+				let _g152 = given.$arguments;
+				let optional1 = _g147;
+				let required1 = _g146;
+				this.acceptOptionalRecord(required1,optional1,given);
+				break;
+			case 5:
+				let _g153 = given.base;
+				let _g154 = given.range;
+				let optional2 = _g147;
+				let required2 = _g146;
+				this.acceptOptionalRecord(required2,optional2,given);
+				break;
+			case 6:
+				let _g155 = given.base;
+				let _g156 = given.choices;
+				let optional3 = _g147;
+				let required3 = _g146;
+				this.acceptOptionalRecord(required3,optional3,given);
+				break;
+			case 7:
+				let _g157 = given.name;
+				let _g158 = given.machine;
+				let optional4 = _g147;
+				let required4 = _g146;
+				this.acceptOptionalRecord(required4,optional4,given);
+				break;
+			case 13:
+				let _g159 = given.id;
+				this.unify(wanted,given);
+				break;
+			case 15:
+				let _g160 = given.base;
+				let _g161 = given.length;
+				let optional5 = _g147;
+				let required5 = _g146;
 				this.acceptOptionalRecord(required5,optional5,given);
 				break;
 			default:
-				let optional6 = _g121;
-				let required6 = _g120;
+				let optional6 = _g147;
+				let required6 = _g146;
 				this.acceptOptionalRecord(required6,optional6,given);
 			}
 			break;
 		default:
 			switch(given._hx_index) {
 			case 0:
-				let _g136 = given.name;
-				let base40 = given.base;
-				this.accept(wanted,base40);
+				let _g162 = given.name;
+				let base50 = given.base;
+				this.accept(wanted,base50);
 				break;
 			case 2:
-				let _g137 = given.name;
-				let _g138 = given.$arguments;
-				let base41 = given.base;
-				this.accept(wanted,base41);
+				let _g163 = given.name;
+				let _g164 = given.$arguments;
+				let base51 = given.base;
+				this.accept(wanted,base51);
 				break;
 			case 5:
-				let _g139 = given.range;
-				let base42 = given.base;
-				this.accept(wanted,base42);
+				let _g165 = given.range;
+				let base52 = given.base;
+				this.accept(wanted,base52);
 				break;
 			case 6:
-				let _g140 = given.choices;
-				let base43 = given.base;
-				this.accept(wanted,base43);
+				let _g166 = given.choices;
+				let base53 = given.base;
+				this.accept(wanted,base53);
 				break;
 			case 7:
-				let _g141 = given.name;
-				let _g142 = given.machine;
+				let _g167 = given.name;
+				let _g168 = given.machine;
 				this.accept(wanted,mira_types_Type.TextType);
 				break;
 			case 13:
-				let _g143 = given.id;
+				let _g169 = given.id;
 				this.unify(wanted,given);
 				break;
 			case 15:
-				let _g144 = given.length;
-				let base44 = given.base;
-				this.accept(wanted,base44);
+				let _g170 = given.length;
+				let base54 = given.base;
+				this.accept(wanted,base54);
 				break;
 			default:
 				this.unify(wanted,given);
@@ -13917,7 +14844,7 @@ class mira_types_TypeChecker {
 			if(expected == null) {
 				this.fail("unknown record field " + key);
 			}
-			this.unify(expected,Object.prototype.hasOwnProperty.call(present.h,key) ? present.h[key] : maybe.h[key]);
+			this.acceptNumericShape(expected,Object.prototype.hasOwnProperty.call(present.h,key) ? present.h[key] : maybe.h[key]);
 		}
 	}
 	constructAnnotated(expected,actual,expr) {
@@ -14362,15 +15289,27 @@ class mira_types_TypeChecker {
 		}
 		return mira_types_Type.RecordType(fields,tail);
 	}
-	row(type) {
+	row(type,readOnly) {
+		if(readOnly == null) {
+			readOnly = false;
+		}
+		if(readOnly) {
+			let _g = this.peek(type);
+			if(_g._hx_index == 17) {
+				if(_g.tail == null) {
+					let fields = _g.fields;
+					return { fields : fields, tail : null};
+				}
+			}
+		}
 		let fields = new haxe_ds_StringMap();
 		let current = type;
 		while(current != null) {
-			let _g = this.prune(current);
+			let _g = readOnly ? this.peek(current) : this.prune(current);
 			switch(_g._hx_index) {
 			case 13:
 				let _g1 = _g.id;
-				return { fields : fields, tail : this.prune(current)};
+				return { fields : fields, tail : readOnly ? this.peek(current) : this.prune(current)};
 			case 17:
 				let part = _g.fields;
 				let tail = _g.tail;
@@ -14398,9 +15337,12 @@ class mira_types_TypeChecker {
 		}
 		return { fields : fields, tail : null};
 	}
-	unifyRecords(a,b) {
-		let x = this.row(a);
-		let y = this.row(b);
+	unifyRecords(a,b,directional) {
+		if(directional == null) {
+			directional = false;
+		}
+		let x = this.row(a,true);
+		let y = this.row(b,true);
 		let onlyX = new haxe_ds_StringMap();
 		let onlyY = new haxe_ds_StringMap();
 		let h = x.fields.h;
@@ -14415,7 +15357,11 @@ class mira_types_TypeChecker {
 			let key1 = _g_key;
 			let value = _g_value;
 			if(Object.prototype.hasOwnProperty.call(y.fields.h,key1)) {
-				this.unify(value,y.fields.h[key1]);
+				if(directional) {
+					this.acceptNumericShape(value,y.fields.h[key1]);
+				} else {
+					this.unify(value,y.fields.h[key1]);
+				}
 			} else {
 				onlyX.h[key1] = value;
 			}
@@ -14808,8 +15754,16 @@ class mira_types_TypeChecker {
 			return false;
 		}
 	}
+	integerBindingRange(type,expr) {
+		if(mira_types_NumericRange.integerType(this.prune(type)) && this.integers.h.__keys__[expr.__id__] != null) {
+			return this.ranges.h[expr.__id__];
+		} else {
+			return null;
+		}
+	}
 	localScheme(expr,type,scope) {
 		let scheme = this.mono(type,this.presentFields.h[expr.__id__],this.textFacts.h[expr.__id__],this.lengthFacts.h[expr.__id__]);
+		scheme.narrowed = this.integerBindingRange(type,expr);
 		if(!this.isValue(expr)) {
 			return scheme;
 		}
@@ -14985,7 +15939,22 @@ class mira_types_TypeChecker {
 				let value = this.mono(params[i]);
 				scope.h[key] = value;
 			}
-			let body = this.infer(d.body,scope);
+			let context;
+			if(d.resultAnnotation == null) {
+				context = null;
+			} else {
+				let _g = this.active.h[name];
+				if(_g == null) {
+					context = this.active.h[name];
+				} else if(_g._hx_index == 16) {
+					let _g1 = _g.parameters;
+					let result = _g.result;
+					context = d.isFunction() ? result : this.active.h[name];
+				} else {
+					context = this.active.h[name];
+				}
+			}
+			let body = this.infer(d.body,scope,context);
 			let type = d.isFunction() ? mira_types_Type.FunctionType(params,body) : body;
 			if(d.resultAnnotationOrigin != null) {
 				this.origin = d.resultAnnotationOrigin;
@@ -15014,6 +15983,12 @@ class mira_types_TypeChecker {
 			}
 			if(!d.isFunction() && this.lengthFacts.h.__keys__[d.body.__id__] != null) {
 				this.globalLengths.h[name] = this.lengthFacts.h[d.body.__id__];
+			}
+			if(!d.isFunction()) {
+				let range = this.integerBindingRange(this.active.h[name],d.body);
+				if(range != null) {
+					this.globalIntegerRanges.h[name] = range;
+				}
 			}
 		}
 		let _g2 = 0;
@@ -15077,6 +16052,451 @@ class mira_types_TypeChecker {
 			return value;
 		}
 	}
+	constrainNumericArguments(parameters,args) {
+		let groups = new haxe_ds_IntMap();
+		let collect = null;
+		let _gthis = this;
+		collect = function(expected,actual,variance) {
+			let wanted = _gthis.prune(expected);
+			let given = _gthis.prune(actual);
+			switch(wanted._hx_index) {
+			case 1:
+				if(given._hx_index == 1) {
+					let y = given.name;
+					let ys = given.$arguments;
+					let xs = wanted.$arguments;
+					let x = wanted.name;
+					if(x == y && xs.length == ys.length) {
+						let _g = 0;
+						let _g1 = xs.length;
+						while(_g < _g1) {
+							let i = _g++;
+							collect(xs[i],ys[i],0);
+						}
+					}
+				}
+				break;
+			case 2:
+				let _g = wanted.base;
+				if(given._hx_index == 2) {
+					let _g = given.base;
+					let y = given.name;
+					let ys = given.$arguments;
+					let xs = wanted.$arguments;
+					let x = wanted.name;
+					if(x == y && xs.length == ys.length) {
+						let _g = 0;
+						let _g1 = xs.length;
+						while(_g < _g1) {
+							let i = _g++;
+							collect(xs[i],ys[i],0);
+						}
+					}
+				}
+				break;
+			case 3:
+				let _g1 = wanted.name;
+				let _g2 = wanted.alternatives;
+				let _g3 = wanted.$arguments;
+				switch(given._hx_index) {
+				case 3:
+					let _g4 = given.alternatives;
+					let y = given.name;
+					let ys = given.$arguments;
+					let xs = _g3;
+					let x = _g1;
+					if(x == y && xs.length == ys.length) {
+						let _g = 0;
+						let _g1 = xs.length;
+						while(_g < _g1) {
+							let i = _g++;
+							collect(xs[i],ys[i],0);
+						}
+					}
+					break;
+				case 4:
+					let _g5 = given.template;
+					let y1 = given.name;
+					let ys1 = given.$arguments;
+					let xs1 = _g3;
+					let x1 = _g1;
+					if(x1 == y1 && xs1.length == ys1.length) {
+						let _g = 0;
+						let _g1 = xs1.length;
+						while(_g < _g1) {
+							let i = _g++;
+							collect(xs1[i],ys1[i],0);
+						}
+					}
+					break;
+				default:
+				}
+				break;
+			case 4:
+				let _g6 = wanted.name;
+				let _g7 = wanted.template;
+				let _g8 = wanted.$arguments;
+				switch(given._hx_index) {
+				case 3:
+					let _g9 = given.alternatives;
+					let y2 = given.name;
+					let ys2 = given.$arguments;
+					let xs2 = _g8;
+					let x2 = _g6;
+					if(x2 == y2 && xs2.length == ys2.length) {
+						let _g = 0;
+						let _g1 = xs2.length;
+						while(_g < _g1) {
+							let i = _g++;
+							collect(xs2[i],ys2[i],0);
+						}
+					}
+					break;
+				case 4:
+					let _g10 = given.template;
+					let y3 = given.name;
+					let ys3 = given.$arguments;
+					let xs3 = _g8;
+					let x3 = _g6;
+					if(x3 == y3 && xs3.length == ys3.length) {
+						let _g = 0;
+						let _g1 = xs3.length;
+						while(_g < _g1) {
+							let i = _g++;
+							collect(xs3[i],ys3[i],0);
+						}
+					}
+					break;
+				default:
+				}
+				break;
+			case 13:
+				let id = wanted.id;
+				if(!_gthis.rigid.h.hasOwnProperty(id)) {
+					if(given._hx_index == 13) {
+						let other = given.id;
+						if(_gthis.rigid.h.hasOwnProperty(other)) {
+							if(!groups.h.hasOwnProperty(id)) {
+								groups.h[id] = [];
+							}
+							groups.h[id].push({ type : given, variance : variance});
+						}
+					} else {
+						if(!groups.h.hasOwnProperty(id)) {
+							groups.h[id] = [];
+						}
+						groups.h[id].push({ type : given, variance : variance});
+					}
+				}
+				break;
+			case 14:
+				if(given._hx_index == 14) {
+					let y = given.item;
+					let x = wanted.item;
+					collect(x,y,variance);
+				}
+				break;
+			case 16:
+				if(given._hx_index == 16) {
+					let ys = given.parameters;
+					let y = given.result;
+					let x = wanted.result;
+					let xs = wanted.parameters;
+					if(xs.length == ys.length) {
+						let _g = 0;
+						let _g1 = xs.length;
+						while(_g < _g1) {
+							let i = _g++;
+							collect(xs[i],ys[i],-variance);
+						}
+						collect(x,y,variance);
+					}
+				}
+				break;
+			default:
+			}
+		};
+		let _g = 0;
+		let _g1 = parameters.length;
+		while(_g < _g1) {
+			let i = _g++;
+			collect(parameters[i],args[i],1);
+		}
+		let map = groups;
+		let _g_map = map;
+		let _g_keys = map.keys();
+		while(_g_keys.hasNext()) {
+			let key = _g_keys.next();
+			let _g_value = _g_map.get(key);
+			let _g_key = key;
+			let id = _g_key;
+			let constraints = _g_value;
+			if(this.bindings.h.hasOwnProperty(id)) {
+				continue;
+			}
+			if(constraints.length > 1) {
+				let anchor = null;
+				let _g = 0;
+				while(_g < constraints.length) {
+					let c = constraints[_g];
+					++_g;
+					if(c.variance == 0) {
+						let _g = this.prune(c.type);
+						switch(_g._hx_index) {
+						case 14:
+							let _g1 = _g.item;
+							if(!this.occurs(id,c.type)) {
+								if(anchor == null) {
+									anchor = c.type;
+								}
+							}
+							break;
+						case 17:
+							let _g2 = _g.fields;
+							let _g3 = _g.tail;
+							if(!this.occurs(id,c.type)) {
+								if(anchor == null) {
+									anchor = c.type;
+								}
+							}
+							break;
+						case 18:
+							let _g4 = _g.required;
+							let _g5 = _g.optional;
+							if(!this.occurs(id,c.type)) {
+								if(anchor == null) {
+									anchor = c.type;
+								}
+							}
+							break;
+						default:
+						}
+					}
+				}
+				if(anchor != null) {
+					this.bind(id,anchor);
+					continue;
+				}
+			}
+			let _g = [];
+			let _g1 = 0;
+			while(_g1 < constraints.length) {
+				let c = constraints[_g1];
+				++_g1;
+				_g.push(this.peek(c.type));
+			}
+			let types = _g;
+			if(constraints.length > 1 && Lambda.foreach(constraints,function(c) {
+				return c.variance > 0;
+			})) {
+				let candidate = this.covariantJoinCandidate(types,id);
+				if(candidate != null) {
+					this.bind(id,candidate.type);
+					if(candidate.narrow != null) {
+						let _g = 0;
+						let _g1 = candidate.narrow;
+						while(_g < _g1.length) {
+							let leaf = _g1[_g];
+							++_g;
+							this.unify(mira_types_Type.Variable(leaf),mira_types_Type.IntegerType);
+						}
+					}
+					continue;
+				}
+			}
+			if(this.numericCommon(types) != mira_types_Type.NumberType || !Lambda.exists(types,function(type) {
+				return type == mira_types_Type.IntegerType;
+			})) {
+				continue;
+			}
+			let valid = function(candidate) {
+				return Lambda.foreach(constraints,function(c) {
+					if(!(c.type == candidate || c.variance > 0 && candidate == mira_types_Type.NumberType && c.type == mira_types_Type.IntegerType)) {
+						if(c.variance < 0 && candidate == mira_types_Type.IntegerType) {
+							return c.type == mira_types_Type.NumberType;
+						} else {
+							return false;
+						}
+					} else {
+						return true;
+					}
+				});
+			};
+			if(valid(mira_types_Type.IntegerType)) {
+				this.bind(id,mira_types_Type.IntegerType);
+			} else if(valid(mira_types_Type.NumberType)) {
+				this.bind(id,mira_types_Type.NumberType);
+			}
+		}
+	}
+	nominalArguments(type) {
+		let _g = this.prune(type);
+		switch(_g._hx_index) {
+		case 1:
+			let _g1 = _g.name;
+			let args = _g.$arguments;
+			return args;
+		case 2:
+			let _g2 = _g.name;
+			let _g3 = _g.base;
+			let args1 = _g.$arguments;
+			return args1;
+		case 3:
+			let _g4 = _g.name;
+			let _g5 = _g.alternatives;
+			let args2 = _g.$arguments;
+			return args2;
+		case 4:
+			let _g6 = _g.name;
+			let _g7 = _g.template;
+			let args3 = _g.$arguments;
+			return args3;
+		default:
+			return null;
+		}
+	}
+	seedNumericContext(result,context,first,anchored) {
+		if(anchored == null) {
+			anchored = false;
+		}
+		let inferred = this.prune(result);
+		let expected = this.prune(context);
+		switch(inferred._hx_index) {
+		case 13:
+			if(expected._hx_index == 9) {
+				let id = inferred.id;
+				if(anchored && id >= first && !this.rigid.h.hasOwnProperty(id)) {
+					this.bind(id,mira_types_Type.NumberType);
+				} else {
+					let a = this.nominalArguments(inferred);
+					let b = this.nominalArguments(expected);
+					if(a != null && b != null && a.length == b.length && this.nominalName(inferred) == this.nominalName(expected)) {
+						let _g = 0;
+						let _g1 = a.length;
+						while(_g < _g1) {
+							let i = _g++;
+							this.seedNumericContext(a[i],b[i],first,true);
+						}
+					}
+				}
+			} else {
+				let a = this.nominalArguments(inferred);
+				let b = this.nominalArguments(expected);
+				if(a != null && b != null && a.length == b.length && this.nominalName(inferred) == this.nominalName(expected)) {
+					let _g = 0;
+					let _g1 = a.length;
+					while(_g < _g1) {
+						let i = _g++;
+						this.seedNumericContext(a[i],b[i],first,true);
+					}
+				}
+			}
+			break;
+		case 14:
+			if(expected._hx_index == 14) {
+				let y = expected.item;
+				let x = inferred.item;
+				this.seedNumericContext(x,y,first,anchored);
+			} else {
+				let a = this.nominalArguments(inferred);
+				let b = this.nominalArguments(expected);
+				if(a != null && b != null && a.length == b.length && this.nominalName(inferred) == this.nominalName(expected)) {
+					let _g = 0;
+					let _g1 = a.length;
+					while(_g < _g1) {
+						let i = _g++;
+						this.seedNumericContext(a[i],b[i],first,true);
+					}
+				}
+			}
+			break;
+		case 17:
+			let _g = inferred.fields;
+			let _g1 = inferred.tail;
+			if(expected._hx_index == 17) {
+				let _g = expected.fields;
+				let _g1 = expected.tail;
+				let a = this.row(inferred);
+				let b = this.row(expected);
+				let h = a.fields.h;
+				let _g_h = h;
+				let _g_keys = Object.keys(h);
+				let _g_length = _g_keys.length;
+				let _g_current = 0;
+				while(_g_current < _g_length) {
+					let key = _g_keys[_g_current++];
+					let _g_key = key;
+					let _g_value = _g_h[key];
+					let key1 = _g_key;
+					let value = _g_value;
+					if(Object.prototype.hasOwnProperty.call(b.fields.h,key1)) {
+						this.seedNumericContext(value,b.fields.h[key1],first,anchored);
+					}
+				}
+			} else {
+				let a = this.nominalArguments(inferred);
+				let b = this.nominalArguments(expected);
+				if(a != null && b != null && a.length == b.length && this.nominalName(inferred) == this.nominalName(expected)) {
+					let _g = 0;
+					let _g1 = a.length;
+					while(_g < _g1) {
+						let i = _g++;
+						this.seedNumericContext(a[i],b[i],first,true);
+					}
+				}
+			}
+			break;
+		default:
+			let a = this.nominalArguments(inferred);
+			let b = this.nominalArguments(expected);
+			if(a != null && b != null && a.length == b.length && this.nominalName(inferred) == this.nominalName(expected)) {
+				let _g = 0;
+				let _g1 = a.length;
+				while(_g < _g1) {
+					let i = _g++;
+					this.seedNumericContext(a[i],b[i],first,true);
+				}
+			}
+		}
+	}
+	inferCall(type,args,scope,first,context) {
+		let _g = this.prune(type);
+		if(_g._hx_index == 16) {
+			let parameters = _g.parameters;
+			let result = _g.result;
+			if(parameters.length == args.length) {
+				if(context != null) {
+					this.seedNumericContext(result,context,first);
+				}
+				let _g = [];
+				let _g1 = 0;
+				let _g2 = args.length;
+				while(_g1 < _g2) {
+					let i = _g1++;
+					_g.push(this.infer(args[i],scope,parameters[i]));
+				}
+				return this.call(type,_g);
+			} else {
+				let _g = [];
+				let _g1 = 0;
+				while(_g1 < args.length) {
+					let arg = args[_g1];
+					++_g1;
+					_g.push(this.infer(arg,scope));
+				}
+				return this.call(type,_g);
+			}
+		} else {
+			let _g = [];
+			let _g1 = 0;
+			while(_g1 < args.length) {
+				let arg = args[_g1];
+				++_g1;
+				_g.push(this.infer(arg,scope));
+			}
+			return this.call(type,_g);
+		}
+	}
 	call(type,args) {
 		let _g = this.prune(type);
 		if(_g._hx_index == 16) {
@@ -15085,6 +16505,7 @@ class mira_types_TypeChecker {
 			if(parameters.length != args.length) {
 				this.fail("function arity mismatch");
 			}
+			this.constrainNumericArguments(parameters,args);
 			let _g1 = 0;
 			let _g2 = args.length;
 			while(_g1 < _g2) {
@@ -15200,25 +16621,42 @@ class mira_types_TypeChecker {
 		switch(selector) {
 		case "all:satisfy:":case "any:satisfies:":
 			this.unify(mira_types_Type.ListType(item),this.collectionInput(args[0]));
-			this.unify(mira_types_Type.FunctionType([item],mira_types_Type.BooleanType),args[1]);
+			this.acceptNumericShape(mira_types_Type.FunctionType([item],mira_types_Type.BooleanType),args[1]);
 			return mira_types_Type.BooleanType;
 		case "append:to:":
-			this.unify(item,args[0]);
 			this.unify(mira_types_Type.ListType(item),this.collectionInput(args[1]));
-			return mira_types_Type.ListType(item);
+			return mira_types_Type.ListType(this.joinResults([item,args[0]],null,item));
 		case "collect:with:":case "map:with:":
 			this.unify(mira_types_Type.ListType(item),this.collectionInput(args[0]));
-			this.unify(mira_types_Type.FunctionType([item],result),args[1]);
+			this.acceptNumericShape(mira_types_Type.FunctionType([item],result),args[1]);
 			return mira_types_Type.ListType(result);
 		case "fold:with:from:":
 			this.unify(mira_types_Type.ListType(item),this.collectionInput(args[0]));
-			this.unify(result,args[2]);
-			this.unify(mira_types_Type.FunctionType([result,item],result),args[1]);
-			return result;
+			let _g = this.prune(args[1]);
+			if(_g._hx_index == 16) {
+				let parameters = _g.parameters;
+				let returned = _g.result;
+				if(parameters.length == 2) {
+					this.constrainNumericArguments([parameters[0],parameters[0]],[args[2],returned]);
+					this.acceptNumericShape(parameters[0],args[2]);
+					this.acceptNumericShape(parameters[1],item);
+					this.acceptNumericShape(parameters[0],returned);
+					return parameters[0];
+				} else {
+					this.unify(result,args[2]);
+					this.unify(mira_types_Type.FunctionType([result,item],result),args[1]);
+					return result;
+				}
+			} else {
+				this.unify(result,args[2]);
+				this.unify(mira_types_Type.FunctionType([result,item],result),args[1]);
+				return result;
+			}
+			break;
 		case "index:by:":
 			let key = this.fresh();
 			this.unify(mira_types_Type.ListType(item),this.collectionInput(args[0]));
-			this.unify(mira_types_Type.FunctionType([item],key),args[1]);
+			this.acceptNumericShape(mira_types_Type.FunctionType([item],key),args[1]);
 			this.accept(mira_types_Type.TextType,key);
 			return mira_types_Type.FunctionType([key],mira_types_Type.ListType(item));
 		case "length of:":
@@ -15226,7 +16664,7 @@ class mira_types_TypeChecker {
 			return mira_types_Type.IntegerType;
 		case "filter:with:":case "remove:if:":case "select:if:":case "select:with:":
 			this.unify(mira_types_Type.ListType(item),this.collectionInput(args[0]));
-			this.unify(mira_types_Type.FunctionType([item],mira_types_Type.BooleanType),args[1]);
+			this.acceptNumericShape(mira_types_Type.FunctionType([item],mira_types_Type.BooleanType),args[1]);
 			return mira_types_Type.ListType(item);
 		case "update:with:":
 			return this.updateRecord(args[0],args[1]);
@@ -15270,7 +16708,7 @@ class mira_types_TypeChecker {
 				if(expected == null) {
 					return this.fail("unknown record field " + key);
 				}
-				this.unify(expected,changes.fields.h[key]);
+				this.acceptNumericShape(expected,changes.fields.h[key]);
 			}
 			return base;
 		}
@@ -15674,7 +17112,7 @@ class mira_types_TypeChecker {
 			return false;
 		}
 	}
-	infer(expr,scope) {
+	infer(expr,scope,context) {
 		let previous = this.origin;
 		let anchor = this.origins.get(expr);
 		if(anchor != null) {
@@ -15705,7 +17143,7 @@ class mira_types_TypeChecker {
 			default:
 			}
 		}
-		let type = this.inferNode(expr,scope);
+		let type = this.inferNode(expr,scope,context);
 		if(this.collectSourceTypes && anchor != null && anchor.file == null) {
 			let kind;
 			switch(expr._hx_index) {
@@ -15878,26 +17316,41 @@ class mira_types_TypeChecker {
 		let fact;
 		switch(expr._hx_index) {
 		case 0:
-			let name2 = expr.value;
+			let _g8 = expr.value;
+			let name2 = _g8;
 			if(Object.prototype.hasOwnProperty.call(scope.h,name2) && scope.h[name2].narrowed != null) {
 				let narrowed = scope.h[name2].narrowed;
 				fact = narrowed.portable() ? narrowed : null;
 			} else {
-				let known = mira_types_NumericRange.ofType(this.prune(type));
-				fact = known != null && known.portable() ? known : null;
+				let name = _g8;
+				if(!Object.prototype.hasOwnProperty.call(scope.h,name) && Object.prototype.hasOwnProperty.call(this.definitions.h,name) && this.definitions.h[name].modulePath == this.moduleOwner && Object.prototype.hasOwnProperty.call(this.globalIntegerRanges.h,name)) {
+					fact = this.globalIntegerRanges.h[name];
+				} else {
+					let known = mira_types_NumericRange.ofType(this.prune(type));
+					fact = known != null && known.portable() ? known : null;
+				}
 			}
 			break;
 		case 2:
 			let value1 = expr.value;
-			fact = mira_types_NumericRange.literal(value1);
+			fact = this.ranges.h.__keys__[expr.__id__] != null ? this.ranges.h[expr.__id__] : mira_types_NumericRange.literal(value1);
 			break;
 		case 9:
-			let _g8 = expr.condition;
+			let _g9 = expr.condition;
 			let yes2 = expr.whenTrue;
 			let no2 = expr.whenFalse;
 			let a2 = this.ranges.h[yes2.__id__];
 			let b2 = this.ranges.h[no2.__id__];
 			fact = a2 == null || b2 == null ? null : new mira_types_NumericRange(Math.min(a2.low,b2.low),Math.max(a2.high,b2.high),true,true);
+			break;
+		case 17:
+			let items3 = expr.expressions;
+			if(items3.length > 0) {
+				fact = this.ranges.h[items3[items3.length - 1].__id__];
+			} else {
+				let known = mira_types_NumericRange.ofType(this.prune(type));
+				fact = known != null && known.portable() ? known : null;
+			}
 			break;
 		case 19:
 			let symbol = expr.symbol;
@@ -15905,7 +17358,7 @@ class mira_types_TypeChecker {
 			let right = expr.right;
 			let a3 = this.ranges.h[left.__id__];
 			let b3 = this.ranges.h[right.__id__];
-			fact = a3 == null || b3 == null ? null : mira_types_NumericRange.arithmetic(symbol,a3,b3);
+			fact = this.ranges.h.__keys__[expr.__id__] != null ? this.ranges.h[expr.__id__] : a3 == null || b3 == null ? null : mira_types_NumericRange.arithmetic(symbol,a3,b3);
 			break;
 		case 21:
 			if(expr.selector == "length of:") {
@@ -15954,20 +17407,24 @@ class mira_types_TypeChecker {
 			if(!mira_types_NumericRange.integerType(this.prune(type))) {
 				switch(expr._hx_index) {
 				case 2:
-					let _g = expr.value;
-					integral = fact.low == Math.floor(fact.low);
+					let value = expr.value;
+					integral = mira_types_NumericRange.integralLiteral(value);
 					break;
 				case 9:
-					let _g1 = expr.condition;
+					let _g = expr.condition;
 					let yes = expr.whenTrue;
 					let no = expr.whenFalse;
 					integral = this.integers.h.__keys__[yes.__id__] != null && this.integers.h.__keys__[no.__id__] != null;
+					break;
+				case 17:
+					let items = expr.expressions;
+					integral = items.length > 0 && this.integers.h.__keys__[items[items.length - 1].__id__] != null;
 					break;
 				case 19:
 					let symbol = expr.symbol;
 					let left = expr.left;
 					let right = expr.right;
-					integral = this.integers.h.__keys__[left.__id__] != null && this.integers.h.__keys__[right.__id__] != null && (symbol == "+" || symbol == "-" || symbol == "*" || symbol == "/" && (fact.low == fact.high && fact.low == Math.floor(fact.low) || this.ranges.h[right.__id__].low == this.ranges.h[right.__id__].high && Math.abs(this.ranges.h[right.__id__].low) == 1));
+					integral = this.integers.h.__keys__[left.__id__] != null && this.integers.h.__keys__[right.__id__] != null && mira_types_NumericRange.integralArithmetic(symbol,this.ranges.h[left.__id__],this.ranges.h[right.__id__],fact);
 					break;
 				default:
 					integral = false;
@@ -15993,7 +17450,7 @@ class mira_types_TypeChecker {
 			let _g = this.representation(required);
 			if(_g._hx_index == 14) {
 				let item = _g.item;
-				this.unify(mira_types_Type.ListType(item),this.representation(actual));
+				this.acceptNumericShape(mira_types_Type.ListType(item),this.representation(actual));
 			} else {
 				this.fail("Expected list cardinality validation type");
 			}
@@ -16063,6 +17520,7 @@ class mira_types_TypeChecker {
 				tmp.set(expr,_g);
 			}
 			let result = this.fresh();
+			let results = [];
 			let _g3 = 0;
 			let _g4 = tags.length;
 			while(_g3 < _g4) {
@@ -16083,12 +17541,12 @@ class mira_types_TypeChecker {
 						let value = this.mono(expected);
 						inner.h[parameters[0]] = value;
 					}
-					this.unifyAt(result,this.infer(body,inner),handler);
+					results.push(this.infer(body,inner));
 				} else {
 					this.fail("Expected match handler");
 				}
 			}
-			return result;
+			return this.joinResults(results,handlers,result);
 		} else {
 			return this.fail("Match requires a known sum type; annotate the scrutinee if necessary");
 		}
@@ -16266,7 +17724,7 @@ class mira_types_TypeChecker {
 		}
 		this.origin = previous;
 	}
-	inferNode(expr,scope) {
+	inferNode(expr,scope,context) {
 		switch(expr._hx_index) {
 		case 0:
 			let name = expr.value;
@@ -16281,13 +17739,22 @@ class mira_types_TypeChecker {
 			let name1 = expr.name;
 			return this.hostType(name1);
 		case 2:
-			let _g = expr.value;
-			return mira_types_Type.NumberType;
+			let value = expr.value;
+			let fact = mira_types_NumericRange.literal(value);
+			if(fact != null) {
+				this.ranges.set(expr,fact);
+			}
+			if(fact != null && value.indexOf(".") < 0 && mira_types_NumericRange.integralLiteral(value)) {
+				return mira_types_Type.IntegerType;
+			} else {
+				return mira_types_Type.NumberType;
+			}
+			break;
 		case 3:
-			let _g1 = expr.value;
+			let _g = expr.value;
 			return mira_types_Type.TextType;
 		case 4:
-			let _g2 = expr.value;
+			let _g1 = expr.value;
 			return mira_types_Type.BooleanType;
 		case 5:
 			let key = expr.key;
@@ -16301,10 +17768,10 @@ class mira_types_TypeChecker {
 			if(this.provenPresence != null && freshKeys != null && freshKeys.indexOf(key1) >= 0) {
 				this.provenPresence.set(expr,true);
 			}
-			let _g3 = this.representation(receiver);
-			if(_g3._hx_index == 18) {
-				let _g = _g3.required;
-				let optional = _g3.optional;
+			let _g2 = this.representation(receiver);
+			if(_g2._hx_index == 18) {
+				let _g = _g2.required;
+				let optional = _g2.optional;
 				if(Object.prototype.hasOwnProperty.call(optional.h,key1) && this.knownPresent(record1,key1)) {
 					if(this.provenPresence != null) {
 						this.provenPresence.set(expr,true);
@@ -16344,23 +17811,23 @@ class mira_types_TypeChecker {
 			let yes = expr.whenTrue;
 			let no = expr.whenFalse;
 			this.unifyAt(mira_types_Type.BooleanType,this.infer(condition,scope),condition);
-			let a = this.infer(yes,this.branchScope(condition,true,scope));
-			this.unifyAt(a,this.infer(no,this.branchScope(condition,false,scope)),no);
-			return a;
+			let a = this.infer(yes,this.branchScope(condition,true,scope),context);
+			let b = this.infer(no,this.branchScope(condition,false,scope),context);
+			return this.joinResults([a,b],[yes,no],a);
 		case 10:
-			let value = expr.value;
+			let value1 = expr.value;
 			let required = expr.required;
 			let success = expr.success;
 			let failure = expr.failure;
-			this.checkValidationInput(this.infer(value,scope),required);
+			this.checkValidationInput(this.infer(value1,scope),required);
 			let accepted = this.validationResult(success,required,scope);
-			this.unifyAt(accepted,this.validationResult(failure,mira_types_Type.TextType,scope),failure);
-			return accepted;
+			let rejected = this.validationResult(failure,mira_types_Type.TextType,scope);
+			return this.joinResults([accepted,rejected],[success,failure],accepted);
 		case 11:
-			let value1 = expr.value;
+			let value2 = expr.value;
 			let required1 = expr.required;
 			let result1 = expr.result;
-			this.checkValidationInput(this.infer(value1,scope),required1);
+			this.checkValidationInput(this.infer(value2,scope),required1);
 			return result1;
 		case 12:
 			let template = expr.sum;
@@ -16392,22 +17859,74 @@ class mira_types_TypeChecker {
 		case 14:
 			let items = expr.items;
 			let item = this.fresh();
+			let expected;
+			if(context == null) {
+				expected = null;
+			} else {
+				let _g = this.representation(context);
+				if(_g._hx_index == 14) {
+					let element = _g.item;
+					expected = element;
+				} else {
+					expected = null;
+				}
+			}
+			let _g3 = [];
 			let _g4 = 0;
 			while(_g4 < items.length) {
 				let e = items[_g4];
 				++_g4;
-				this.unifyAt(item,this.infer(e,scope),e);
+				_g3.push(this.infer(e,scope,expected));
 			}
-			return mira_types_Type.ListType(item);
+			return mira_types_Type.ListType(this.joinResults(_g3,items,item));
 		case 15:
 			let keys = expr.keys;
 			let values = expr.values;
+			let fields;
+			if(context == null) {
+				fields = null;
+			} else {
+				let _g = this.representation(context);
+				switch(_g._hx_index) {
+				case 8:
+					let _g1 = _g.name;
+					let required = _g.fields;
+					fields = required;
+					break;
+				case 17:
+					let _g2 = _g.fields;
+					let _g3 = _g.tail;
+					fields = this.row(this.representation(context)).fields;
+					break;
+				case 18:
+					let required1 = _g.required;
+					let optional = _g.optional;
+					let all = haxe_ds_StringMap.createCopy(required1.h);
+					let h = optional.h;
+					let _g_h = h;
+					let _g_keys = Object.keys(h);
+					let _g_length = _g_keys.length;
+					let _g_current = 0;
+					while(_g_current < _g_length) {
+						let key = _g_keys[_g_current++];
+						let _g_key = key;
+						let _g_value = _g_h[key];
+						let key1 = _g_key;
+						let value = _g_value;
+						all.h[key1] = value;
+					}
+					fields = all;
+					break;
+				default:
+					fields = null;
+				}
+			}
 			let _g5 = new haxe_ds_StringMap();
 			let _g6 = 0;
 			let _g7 = keys.length;
 			while(_g6 < _g7) {
 				let i = _g6++;
-				let value = this.infer(values[i],scope);
+				let value = this.infer(values[i],scope,fields == null ? null : fields.h[keys[i]]);
 				_g5.h[keys[i]] = value;
 			}
 			return mira_types_Type.RecordType(_g5,null);
@@ -16448,8 +17967,8 @@ class mira_types_TypeChecker {
 				if(e._hx_index == 18) {
 					let name = e.name;
 					let value = e.value;
-					let type = this.infer(value,inner1);
 					let annotations = this.origins.annotations(e);
+					let type = this.infer(value,inner1,annotations == null ? null : annotations[0]);
 					if(annotations != null) {
 						let previous = this.origin;
 						let anchor = this.origins.get(e);
@@ -16458,8 +17977,9 @@ class mira_types_TypeChecker {
 						}
 						this.constructAnnotated(annotations[0],type,value);
 						this.origin = previous;
-						let value1 = this.mono(annotations[0],this.presentFields.h[value.__id__],this.textFacts.h[value.__id__],this.lengthFacts.h[value.__id__]);
-						inner1.h[name] = value1;
+						let scheme = this.mono(annotations[0],this.presentFields.h[value.__id__],this.textFacts.h[value.__id__],this.lengthFacts.h[value.__id__]);
+						scheme.narrowed = this.integerBindingRange(annotations[0],value);
+						inner1.h[name] = scheme;
 					} else {
 						let value1 = this.localScheme(value,type,inner1);
 						inner1.h[name] = value1;
@@ -16483,20 +18003,35 @@ class mira_types_TypeChecker {
 			let left = expr.left;
 			let right = expr.right;
 			let a1 = this.infer(left,scope);
-			let b = this.infer(right,scope);
-			let result3 = this.binary(symbol,a1,b);
+			let b1 = this.infer(right,scope);
+			let result3 = this.binary(symbol,a1,b1);
 			if(this.comparisons != null && (symbol == "==" || symbol == "!=")) {
 				this.comparisonInputs.push({ expr : expr, type : a1, owner : this.moduleOwner});
 			}
-			return result3;
+			if(result3 == mira_types_Type.NumberType && mira_types_NumericRange.integerType(this.prune(a1)) && mira_types_NumericRange.integerType(this.prune(b1))) {
+				let x = this.ranges.h[left.__id__];
+				let y = this.ranges.h[right.__id__];
+				let fact = x == null || y == null ? null : mira_types_NumericRange.arithmetic(symbol,x,y);
+				if(fact != null) {
+					this.ranges.set(expr,fact);
+				}
+				if(fact != null && mira_types_NumericRange.integralArithmetic(symbol,x,y,fact)) {
+					return mira_types_Type.IntegerType;
+				} else {
+					return result3;
+				}
+			} else {
+				return result3;
+			}
+			break;
 		case 20:
 			let symbol1 = expr.symbol;
 			let left1 = expr.left;
 			let right1 = expr.right;
 			let holes = [];
 			let a2 = this.operand(left1,scope,holes);
-			let b1 = this.operand(right1,scope,holes);
-			let result4 = this.binary(symbol1,a2,b1);
+			let b2 = this.operand(right1,scope,holes);
+			let result4 = this.binary(symbol1,a2,b2);
 			if(this.comparisons != null && (symbol1 == "==" || symbol1 == "!=")) {
 				this.comparisonInputs.push({ expr : expr, type : a2, owner : this.moduleOwner});
 			}
@@ -16534,66 +18069,102 @@ class mira_types_TypeChecker {
 			} else {
 				let selector = _g16;
 				let args = _g17;
-				let _g = [];
-				let _g1 = 0;
-				while(_g1 < args.length) {
-					let arg = args[_g1];
-					++_g1;
-					_g.push(this.infer(arg,scope));
+				switch(selector) {
+				case "all:satisfy:":case "any:satisfies:":case "append:to:":case "collect:with:":case "filter:with:":case "fold:with:from:":case "index:by:":case "length of:":case "map:with:":case "remove:if:":case "select:if:":case "select:with:":case "update:with:":
+					let _g = [];
+					let _g1 = 0;
+					while(_g1 < args.length) {
+						let arg = args[_g1];
+						++_g1;
+						_g.push(this.infer(arg,scope));
+					}
+					return this.selectorCall(selector,_g);
+				default:
+					let first = this.nextId;
+					let signature = this.declaration(selector);
+					let _g2 = this.prune(signature);
+					if(_g2._hx_index == 16) {
+						let parameters = _g2.parameters;
+						let result = _g2.result;
+						if(parameters.length == args.length) {
+							if(context != null) {
+								this.seedNumericContext(result,context,first);
+							}
+							let _g = [];
+							let _g1 = 0;
+							let _g2 = args.length;
+							while(_g1 < _g2) {
+								let i = _g1++;
+								_g.push(this.infer(args[i],scope,parameters[i]));
+							}
+							let types = _g;
+							let answer = this.call(signature,types);
+							if(Object.prototype.hasOwnProperty.call(this.definitions.h,selector) && this.definitions.h[selector].guiPrimitive) {
+								this.checkGuiWidget(selector,args,types);
+							}
+							return answer;
+						} else {
+							let _g = [];
+							let _g1 = 0;
+							while(_g1 < args.length) {
+								let arg = args[_g1];
+								++_g1;
+								_g.push(this.infer(arg,scope));
+							}
+							return this.call(signature,_g);
+						}
+					} else {
+						let _g = [];
+						let _g1 = 0;
+						while(_g1 < args.length) {
+							let arg = args[_g1];
+							++_g1;
+							_g.push(this.infer(arg,scope));
+						}
+						return this.call(signature,_g);
+					}
 				}
-				let types = _g;
-				let result = this.selectorCall(selector,types);
-				if(Object.prototype.hasOwnProperty.call(this.definitions.h,selector) && this.definitions.h[selector].guiPrimitive) {
-					this.checkGuiWidget(selector,args,types);
-				}
-				return result;
 			}
 			break;
 		case 22:
 			let name2 = expr.selector;
 			let args2 = expr.$arguments;
-			let tmp = this.hostType(name2);
-			let _g18 = [];
-			let _g19 = 0;
-			while(_g19 < args2.length) {
-				let arg = args2[_g19];
-				++_g19;
-				_g18.push(this.infer(arg,scope));
-			}
-			return this.call(tmp,_g18);
+			let first = this.nextId;
+			return this.inferCall(this.hostType(name2),args2,scope,first,context);
 		case 23:
 			return this.fail("unexpected expression");
 		case 24:
 			let selector1 = expr.selector;
 			let args3 = expr.$arguments;
 			let holes1 = [];
-			let _g20 = [];
-			let _g21 = 0;
-			while(_g21 < args3.length) {
-				let arg = args3[_g21];
-				++_g21;
-				_g20.push(this.operand(arg,scope,holes1));
+			let _g18 = [];
+			let _g19 = 0;
+			while(_g19 < args3.length) {
+				let arg = args3[_g19];
+				++_g19;
+				_g18.push(this.operand(arg,scope,holes1));
 			}
-			let result5 = this.selectorCall(selector1,_g20);
+			let result5 = this.selectorCall(selector1,_g18);
 			return mira_types_Type.FunctionType(holes1,result5);
 		case 25:
 			let name3 = expr.selector;
 			let args4 = expr.$arguments;
 			let holes2 = [];
 			let result6 = this.hostType(name3);
-			let _g22 = [];
-			let _g23 = 0;
-			while(_g23 < args4.length) {
-				let arg = args4[_g23];
-				++_g23;
-				_g22.push(this.operand(arg,scope,holes2));
+			let _g20 = [];
+			let _g21 = 0;
+			while(_g21 < args4.length) {
+				let arg = args4[_g21];
+				++_g21;
+				_g20.push(this.operand(arg,scope,holes2));
 			}
-			let result7 = this.call(result6,_g22);
+			let result7 = this.call(result6,_g20);
 			return mira_types_Type.FunctionType(holes2,result7);
 		case 26:
 			let callee = expr.callee;
 			let arg = expr.argument;
-			return this.call(this.infer(callee,scope),arg == null ? [] : [this.infer(arg,scope)]);
+			let first1 = this.nextId;
+			return this.inferCall(this.infer(callee,scope),arg == null ? [] : [arg],scope,first1,context);
 		}
 	}
 	publicSchema(type) {

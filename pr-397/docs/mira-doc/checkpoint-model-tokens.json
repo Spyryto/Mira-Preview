@@ -200,7 +200,7 @@
       },
       {
         "kind": "expression",
-        "type": "Number",
+        "type": "Integer",
         "line": 8,
         "column": 3,
         "endLine": 10,
@@ -256,7 +256,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 8,
         "column": 27,
         "endLine": 8,
@@ -270,7 +270,7 @@
       },
       {
         "kind": "expression",
-        "type": "Number",
+        "type": "Integer",
         "line": 9,
         "column": 9,
         "endLine": 10,
@@ -326,7 +326,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 9,
         "column": 34,
         "endLine": 9,
@@ -340,7 +340,7 @@
       },
       {
         "kind": "expression",
-        "type": "Number",
+        "type": "Integer",
         "line": 10,
         "column": 11,
         "endLine": 10,
@@ -396,7 +396,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 10,
         "column": 39,
         "endLine": 10,
@@ -410,7 +410,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 10,
         "column": 50,
         "endLine": 10,
@@ -508,7 +508,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 13,
         "column": 44,
         "endLine": 13,
@@ -522,7 +522,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 13,
         "column": 49,
         "endLine": 13,
@@ -620,7 +620,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 19,
         "column": 27,
         "endLine": 19,
@@ -676,7 +676,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 19,
         "column": 58,
         "endLine": 19,
@@ -746,7 +746,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 20,
         "column": 27,
         "endLine": 20,
@@ -760,7 +760,7 @@
       },
       {
         "kind": "literal",
-        "type": "Number",
+        "type": "Integer",
         "line": 20,
         "column": 33,
         "endLine": 20,
@@ -1453,7 +1453,7 @@
       "column": 3,
       "endLine": 8,
       "endColumn": 5,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "expression"
     },
     {
@@ -1520,7 +1520,7 @@
       "column": 27,
       "endLine": 8,
       "endColumn": 28,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {
@@ -1543,7 +1543,7 @@
       "column": 9,
       "endLine": 9,
       "endColumn": 11,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "expression"
     },
     {
@@ -1610,7 +1610,7 @@
       "column": 34,
       "endLine": 9,
       "endColumn": 36,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {
@@ -1633,7 +1633,7 @@
       "column": 11,
       "endLine": 10,
       "endColumn": 13,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "expression"
     },
     {
@@ -1700,7 +1700,7 @@
       "column": 39,
       "endLine": 10,
       "endColumn": 44,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {
@@ -1716,7 +1716,7 @@
       "column": 50,
       "endLine": 10,
       "endColumn": 53,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {
@@ -2067,7 +2067,7 @@
       "column": 44,
       "endLine": 13,
       "endColumn": 45,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {
@@ -2092,7 +2092,7 @@
       "column": 49,
       "endLine": 13,
       "endColumn": 50,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {
@@ -2401,7 +2401,7 @@
       "column": 27,
       "endLine": 19,
       "endColumn": 28,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {
@@ -2491,7 +2491,7 @@
       "column": 58,
       "endLine": 19,
       "endColumn": 64,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {
@@ -2588,7 +2588,7 @@
       "column": 27,
       "endLine": 20,
       "endColumn": 28,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {
@@ -2613,7 +2613,7 @@
       "column": 33,
       "endLine": 20,
       "endColumn": 34,
-      "inferredType": "Number",
+      "inferredType": "Integer",
       "typeRole": "literal"
     },
     {

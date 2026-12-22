@@ -742,7 +742,7 @@
       "path": "src/mira/types/NumericRange.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 142,
+      "lines": 166,
       "imports": [],
       "url": "https://github.com/Spyryto/Mira/blob/main/src/mira/types/NumericRange.hx"
     },
@@ -799,7 +799,7 @@
       "path": "src/mira/types/TypeChecker.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 1692,
+      "lines": 2150,
       "imports": [
         "mira.HostEnvironment",
         "mira.MiraError",
