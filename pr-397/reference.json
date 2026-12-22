@@ -1,5 +1,5 @@
 {
-  "version": "0.109.1",
+  "version": "0.110",
   "generatedFrom": [
     "catalog/manifest.json",
     "catalog/api-notes.json",
@@ -1110,6 +1110,12 @@
       "title": "Manuali SDK offline e quickstart checked",
       "since": "0.109.1",
       "doc": "docs/reference/README.md#manuali-offline-nellsdk"
+    },
+    {
+      "id": "numeric-inference-structural-join",
+      "title": "Inferenza Integer e tipi comuni numerici e strutturali",
+      "since": "0.110",
+      "doc": "docs/type-checker.md#mira-0110-numeric-migration"
     }
   ],
   "examples": [
@@ -47402,7 +47408,7 @@
     }
   ],
   "quickstart": {
-    "version": "0.109.1",
+    "version": "0.110",
     "hello": "hours = 3;\nrate = 50;\nresult = hours * rate;\nlog result;\n",
     "counter": "import \"lib/gui.mira\";\ncounter: n = column: [\n  title: \"Mira counter\",\n  text: n,\n  button: \"+1\", update: {old | old + 1}\n];\nrender (state: 0, view: (counter: _));\n",
     "gui": "# Mira GUI: ordinary functions; no compiler or DOM dependencies.\ncolumn: items = {type: \"column\", children: items};\nrow: items = {type: \"row\", children: items};\ntitle: caption = {type: \"title\", text: caption};\ntext: content = {type: \"text\", text: content};\nbutton: caption, on click: action = {\n  type: \"button\", label: caption, onClick: action\n};\nbutton: caption, update: transition = {\n  type: \"button\", label: caption, update: transition\n};\ntext input: caption, value: current, update: transition = {\n  type: \"input\", label: caption, value: current, update: transition\n};\ncheckbox: caption, checked: current, update: transition = {\n  type: \"checkbox\", label: caption, checked: current, update: transition\n};\nchoose: caption, value: current, options: choices, update: transition = {\n  type: \"select\", label: caption, value: current, options: choices, update: transition\n};\nstate: initial, view: factory = {type: \"state\", initial: initial, view: factory};\n# Explicit identity for resetting a state at the same structural position.\nstate: initial, key: identity, view: factory = {\n  type: \"state\", initial: initial, key: identity, view: factory\n};\n\n# Style records compose from left to right; decorators do not add DOM nodes.\nstyled: view, with: layers = {type: \"styled\", view: view, styles: layers};\ngrid: count, children: items = {type: \"grid\", columns: count, children: items};\n\n# Identity belongs to the represented data, not its current position.\nkeyed: identity, view: content = {type: \"keyed\", key: identity, view: content};\neach: items, identified by: identity, view: factory = collect: items, with: {item |\n  keyed: (item >> identity), view: (item >> factory)\n};\n\n# Cozy controls are ordinary descriptors, independent of any theme.\nslider: caption, value: current, update: transition = {\n  type: \"slider\", label: caption, value: current, update: transition\n};\ntoggle: caption, checked: current, update: transition = {\n  type: \"toggle\", label: caption, checked: current, update: transition\n};\ntabs: caption, value: current, options: choices, update: transition = {\n  type: \"tabs\", label: caption, value: current, options: choices, update: transition\n};\nled: caption = {type: \"led\", text: caption};\nstepper: caption, value: current, update: transition = {\n  type: \"stepper\", label: caption, value: current, update: transition\n};\n\n# Transparent callback types; no executable declarations.\nTransition (S) := (S) -> S;\nBinding (S, V) := (S, V) -> S;\n\n# Disabled is behavior, not a visual style. The same view state can change it.\nbutton: caption, enabled: available, on click: action = {\n  type: \"button\", label: caption, enabled: available, onClick: action\n};\n\n# Native disclosure preserves its mounted content; initial is read only at mount.\ncollapsible: caption, initially open: initial, content: content = {\n  type: \"collapsible\", label: caption, initial: initial, content: content\n};\n",
@@ -47410,7 +47416,7 @@
     "counterChecked": true
   },
   "callIndex": {
-    "compilerVersion": "0.109.1",
+    "compilerVersion": "0.110",
     "parsed": 96,
     "unavailable": []
   }
