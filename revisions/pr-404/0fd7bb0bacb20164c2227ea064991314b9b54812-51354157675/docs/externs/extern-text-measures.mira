@@ -1,0 +1,12 @@
+text measurements available = false;
+text chart one points ([Doc Chart Point]) = [];
+text chart two points ([Doc Chart Point]) = [];
+text chart three points ([Doc Chart Point]) = [];
+text chart four points ([Doc Chart Point]) = [];
+text chart five points ([Doc Chart Point]) = [];
+text chart six points ([Doc Chart Point]) = [];
+text chart seven points ([Doc Chart Point]) = [];
+text chart eight points ([Doc Chart Point]) = [];
+text composition rows = [["Non misurato","n.d.","n.d.","n.d.","n.d.","n.d.","n.d."]];
+text native inline rows = [["Non misurato","n.d.","n.d.","n.d.","n.d.","n.d.","n.d."]];
+text builtin rows = [["Non misurato","n.d.","n.d.","n.d.","n.d.","n.d.","n.d."]];
