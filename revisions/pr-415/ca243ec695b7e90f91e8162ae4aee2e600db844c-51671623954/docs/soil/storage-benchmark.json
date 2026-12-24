@@ -1,6 +1,0 @@
-{
-  "schemaVersion": 2,
-  "status": "not-measured",
-  "reason": "Use the dedicated Mira Soil performance workflow (MIRA_MEASURE_DOCS=true).",
-  "revision": "0c50aef0ff2445686f7e12e028959910a318f210"
-}
