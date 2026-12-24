@@ -101,7 +101,7 @@
       "path": "src/mira/Main.hx",
       "group": "Core",
       "language": "Haxe",
-      "lines": 254,
+      "lines": 274,
       "imports": [
         "mira.emit.SourceLocations"
       ],

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "lingua": "it",
   "notaEvidenze": "Metadati GitHub delle PR 1–176, titoli originali; associazioni editoriali esplicite per PR prive di numero versione. Registro originale del 27 novembre (baseline 0.89.3): gli stati sono storici, non un audit attuale. Gli identificativi SYN/TYPE ecc. sono proposte o questioni documentate, non PR GitHub create. Estensione del 30 novembre: metadati GitHub delle PR 177–203; conservate le 176 voci e le questioni storiche. 0.108 è l'ancora editoriale post-release, non una nuova versione attribuita alle PR. Addendum 17 dicembre: PR #388 e #390 integrate; non sono censite tutte le PR intermedie. Gli stati originali restano storici. Addendum 18 dicembre: PR #392 integrata, associata editorialmente alla patch 0.109.1 per la distribuzione dei manuali. Addendum 21 dicembre: PR #389 e #391 integrate, associate editorialmente alla candidata 0.110. La pubblicazione SDK è separata.",
-  "fotografia": "2026-12-21",
+  "fotografia": "2026-12-24",
   "radice": "v-0.1",
   "descrizione": "Albero storico editoriale, non grafo dei commit Git. Il tronco contiene le versioni documentate e implementate; i rami rappresentano proposte incomplete, rinviate o alternative non integrate. Una stessa numerazione può comparire su un ramo alternativo senza indicare una seconda release.",
   "nodi": [
@@ -4859,6 +4859,16 @@
       "questioni": []
     },
     {
+      "id": "v-0.110.1",
+      "tipo": "versione",
+      "versione": "0.110.1",
+      "titolo": "SDK portabile e CLI checked (PR #415); stessa sintassi 0.110, distribuzione diretta ZIP",
+      "era": "IX",
+      "stato": "integrato",
+      "pullRequest": [],
+      "questioni": []
+    },
+    {
       "id": "ramo-r1",
       "origine": "0.19",
       "ancoraggio": "documentato-per-intervallo",
@@ -6927,6 +6937,11 @@
     {
       "da": "v-0.109.1",
       "a": "v-0.110",
+      "tipo": "successione"
+    },
+    {
+      "da": "v-0.110",
+      "a": "v-0.110.1",
       "tipo": "successione"
     },
     {
