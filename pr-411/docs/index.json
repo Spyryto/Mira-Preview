@@ -4,6 +4,13 @@
   "titolo": "Mira · Documentazione centrale",
   "sezioni": [
     {
+      "id": "mtr",
+      "titolo": "Strumenti · Mira Task Runner",
+      "url": "mtr/",
+      "dati": "mtr/data.json",
+      "descrizione": "Installa MTR, verifica la CLI e segui un turno di Codex Cloud."
+    },
+    {
       "id": "applications",
       "titolo": "Costruire una applicazione full-stack",
       "url": "applications/",
