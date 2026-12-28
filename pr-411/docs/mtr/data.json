@@ -4,6 +4,6 @@
   "url": "mtr/",
   "dati": "mtr/data.json",
   "descrizione": "Installa MTR, verifica la CLI e segui un turno di Codex Cloud.",
-  "head": "0a769590482d7d412b2221041ba53dfb99398f0e",
-  "workflow": "https://github.com/Spyryto/Mira/actions/runs/52324969847"
+  "head": "140ebb791ff34825d51fdf082789977facad4ae2",
+  "workflow": "https://github.com/Spyryto/Mira/actions/runs/52325680108"
 }

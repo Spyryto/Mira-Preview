@@ -1,0 +1,9 @@
+{
+  "id": "mtr",
+  "titolo": "Strumenti · Mira Task Runner",
+  "url": "mtr/",
+  "dati": "mtr/data.json",
+  "descrizione": "Installa MTR, verifica la CLI e segui un turno di Codex Cloud.",
+  "head": "140ebb791ff34825d51fdf082789977facad4ae2",
+  "workflow": "https://github.com/Spyryto/Mira/actions/runs/52325680108"
+}
